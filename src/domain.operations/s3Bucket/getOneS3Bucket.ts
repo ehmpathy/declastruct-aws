@@ -9,13 +9,13 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { getBucketLifecycle } from '@src/access/sdks/sdkS3/getBucketLifecycle';
-import { getBucketPublicAccessBlock } from '@src/access/sdks/sdkS3/getBucketPublicAccessBlock';
-import { getBucketTags } from '@src/access/sdks/sdkS3/getBucketTags';
-import { getBucketVersioning } from '@src/access/sdks/sdkS3/getBucketVersioning';
-import { headBucket } from '@src/access/sdks/sdkS3/headBucket';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
+import { getBucketLifecycle } from '@/src/access/sdks/sdkS3/getBucketLifecycle';
+import { getBucketPublicAccessBlock } from '@/src/access/sdks/sdkS3/getBucketPublicAccessBlock';
+import { getBucketTags } from '@/src/access/sdks/sdkS3/getBucketTags';
+import { getBucketVersioning } from '@/src/access/sdks/sdkS3/getBucketVersioning';
+import { headBucket } from '@/src/access/sdks/sdkS3/headBucket';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
 
 import { asS3BucketReadsFulfilled } from './asS3BucketReadsFulfilled';
 import { castIntoDeclaredAwsS3Bucket } from './castIntoDeclaredAwsS3Bucket';

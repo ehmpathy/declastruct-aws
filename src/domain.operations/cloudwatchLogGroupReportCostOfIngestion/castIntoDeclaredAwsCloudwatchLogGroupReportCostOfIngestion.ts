@@ -7,7 +7,7 @@ import {
   type DeclaredAwsCloudwatchLogGroupFilter,
   DeclaredAwsCloudwatchLogGroupReportCostOfIngestion,
   DeclaredAwsCloudwatchLogGroupReportCostOfIngestionRow,
-} from '@src/domain.objects/DeclaredAwsCloudwatchLogGroupReportCostOfIngestion';
+} from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroupReportCostOfIngestion';
 
 /**
  * .what = cost per GB for CloudWatch Logs ingestion

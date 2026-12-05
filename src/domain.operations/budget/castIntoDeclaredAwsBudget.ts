@@ -3,9 +3,9 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsBudget } from '@src/domain.objects/DeclaredAwsBudget';
-import { DeclaredAwsBudgetLimit } from '@src/domain.objects/DeclaredAwsBudgetLimit';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+import { DeclaredAwsBudget } from '@/src/domain.objects/DeclaredAwsBudget';
+import { DeclaredAwsBudgetLimit } from '@/src/domain.objects/DeclaredAwsBudgetLimit';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 
 import { asDecimalAmountCanonical } from './asDecimalAmountCanonical';
 

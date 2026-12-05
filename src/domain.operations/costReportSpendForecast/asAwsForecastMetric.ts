@@ -1,7 +1,7 @@
 import type { Metric } from '@aws-sdk/client-cost-explorer';
 import { BadRequestError } from 'helpful-errors';
 
-import type { COST_METRIC_NAMES } from '../costReport/COST_METRIC_NAMES';
+import type { COST_METRIC_NAMES } from '@/src/domain.operations/costReport/COST_METRIC_NAMES';
 
 /**
  * .what = maps the canonical PascalCase cost metric to the AWS forecast `Metric` enum

@@ -1,10 +1,10 @@
 import { BadRequestError } from 'helpful-errors';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { delParameter } from '@src/access/sdks/sdkSsm/delParameter';
-import { setParameter } from '@src/access/sdks/sdkSsm/setParameter';
-import { DeclaredAwsSsmParameterPlain } from '@src/domain.objects/DeclaredAwsSsmParameterPlain';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { delParameter } from '@/src/access/sdks/sdkSsm/delParameter';
+import { setParameter } from '@/src/access/sdks/sdkSsm/setParameter';
+import { DeclaredAwsSsmParameterPlain } from '@/src/domain.objects/DeclaredAwsSsmParameterPlain';
 
 import { delSsmParameterPlain } from './delSsmParameterPlain';
 import { getOneSsmParameterPlain } from './getOneSsmParameterPlain';

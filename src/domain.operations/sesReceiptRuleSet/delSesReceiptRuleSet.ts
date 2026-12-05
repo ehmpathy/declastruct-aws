@@ -4,11 +4,11 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { delReceiptRuleSet } from '@src/access/sdks/sdkSes/delReceiptRuleSet';
-import { getActiveReceiptRuleSet } from '@src/access/sdks/sdkSes/getActiveReceiptRuleSet';
-import { setActiveReceiptRuleSet } from '@src/access/sdks/sdkSes/setActiveReceiptRuleSet';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesReceiptRuleSet } from '@src/domain.objects/DeclaredAwsSesReceiptRuleSet';
+import { delReceiptRuleSet } from '@/src/access/sdks/sdkSes/delReceiptRuleSet';
+import { getActiveReceiptRuleSet } from '@/src/access/sdks/sdkSes/getActiveReceiptRuleSet';
+import { setActiveReceiptRuleSet } from '@/src/access/sdks/sdkSes/setActiveReceiptRuleSet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesReceiptRuleSet } from '@/src/domain.objects/DeclaredAwsSesReceiptRuleSet';
 
 /**
  * .what = deletes an SES receipt rule set by primary/unique (name) or ref

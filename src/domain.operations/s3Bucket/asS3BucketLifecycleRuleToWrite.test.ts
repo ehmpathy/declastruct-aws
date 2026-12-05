@@ -1,6 +1,6 @@
 import { getError, given, then, when } from 'test-fns';
 
-import { DeclaredAwsS3BucketLifecycle } from '@src/domain.objects/DeclaredAwsS3BucketLifecycle';
+import { DeclaredAwsS3BucketLifecycle } from '@/src/domain.objects/DeclaredAwsS3BucketLifecycle';
 
 import { asS3BucketLifecycleRuleToWrite } from './asS3BucketLifecycleRuleToWrite';
 

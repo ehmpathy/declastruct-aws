@@ -9,9 +9,9 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { getEmailIdentity } from '@src/access/sdks/sdkSesv2/getEmailIdentity';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
+import { getEmailIdentity } from '@/src/access/sdks/sdkSesv2/getEmailIdentity';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
 
 import { castIntoDeclaredAwsSesEmailIdentity } from './castIntoDeclaredAwsSesEmailIdentity';
 

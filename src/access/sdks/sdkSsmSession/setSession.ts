@@ -1,7 +1,7 @@
 import { SSMClient, StartSessionCommand } from '@aws-sdk/client-ssm';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = starts an SSM session with an EC2 instance

@@ -8,8 +8,8 @@ import {
 } from '@aws-sdk/client-iam';
 import { BadRequestError, UnexpectedCodePathError } from 'helpful-errors';
 
-import { getAwsClientConfig } from '@src/access/sdks/getAwsClientConfig';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = the name prefix every throwaway test user must carry

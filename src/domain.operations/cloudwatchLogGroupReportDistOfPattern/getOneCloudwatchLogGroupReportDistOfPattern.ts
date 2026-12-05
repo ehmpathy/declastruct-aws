@@ -14,8 +14,8 @@ import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCloudwatchLogGroupReportDistOfPattern } from '@src/domain.objects/DeclaredAwsCloudwatchLogGroupReportDistOfPattern';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCloudwatchLogGroupReportDistOfPattern } from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroupReportDistOfPattern';
 
 import { castIntoDeclaredAwsCloudwatchLogGroupReportDistOfPattern } from './castIntoDeclaredAwsCloudwatchLogGroupReportDistOfPattern';
 

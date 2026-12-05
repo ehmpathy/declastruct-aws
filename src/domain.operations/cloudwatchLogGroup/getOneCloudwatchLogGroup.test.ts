@@ -4,7 +4,7 @@ import {
 } from '@aws-sdk/client-cloudwatch-logs';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import * as castModule from './castIntoDeclaredAwsCloudwatchLogGroup';
 import { getOneCloudwatchLogGroup } from './getOneCloudwatchLogGroup';

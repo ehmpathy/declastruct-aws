@@ -4,10 +4,10 @@ import {
 } from '@aws-sdk/client-organizations';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as getOneAccountModule from '@/src/domain.operations/organizationAccount/getOneOrganizationAccount';
+import * as getOnePolicyModule from '@/src/domain.operations/organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
 
-import * as getOneAccountModule from '../organizationAccount/getOneOrganizationAccount';
-import * as getOnePolicyModule from '../organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
 import * as getOneAttachmentModule from './getOneOrganizationServiceControlPolicyAttachment';
 import { setOrganizationServiceControlPolicyAttachment } from './setOrganizationServiceControlPolicyAttachment';
 

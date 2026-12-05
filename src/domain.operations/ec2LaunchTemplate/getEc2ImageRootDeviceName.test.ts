@@ -3,7 +3,7 @@ import { mockClient } from 'aws-sdk-client-mock';
 import { getError } from 'helpful-errors';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import { getEc2ImageRootDeviceName } from './getEc2ImageRootDeviceName';
 

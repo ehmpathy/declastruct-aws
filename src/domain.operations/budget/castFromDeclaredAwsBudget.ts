@@ -1,6 +1,6 @@
 import type { Budget } from '@aws-sdk/client-budgets';
 
-import type { DeclaredAwsBudget } from '@src/domain.objects/DeclaredAwsBudget';
+import type { DeclaredAwsBudget } from '@/src/domain.objects/DeclaredAwsBudget';
 
 /**
  * .what = maps a DeclaredAwsBudget into the AWS Budget request shape

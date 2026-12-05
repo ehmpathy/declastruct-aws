@@ -1,7 +1,7 @@
 import type { Ref, RefByPrimary, RefByUnique } from 'domain-objects';
 import type { PickOne } from 'type-fns';
 
-import type { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
+import type { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
 
 import { asSnsTopicArn } from './asSnsTopicArn';
 import { asSnsTopicName } from './asSnsTopicName';

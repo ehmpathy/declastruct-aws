@@ -8,7 +8,7 @@ import {
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 
-import { DeclaredAwsSsmParameterSecure } from '@src/domain.objects/DeclaredAwsSsmParameterSecure';
+import { DeclaredAwsSsmParameterSecure } from '@/src/domain.objects/DeclaredAwsSsmParameterSecure';
 
 /**
  * .what = derives the ssm parameter name (path) from a secret's ref, unique key, or primary key

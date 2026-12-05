@@ -1,6 +1,6 @@
 import { BadRequestError } from 'helpful-errors';
 
-import type { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
+import type { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
 
 /**
  * .what = rejects an attempt to un-version a live Enabled/Suspended bucket, BEFORE any write (I-1,

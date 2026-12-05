@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsVpcRouteTable } from '@src/domain.objects/DeclaredAwsVpcRouteTable';
-import { delVpcRouteTable } from '@src/domain.operations/vpcRouteTable/delVpcRouteTable';
-import { getOneVpcRouteTable } from '@src/domain.operations/vpcRouteTable/getOneVpcRouteTable';
-import { setVpcRouteTable } from '@src/domain.operations/vpcRouteTable/setVpcRouteTable';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsVpcRouteTable } from '@/src/domain.objects/DeclaredAwsVpcRouteTable';
+import { delVpcRouteTable } from '@/src/domain.operations/vpcRouteTable/delVpcRouteTable';
+import { getOneVpcRouteTable } from '@/src/domain.operations/vpcRouteTable/getOneVpcRouteTable';
+import { setVpcRouteTable } from '@/src/domain.operations/vpcRouteTable/setVpcRouteTable';
 
 /**
  * .what = declastruct DAO for AWS VPC route table resources

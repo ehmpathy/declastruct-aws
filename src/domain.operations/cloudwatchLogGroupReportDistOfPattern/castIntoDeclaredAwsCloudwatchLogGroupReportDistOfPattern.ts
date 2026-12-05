@@ -7,11 +7,11 @@ import {
 } from 'domain-objects';
 import { assure } from 'type-fns';
 
-import type { DeclaredAwsCloudwatchLogGroup } from '@src/domain.objects/DeclaredAwsCloudwatchLogGroup';
+import type { DeclaredAwsCloudwatchLogGroup } from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroup';
 import {
   DeclaredAwsCloudwatchLogGroupReportDistOfPattern,
   DeclaredAwsCloudwatchLogGroupReportDistOfPatternRow,
-} from '@src/domain.objects/DeclaredAwsCloudwatchLogGroupReportDistOfPattern';
+} from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroupReportDistOfPattern';
 
 /**
  * .what = input for castIntoDeclaredAwsCloudwatchLogGroupReportDistOfPattern

@@ -1,7 +1,7 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsSesReceiptRuleSet } from '@src/domain.objects/DeclaredAwsSesReceiptRuleSet';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsSesReceiptRuleSet } from '@/src/domain.objects/DeclaredAwsSesReceiptRuleSet';
 
 import { delSesReceiptRuleSet } from './delSesReceiptRuleSet';
 import { getOneSesReceiptRuleSet } from './getOneSesReceiptRuleSet';

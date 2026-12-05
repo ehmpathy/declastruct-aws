@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSesAccountDetails } from '@src/domain.objects/DeclaredAwsSesAccountDetails';
-import { getOneSesAccountDetails } from '@src/domain.operations/sesAccountDetails/getOneSesAccountDetails';
-import { setSesAccountDetails } from '@src/domain.operations/sesAccountDetails/setSesAccountDetails';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSesAccountDetails } from '@/src/domain.objects/DeclaredAwsSesAccountDetails';
+import { getOneSesAccountDetails } from '@/src/domain.operations/sesAccountDetails/getOneSesAccountDetails';
+import { setSesAccountDetails } from '@/src/domain.operations/sesAccountDetails/setSesAccountDetails';
 
 /**
  * .what = declastruct DAO for the SES account production-access posture (the sandbox exit)

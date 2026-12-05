@@ -3,15 +3,15 @@ import { RefByUnique } from 'domain-objects';
 import {
   DeclaredAwsSesCloudwatchDimension,
   isSesCloudwatchDimensionSource,
-} from '@src/domain.objects/DeclaredAwsSesCloudwatchDimension';
-import type { DeclaredAwsSesConfigurationSet } from '@src/domain.objects/DeclaredAwsSesConfigurationSet';
+} from '@/src/domain.objects/DeclaredAwsSesCloudwatchDimension';
+import type { DeclaredAwsSesConfigurationSet } from '@/src/domain.objects/DeclaredAwsSesConfigurationSet';
 import {
   DeclaredAwsSesConfigurationSetEventDestination,
   isSesEventType,
-} from '@src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
-import { DeclaredAwsSesEventSink } from '@src/domain.objects/DeclaredAwsSesEventSink';
-import type { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
-import { asSnsTopicName } from '@src/domain.operations/snsTopic/asSnsTopicName';
+} from '@/src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
+import { DeclaredAwsSesEventSink } from '@/src/domain.objects/DeclaredAwsSesEventSink';
+import type { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
+import { asSnsTopicName } from '@/src/domain.operations/snsTopic/asSnsTopicName';
 
 /**
  * .what = transforms a raw SES event destination read into

@@ -1,4 +1,4 @@
-import { DeclaredAwsLambdaCode } from '@src/domain.objects/DeclaredAwsLambdaCode';
+import { DeclaredAwsLambdaCode } from '@/src/domain.objects/DeclaredAwsLambdaCode';
 
 import { calcAwsLambdaCodeHash } from './utils/calcAwsLambdaCodeHash';
 

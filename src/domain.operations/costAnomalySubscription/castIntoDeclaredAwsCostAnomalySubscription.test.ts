@@ -2,7 +2,7 @@ import type { AnomalySubscription } from '@aws-sdk/client-cost-explorer';
 import { RefByUnique } from 'domain-objects';
 import { given, then, when } from 'test-fns';
 
-import type { DeclaredAwsCostAnomalyMonitor } from '@src/domain.objects/DeclaredAwsCostAnomalyMonitor';
+import type { DeclaredAwsCostAnomalyMonitor } from '@/src/domain.objects/DeclaredAwsCostAnomalyMonitor';
 
 import { castIntoDeclaredAwsCostAnomalySubscription } from './castIntoDeclaredAwsCostAnomalySubscription';
 

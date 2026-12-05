@@ -1,7 +1,7 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
 
 import { delSesEmailIdentity } from './delSesEmailIdentity';
 import { getOneSesEmailIdentity } from './getOneSesEmailIdentity';

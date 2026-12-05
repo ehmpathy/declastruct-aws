@@ -1,9 +1,8 @@
 import { GetAccountCommand, SESv2Client } from '@aws-sdk/client-sesv2';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-
-import { getAwsClientConfig } from '../getAwsClientConfig';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = reads the SES account-level attributes (production-access flag, enforcement

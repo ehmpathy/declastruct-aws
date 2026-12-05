@@ -3,12 +3,12 @@ import type { RefByUnique } from 'domain-objects';
 import type {
   ReceiptActionResolved,
   ReceiptRuleResolved,
-} from '@src/access/sdks/sdkSes/ReceiptRuleResolved';
-import type { DeclaredAwsSesReceiptAction } from '@src/domain.objects/DeclaredAwsSesReceiptAction';
-import type { DeclaredAwsSesReceiptRule } from '@src/domain.objects/DeclaredAwsSesReceiptRule';
-import type { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
-import { asSnsTopicArn } from '@src/domain.operations/snsTopic/asSnsTopicArn';
-import { assertExactlyOnePresent } from '@src/infra/validation/assertExactlyOnePresent';
+} from '@/src/access/sdks/sdkSes/ReceiptRuleResolved';
+import type { DeclaredAwsSesReceiptAction } from '@/src/domain.objects/DeclaredAwsSesReceiptAction';
+import type { DeclaredAwsSesReceiptRule } from '@/src/domain.objects/DeclaredAwsSesReceiptRule';
+import type { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
+import { asSnsTopicArn } from '@/src/domain.operations/snsTopic/asSnsTopicArn';
+import { assertExactlyOnePresent } from '@/src/infra/validation/assertExactlyOnePresent';
 
 /**
  * .what = derives a raw topic arn from a topic ref (null passes through)

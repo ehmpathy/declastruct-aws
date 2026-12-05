@@ -2,11 +2,11 @@ import { genDeclastructDao } from 'declastruct';
 import type { RefByUnique } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsOrganizationPolicyEligibility } from '@src/domain.objects/DeclaredAwsOrganizationPolicyEligibility';
-import { delOrganizationPolicyEligibility } from '@src/domain.operations/organizationPolicyEligibility/delOrganizationPolicyEligibility';
-import { getOneOrganizationPolicyEligibility } from '@src/domain.operations/organizationPolicyEligibility/getOneOrganizationPolicyEligibility';
-import { setOrganizationPolicyEligibility } from '@src/domain.operations/organizationPolicyEligibility/setOrganizationPolicyEligibility';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsOrganizationPolicyEligibility } from '@/src/domain.objects/DeclaredAwsOrganizationPolicyEligibility';
+import { delOrganizationPolicyEligibility } from '@/src/domain.operations/organizationPolicyEligibility/delOrganizationPolicyEligibility';
+import { getOneOrganizationPolicyEligibility } from '@/src/domain.operations/organizationPolicyEligibility/getOneOrganizationPolicyEligibility';
+import { setOrganizationPolicyEligibility } from '@/src/domain.operations/organizationPolicyEligibility/setOrganizationPolicyEligibility';
 
 /**
  * .what = declastruct DAO for AWS Organization Policy Eligibility

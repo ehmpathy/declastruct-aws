@@ -9,16 +9,16 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { getAwsClientConfig } from '@src/access/sdks/getAwsClientConfig';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
-import type { DeclaredAwsEc2LaunchTemplate } from '@src/domain.objects/DeclaredAwsEc2LaunchTemplate';
-import { DeclaredAwsVpcSecurityGroup } from '@src/domain.objects/DeclaredAwsVpcSecurityGroup';
-import { DeclaredAwsVpcSubnet } from '@src/domain.objects/DeclaredAwsVpcSubnet';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
+import type { DeclaredAwsEc2LaunchTemplate } from '@/src/domain.objects/DeclaredAwsEc2LaunchTemplate';
+import { DeclaredAwsVpcSecurityGroup } from '@/src/domain.objects/DeclaredAwsVpcSecurityGroup';
+import { DeclaredAwsVpcSubnet } from '@/src/domain.objects/DeclaredAwsVpcSubnet';
+import { getEc2LaunchTemplate } from '@/src/domain.operations/ec2LaunchTemplate/getEc2LaunchTemplate';
+import { getOneVpcSecurityGroup } from '@/src/domain.operations/vpcSecurityGroup/getOneVpcSecurityGroup';
+import { getOneVpcSubnet } from '@/src/domain.operations/vpcSubnet/getOneVpcSubnet';
 
-import { getEc2LaunchTemplate } from '../ec2LaunchTemplate/getEc2LaunchTemplate';
-import { getOneVpcSecurityGroup } from '../vpcSecurityGroup/getOneVpcSecurityGroup';
-import { getOneVpcSubnet } from '../vpcSubnet/getOneVpcSubnet';
 import { getEc2Instance } from './getEc2Instance';
 import { getEc2InstanceImmutableDrift } from './getEc2InstanceImmutableDrift';
 

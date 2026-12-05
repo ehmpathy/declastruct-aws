@@ -4,9 +4,9 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { delConfigurationSet } from '@src/access/sdks/sdkSesv2/delConfigurationSet';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesConfigurationSet } from '@src/domain.objects/DeclaredAwsSesConfigurationSet';
+import { delConfigurationSet } from '@/src/access/sdks/sdkSesv2/delConfigurationSet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesConfigurationSet } from '@/src/domain.objects/DeclaredAwsSesConfigurationSet';
 
 /**
  * .what = deletes an SES configuration set by primary/unique (name) or ref

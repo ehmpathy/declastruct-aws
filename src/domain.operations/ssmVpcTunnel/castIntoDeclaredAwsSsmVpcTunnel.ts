@@ -5,7 +5,7 @@ import {
 } from 'domain-objects';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsSsmVpcTunnel } from '@src/domain.objects/DeclaredAwsSsmVpcTunnel';
+import { DeclaredAwsSsmVpcTunnel } from '@/src/domain.objects/DeclaredAwsSsmVpcTunnel';
 
 /**
  * .what = transforms tunnel unique ref + status into DeclaredAwsSsmVpcTunnel

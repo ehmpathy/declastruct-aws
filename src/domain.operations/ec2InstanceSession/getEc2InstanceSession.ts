@@ -2,13 +2,13 @@ import { DescribeInstancesCommand, EC2Client } from '@aws-sdk/client-ec2';
 import type { Ref } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 import {
   DeclaredAwsEc2InstanceSession,
   type DeclaredAwsEc2InstanceSession as DeclaredAwsEc2InstanceSessionType,
-} from '@src/domain.objects/DeclaredAwsEc2InstanceSession';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
+} from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
 
 import { asEc2InstanceSessionStatus } from './asEc2InstanceSessionStatus';
 

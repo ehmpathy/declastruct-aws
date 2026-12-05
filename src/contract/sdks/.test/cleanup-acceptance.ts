@@ -2,7 +2,7 @@ import {
   delEc2Instance,
   delEc2LaunchTemplate,
   getDeclastructAwsProvider,
-} from '../../../sdks';
+} from '@/src/sdks';
 
 const log = console;
 

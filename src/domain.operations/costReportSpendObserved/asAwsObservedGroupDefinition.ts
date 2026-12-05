@@ -1,6 +1,6 @@
 import type { GroupDefinition } from '@aws-sdk/client-cost-explorer';
 
-import type { DeclaredAwsCostReportSpendObservedGroupBy } from '@src/domain.objects/DeclaredAwsCostReportSpendObserved';
+import type { DeclaredAwsCostReportSpendObservedGroupBy } from '@/src/domain.objects/DeclaredAwsCostReportSpendObserved';
 
 /**
  * .what = maps the domain groupBy to the AWS GroupDefinition

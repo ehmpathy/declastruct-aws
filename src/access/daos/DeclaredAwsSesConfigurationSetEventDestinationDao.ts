@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSesConfigurationSetEventDestination } from '@src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
-import { delSesConfigurationSetEventDestination } from '@src/domain.operations/sesConfigurationSetEventDestination/delSesConfigurationSetEventDestination';
-import { getOneSesConfigurationSetEventDestination } from '@src/domain.operations/sesConfigurationSetEventDestination/getOneSesConfigurationSetEventDestination';
-import { setSesConfigurationSetEventDestination } from '@src/domain.operations/sesConfigurationSetEventDestination/setSesConfigurationSetEventDestination';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSesConfigurationSetEventDestination } from '@/src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
+import { delSesConfigurationSetEventDestination } from '@/src/domain.operations/sesConfigurationSetEventDestination/delSesConfigurationSetEventDestination';
+import { getOneSesConfigurationSetEventDestination } from '@/src/domain.operations/sesConfigurationSetEventDestination/getOneSesConfigurationSetEventDestination';
+import { setSesConfigurationSetEventDestination } from '@/src/domain.operations/sesConfigurationSetEventDestination/setSesConfigurationSetEventDestination';
 
 /**
  * .what = declastruct DAO for AWS SES Configuration Set Event Destination resources

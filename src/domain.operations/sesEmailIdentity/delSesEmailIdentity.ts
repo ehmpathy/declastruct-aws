@@ -4,9 +4,9 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { delEmailIdentity } from '@src/access/sdks/sdkSesv2/delEmailIdentity';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
+import { delEmailIdentity } from '@/src/access/sdks/sdkSesv2/delEmailIdentity';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
 
 /**
  * .what = deletes an SES email identity by primary/unique (identity) or ref

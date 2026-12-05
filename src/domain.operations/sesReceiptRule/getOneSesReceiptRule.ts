@@ -2,9 +2,9 @@ import { asProcedure } from 'as-procedure';
 import type { RefByUnique } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { getReceiptRule } from '@src/access/sdks/sdkSes/getReceiptRule';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesReceiptRule } from '@src/domain.objects/DeclaredAwsSesReceiptRule';
+import { getReceiptRule } from '@/src/access/sdks/sdkSes/getReceiptRule';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesReceiptRule } from '@/src/domain.objects/DeclaredAwsSesReceiptRule';
 
 import { castIntoDeclaredAwsSesReceiptRule } from './castIntoDeclaredAwsSesReceiptRule';
 

@@ -2,9 +2,9 @@ import { asProcedure } from 'as-procedure';
 import type { HasReadonly, RefByUnique } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { getAccount } from '@src/access/sdks/sdkSesv2/getAccount';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesAccountDetails } from '@src/domain.objects/DeclaredAwsSesAccountDetails';
+import { getAccount } from '@/src/access/sdks/sdkSesv2/getAccount';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesAccountDetails } from '@/src/domain.objects/DeclaredAwsSesAccountDetails';
 
 import { castIntoDeclaredAwsSesAccountDetails } from './castIntoDeclaredAwsSesAccountDetails';
 

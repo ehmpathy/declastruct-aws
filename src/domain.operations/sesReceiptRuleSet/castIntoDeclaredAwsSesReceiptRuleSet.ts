@@ -1,4 +1,4 @@
-import { DeclaredAwsSesReceiptRuleSet } from '@src/domain.objects/DeclaredAwsSesReceiptRuleSet';
+import { DeclaredAwsSesReceiptRuleSet } from '@/src/domain.objects/DeclaredAwsSesReceiptRuleSet';
 
 /**
  * .what = transforms a raw SES receipt rule set (name + active) into

@@ -1,9 +1,9 @@
 import { BadRequestError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { sdkSsm } from '@src/access/sdks/sdkSsm';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
+import { sdkSsm } from '@/src/access/sdks/sdkSsm';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
 
 /**
  * .what = executes a shell command on an EC2 instance via SSM

@@ -13,10 +13,10 @@ import { BadRequestError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsCostExplorerClient } from '@src/access/sdks/getAwsCostExplorerClient';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsCostAnomalyMonitor } from '@src/domain.objects/DeclaredAwsCostAnomalyMonitor';
-import { getAllTagKeysToRemove } from '@src/domain.operations/tags/getAllTagKeysToRemove';
+import { getAwsCostExplorerClient } from '@/src/access/sdks/getAwsCostExplorerClient';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsCostAnomalyMonitor } from '@/src/domain.objects/DeclaredAwsCostAnomalyMonitor';
+import { getAllTagKeysToRemove } from '@/src/domain.operations/tags/getAllTagKeysToRemove';
 
 import { getOneCostAnomalyMonitor } from './getOneCostAnomalyMonitor';
 import { isDimensionalMonitorLimitError } from './isDimensionalMonitorLimitError';

@@ -1,6 +1,6 @@
 import type { RefByPrimary } from 'domain-objects';
 
-import type { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
+import type { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 
 /**
  * .what = reads the instance a key was recorded against, as a primary ref, from a

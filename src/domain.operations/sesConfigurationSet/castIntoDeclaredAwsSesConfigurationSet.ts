@@ -1,8 +1,8 @@
 import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsSesConfigurationSet } from '@src/domain.objects/DeclaredAwsSesConfigurationSet';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+import { DeclaredAwsSesConfigurationSet } from '@/src/domain.objects/DeclaredAwsSesConfigurationSet';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 
 /**
  * .what = transforms a raw SES configuration set (name + tags) into

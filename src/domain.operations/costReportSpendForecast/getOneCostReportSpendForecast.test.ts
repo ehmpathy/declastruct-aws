@@ -2,8 +2,8 @@ import { GetCostForecastCommand } from '@aws-sdk/client-cost-explorer';
 import { asIsoTimeStamp } from 'iso-time';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as clientModule from '@src/access/sdks/getAwsCostExplorerClient';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as clientModule from '@/src/access/sdks/getAwsCostExplorerClient';
 
 import * as castModule from './castIntoDeclaredAwsCostReportSpendForecast';
 import { getOneCostReportSpendForecast } from './getOneCostReportSpendForecast';
@@ -12,7 +12,7 @@ import { getOneCostReportSpendForecast } from './getOneCostReportSpendForecast';
 jest.mock('with-simple-cache', () => ({
   withSimpleCacheAsync: (logic: unknown) => logic,
 }));
-jest.mock('@src/access/sdks/getAwsCostExplorerClient');
+jest.mock('@/src/access/sdks/getAwsCostExplorerClient');
 jest.mock('./castIntoDeclaredAwsCostReportSpendForecast');
 
 const mockSend = jest.fn();
@@ -27,8 +27,8 @@ const baseInput = {
   by: {
     unique: {
       range: {
-        since: asIsoTimeStamp('2027-01-01T00:00:00.000Z'),
-        until: asIsoTimeStamp('2027-02-01T00:00:00.000Z'),
+        since: asIsoTimeStamp(new Date('2027-01-01').toISOString()),
+        until: asIsoTimeStamp(new Date('2027-02-01').toISOString()),
       },
       granularity: 'MONTHLY' as const,
       metric: 'UnblendedCost',

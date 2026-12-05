@@ -1,4 +1,4 @@
-import type { getConfigurationSetEventDestinations } from '@src/access/sdks/sdkSesv2/getConfigurationSetEventDestinations';
+import type { getConfigurationSetEventDestinations } from '@/src/access/sdks/sdkSesv2/getConfigurationSetEventDestinations';
 
 /**
  * .what = the friendly event-destination shape read off a configuration set

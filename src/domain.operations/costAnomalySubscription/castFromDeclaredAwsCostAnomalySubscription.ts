@@ -1,6 +1,6 @@
 import type { AnomalySubscription } from '@aws-sdk/client-cost-explorer';
 
-import type { DeclaredAwsCostAnomalySubscription } from '@src/domain.objects/DeclaredAwsCostAnomalySubscription';
+import type { DeclaredAwsCostAnomalySubscription } from '@/src/domain.objects/DeclaredAwsCostAnomalySubscription';
 
 /**
  * .what = maps a DeclaredAwsCostAnomalySubscription into the AWS AnomalySubscription

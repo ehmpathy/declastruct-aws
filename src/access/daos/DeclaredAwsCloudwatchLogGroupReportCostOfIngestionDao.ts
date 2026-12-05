@@ -2,9 +2,9 @@ import { genDeclastructDao } from 'declastruct';
 import { BadRequestError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCloudwatchLogGroupReportCostOfIngestion } from '@src/domain.objects/DeclaredAwsCloudwatchLogGroupReportCostOfIngestion';
-import { getOneCloudwatchLogGroupReportCostOfIngestion } from '@src/domain.operations/cloudwatchLogGroupReportCostOfIngestion/getOneCloudwatchLogGroupReportCostOfIngestion';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCloudwatchLogGroupReportCostOfIngestion } from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroupReportCostOfIngestion';
+import { getOneCloudwatchLogGroupReportCostOfIngestion } from '@/src/domain.operations/cloudwatchLogGroupReportCostOfIngestion/getOneCloudwatchLogGroupReportCostOfIngestion';
 
 /**
  * .what = declastruct DAO for log group ingestion cost reports

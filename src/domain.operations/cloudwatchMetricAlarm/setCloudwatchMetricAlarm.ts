@@ -10,9 +10,9 @@ import { BadRequestError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsCloudwatchMetricAlarm } from '@src/domain.objects/DeclaredAwsCloudwatchMetricAlarm';
-import { getAllTagKeysToRemove } from '@src/domain.operations/tags/getAllTagKeysToRemove';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsCloudwatchMetricAlarm } from '@/src/domain.objects/DeclaredAwsCloudwatchMetricAlarm';
+import { getAllTagKeysToRemove } from '@/src/domain.operations/tags/getAllTagKeysToRemove';
 
 import { getOneCloudwatchMetricAlarm } from './getOneCloudwatchMetricAlarm';
 

@@ -1,4 +1,4 @@
-import type { S3BucketLifecycleParams } from '@src/domain.objects/S3BucketLifecycleParams';
+import type { S3BucketLifecycleParams } from '@/src/domain.objects/S3BucketLifecycleParams';
 
 /**
  * .what = a transition list as SORTED comparable keys, so two lists compare as sets

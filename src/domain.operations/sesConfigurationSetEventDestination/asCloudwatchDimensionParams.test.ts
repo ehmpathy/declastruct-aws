@@ -1,4 +1,4 @@
-import { DeclaredAwsSesCloudwatchDimension } from '@src/domain.objects/DeclaredAwsSesCloudwatchDimension';
+import { DeclaredAwsSesCloudwatchDimension } from '@/src/domain.objects/DeclaredAwsSesCloudwatchDimension';
 
 import { asCloudwatchDimensionParams } from './asCloudwatchDimensionParams';
 

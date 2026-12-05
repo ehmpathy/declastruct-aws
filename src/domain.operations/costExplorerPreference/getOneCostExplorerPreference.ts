@@ -7,11 +7,11 @@ import type { RefByUnique } from 'domain-objects';
 import { HelpfulError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsCostExplorerClient } from '@src/access/sdks/getAwsCostExplorerClient';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCostExplorerPreference } from '@src/domain.objects/DeclaredAwsCostExplorerPreference';
+import { getAwsCostExplorerClient } from '@/src/access/sdks/getAwsCostExplorerClient';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCostExplorerPreference } from '@/src/domain.objects/DeclaredAwsCostExplorerPreference';
+import { isTolerableAwsCostReportError } from '@/src/domain.operations/costReport/isTolerableAwsCostReportError';
 
-import { isTolerableAwsCostReportError } from '../costReport/isTolerableAwsCostReportError';
 import { COST_EXPLORER_PREFERENCE_FEATURES } from './COST_EXPLORER_PREFERENCE_FEATURES';
 import { isResourceLevelDataOptInDisabledError } from './isResourceLevelDataOptInDisabledError';
 import { isRightsizeOptInDisabledError } from './isRightsizeOptInDisabledError';

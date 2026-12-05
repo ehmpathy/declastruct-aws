@@ -16,8 +16,8 @@ import { asProcedure } from 'as-procedure';
 import type { RefByPrimary } from 'domain-objects';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpc } from '@src/domain.objects/DeclaredAwsVpc';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpc } from '@/src/domain.objects/DeclaredAwsVpc';
 
 /** .what = swallow an aws "already gone" error so the teardown stays idempotent */
 const ignoreIfNotFound = async (act: () => Promise<unknown>): Promise<void> => {

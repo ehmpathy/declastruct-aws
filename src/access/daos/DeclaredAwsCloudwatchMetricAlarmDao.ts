@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCloudwatchMetricAlarm } from '@src/domain.objects/DeclaredAwsCloudwatchMetricAlarm';
-import { delCloudwatchMetricAlarm } from '@src/domain.operations/cloudwatchMetricAlarm/delCloudwatchMetricAlarm';
-import { getOneCloudwatchMetricAlarm } from '@src/domain.operations/cloudwatchMetricAlarm/getOneCloudwatchMetricAlarm';
-import { setCloudwatchMetricAlarm } from '@src/domain.operations/cloudwatchMetricAlarm/setCloudwatchMetricAlarm';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCloudwatchMetricAlarm } from '@/src/domain.objects/DeclaredAwsCloudwatchMetricAlarm';
+import { delCloudwatchMetricAlarm } from '@/src/domain.operations/cloudwatchMetricAlarm/delCloudwatchMetricAlarm';
+import { getOneCloudwatchMetricAlarm } from '@/src/domain.operations/cloudwatchMetricAlarm/getOneCloudwatchMetricAlarm';
+import { setCloudwatchMetricAlarm } from '@/src/domain.operations/cloudwatchMetricAlarm/setCloudwatchMetricAlarm';
 
 /**
  * .what = declastruct DAO for AWS CloudWatch metric alarm resources

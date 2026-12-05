@@ -5,9 +5,9 @@ import {
 import type { UniDateTime } from '@ehmpathy/uni-time';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as getAllCloudwatchLogGroupsModule from '@src/domain.operations/cloudwatchLogGroup/getAllCloudwatchLogGroups';
-import * as getOneCloudwatchLogGroupModule from '@src/domain.operations/cloudwatchLogGroup/getOneCloudwatchLogGroup';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as getAllCloudwatchLogGroupsModule from '@/src/domain.operations/cloudwatchLogGroup/getAllCloudwatchLogGroups';
+import * as getOneCloudwatchLogGroupModule from '@/src/domain.operations/cloudwatchLogGroup/getOneCloudwatchLogGroup';
 
 import * as castModule from './castIntoDeclaredAwsCloudwatchLogGroupReportCostOfIngestion';
 import { getOneCloudwatchLogGroupReportCostOfIngestion } from './getOneCloudwatchLogGroupReportCostOfIngestion';
@@ -34,8 +34,10 @@ describe('getOneCloudwatchLogGroupReportCostOfIngestion', () => {
       unique: {
         logGroupFilter: { prefix: '/aws/lambda/' },
         range: {
-          since: '2024-11-01T00:00:00.000Z' as UniDateTime,
-          until: '2024-11-30T23:59:59.000Z' as UniDateTime,
+          since: new Date('2024-11-01').toISOString() as UniDateTime,
+          until: new Date(
+            Date.parse('2024-12-01') - 1000,
+          ).toISOString() as UniDateTime, // last second of november
         },
       },
     },

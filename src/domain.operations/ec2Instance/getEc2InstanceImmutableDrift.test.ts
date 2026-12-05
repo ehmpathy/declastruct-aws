@@ -1,4 +1,4 @@
-import { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
+import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 
 import { getEc2InstanceImmutableDrift } from './getEc2InstanceImmutableDrift';
 

@@ -3,8 +3,8 @@ import { isUniDateTime } from '@ehmpathy/uni-time';
 import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { assure, isPresent } from 'type-fns';
 
-import { DeclaredAwsLambda } from '@src/domain.objects/DeclaredAwsLambda';
-import { DeclaredAwsLambdaCode } from '@src/domain.objects/DeclaredAwsLambdaCode';
+import { DeclaredAwsLambda } from '@/src/domain.objects/DeclaredAwsLambda';
+import { DeclaredAwsLambdaCode } from '@/src/domain.objects/DeclaredAwsLambdaCode';
 
 import { asHashFromBase64 } from './utils/asHashFromBase64';
 import { parseRoleArnIntoRef } from './utils/parseRoleArnIntoRef';

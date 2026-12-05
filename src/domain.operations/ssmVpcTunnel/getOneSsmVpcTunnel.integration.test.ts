@@ -3,7 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { given, then, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
 
 import { getOneSsmVpcTunnel } from './getOneSsmVpcTunnel';
 

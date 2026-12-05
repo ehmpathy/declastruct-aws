@@ -3,8 +3,8 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsVpcSecurityGroup } from '@src/domain.objects/DeclaredAwsVpcSecurityGroup';
-import type { DeclaredAwsVpcSecurityGroupRule } from '@src/domain.objects/DeclaredAwsVpcSecurityGroupRule';
+import { DeclaredAwsVpcSecurityGroup } from '@/src/domain.objects/DeclaredAwsVpcSecurityGroup';
+import type { DeclaredAwsVpcSecurityGroupRule } from '@/src/domain.objects/DeclaredAwsVpcSecurityGroupRule';
 
 /**
  * .what = maps AWS IpProtocol to domain protocol

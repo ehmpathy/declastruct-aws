@@ -5,11 +5,11 @@ import {
 } from '@aws-sdk/client-organizations';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as getOneOrgModule from '@/src/domain.operations/organization/getOneOrganization';
+import * as getOneAccountModule from '@/src/domain.operations/organizationAccount/getOneOrganizationAccount';
+import * as getOnePolicyModule from '@/src/domain.operations/organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
 
-import * as getOneOrgModule from '../organization/getOneOrganization';
-import * as getOneAccountModule from '../organizationAccount/getOneOrganizationAccount';
-import * as getOnePolicyModule from '../organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
 import { getAllOrganizationServiceControlPolicyAttachments } from './getAllOrganizationServiceControlPolicyAttachments';
 
 jest.mock('@aws-sdk/client-organizations');

@@ -4,10 +4,10 @@ import { BadRequestError, UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { setParameter } from '@src/access/sdks/sdkSsm/setParameter';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSsmParameterSecure } from '@src/domain.objects/DeclaredAwsSsmParameterSecure';
-import { reconcileSsmParameterTags } from '@src/domain.operations/ssmParameter/reconcileSsmParameterTags';
+import { setParameter } from '@/src/access/sdks/sdkSsm/setParameter';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSsmParameterSecure } from '@/src/domain.objects/DeclaredAwsSsmParameterSecure';
+import { reconcileSsmParameterTags } from '@/src/domain.operations/ssmParameter/reconcileSsmParameterTags';
 
 import { getOneSsmParameterSecure } from './getOneSsmParameterSecure';
 

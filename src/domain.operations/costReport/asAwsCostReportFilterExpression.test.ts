@@ -1,6 +1,6 @@
 import { given, then } from 'test-fns';
 
-import { DeclaredAwsCostReportFilter } from '@src/domain.objects/DeclaredAwsCostReportFilter';
+import { DeclaredAwsCostReportFilter } from '@/src/domain.objects/DeclaredAwsCostReportFilter';
 
 import { asAwsCostReportFilterExpression } from './asAwsCostReportFilterExpression';
 

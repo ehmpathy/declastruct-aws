@@ -10,11 +10,11 @@ import {
 import { BadRequestError } from 'helpful-errors';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
-import { DeclaredAwsEc2InstanceSession } from '@src/domain.objects/DeclaredAwsEc2InstanceSession';
-import { setEc2Instance } from '@src/domain.operations/ec2Instance/setEc2Instance';
-import { execSsmCommand } from '@src/domain.operations/ssmCommand/execSsmCommand';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
+import { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
+import { setEc2Instance } from '@/src/domain.operations/ec2Instance/setEc2Instance';
+import { execSsmCommand } from '@/src/domain.operations/ssmCommand/execSsmCommand';
 
 import { getEc2InstanceSession } from './getEc2InstanceSession';
 import { setEc2InstanceSession } from './setEc2InstanceSession';

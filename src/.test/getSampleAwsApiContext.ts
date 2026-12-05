@@ -1,7 +1,7 @@
 import { type ContextLogTrail, genLogMethods, LogLevel } from 'sdk-logs';
 
-import { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { getCredentials } from '@src/domain.operations/provider/getDeclastructAwsProvider';
+import { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { getCredentials } from '@/src/domain.operations/provider/getDeclastructAwsProvider';
 
 /**
  * .what = creates a sample AWS API context for testing

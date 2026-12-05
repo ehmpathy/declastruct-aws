@@ -10,10 +10,10 @@ import { BadRequestError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpcSubnet } from '@src/domain.objects/DeclaredAwsVpcSubnet';
-import { getOneVpcId } from '@src/domain.operations/vpc/getOneVpcId';
-import { getResourceOwnershipVerdict } from '@src/infra/ownership/getResourceOwnershipVerdict';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpcSubnet } from '@/src/domain.objects/DeclaredAwsVpcSubnet';
+import { getOneVpcId } from '@/src/domain.operations/vpc/getOneVpcId';
+import { getResourceOwnershipVerdict } from '@/src/infra/ownership/getResourceOwnershipVerdict';
 
 import { getOneVpcSubnet } from './getOneVpcSubnet';
 

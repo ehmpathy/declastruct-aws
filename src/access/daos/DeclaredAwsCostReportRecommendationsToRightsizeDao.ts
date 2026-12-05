@@ -1,8 +1,8 @@
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCostReportRecommendationsToRightsize } from '@src/domain.objects/DeclaredAwsCostReportRecommendationsToRightsize';
-import { getOneCostReportRecommendationsToRightsize } from '@src/domain.operations/costReportRecommendationsToRightsize/getOneCostReportRecommendationsToRightsize';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCostReportRecommendationsToRightsize } from '@/src/domain.objects/DeclaredAwsCostReportRecommendationsToRightsize';
+import { getOneCostReportRecommendationsToRightsize } from '@/src/domain.operations/costReportRecommendationsToRightsize/getOneCostReportRecommendationsToRightsize';
 
 import { genDeclastructReadonlyReportDao } from './genDeclastructReadonlyReportDao';
 

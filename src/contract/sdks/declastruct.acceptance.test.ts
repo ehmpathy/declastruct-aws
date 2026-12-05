@@ -9,33 +9,33 @@ import { join } from 'path';
 import { genLogMethods, LogLevel } from 'sdk-logs';
 import { given, then, useBeforeAll, when } from 'test-fns';
 
-import { DeclaredAwsCloudwatchLogGroupReportCostOfIngestionDao } from '@src/access/daos/DeclaredAwsCloudwatchLogGroupReportCostOfIngestionDao';
-import { DeclaredAwsCloudwatchLogGroupReportDistOfPatternDao } from '@src/access/daos/DeclaredAwsCloudwatchLogGroupReportDistOfPatternDao';
+import { DeclaredAwsCloudwatchLogGroupReportCostOfIngestionDao } from '@/src/access/daos/DeclaredAwsCloudwatchLogGroupReportCostOfIngestionDao';
+import { DeclaredAwsCloudwatchLogGroupReportDistOfPatternDao } from '@/src/access/daos/DeclaredAwsCloudwatchLogGroupReportDistOfPatternDao';
 // de-scope note (#75): the two RECOMMENDATION report DAOs are temporarily commented out —
 //   their acceptance reads hit Cost Explorer limits that abort CI; restore with the reads
 //   below when the shared s3 cost-report cache lands (handoff.s3-cache).
-// import { DeclaredAwsCostReportRecommendationsToPurchasePlanDao } from '@src/access/daos/DeclaredAwsCostReportRecommendationsToPurchasePlanDao';
-// import { DeclaredAwsCostReportRecommendationsToRightsizeDao } from '@src/access/daos/DeclaredAwsCostReportRecommendationsToRightsizeDao';
-import { DeclaredAwsCostReportSpendForecastDao } from '@src/access/daos/DeclaredAwsCostReportSpendForecastDao';
-import { DeclaredAwsCostReportSpendObservedByResourceDao } from '@src/access/daos/DeclaredAwsCostReportSpendObservedByResourceDao';
-import { DeclaredAwsCostReportSpendObservedDao } from '@src/access/daos/DeclaredAwsCostReportSpendObservedDao';
-import { delParameter } from '@src/access/sdks/sdkSsm/delParameter';
-import { setParameter } from '@src/access/sdks/sdkSsm/setParameter';
-import { ec2InstanceMetadataOptionsSecure } from '@src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
-import { DeclaredAwsEc2InstanceSession } from '@src/domain.objects/DeclaredAwsEc2InstanceSession';
-import { DeclaredAwsEc2SshKeyAuthorized } from '@src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
-import type { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
-import { DeclaredAwsSsmParameterSecure } from '@src/domain.objects/DeclaredAwsSsmParameterSecure';
-import { castIntoDeclaredAwsCostReportSpendObservedByResource } from '@src/domain.operations/costReportSpendObservedByResource/castIntoDeclaredAwsCostReportSpendObservedByResource';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
-import { setEc2InstanceSession } from '@src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
-import { asDeclaredAwsEc2InstanceMetadataOptions } from '@src/domain.operations/ec2LaunchTemplate/asDeclaredAwsEc2InstanceMetadataOptions';
-import { getOneEc2SshKeyAuthorized } from '@src/domain.operations/ec2SshKeyAuthorized/getOneEc2SshKeyAuthorized';
-import { setEc2SshKeyAuthorized } from '@src/domain.operations/ec2SshKeyAuthorized/setEc2SshKeyAuthorized';
-import { getAllIamUserAccessKeys } from '@src/domain.operations/iamUserAccessKey/getAllIamUserAccessKeys';
-import { getDeclastructAwsProvider } from '@src/domain.operations/provider/getDeclastructAwsProvider';
-import { getOneS3Bucket } from '@src/domain.operations/s3Bucket/getOneS3Bucket';
-import { setSsmParameterSecure } from '@src/domain.operations/ssmParameterSecure/setSsmParameterSecure';
+// import { DeclaredAwsCostReportRecommendationsToPurchasePlanDao } from '@/src/access/daos/DeclaredAwsCostReportRecommendationsToPurchasePlanDao';
+// import { DeclaredAwsCostReportRecommendationsToRightsizeDao } from '@/src/access/daos/DeclaredAwsCostReportRecommendationsToRightsizeDao';
+import { DeclaredAwsCostReportSpendForecastDao } from '@/src/access/daos/DeclaredAwsCostReportSpendForecastDao';
+import { DeclaredAwsCostReportSpendObservedByResourceDao } from '@/src/access/daos/DeclaredAwsCostReportSpendObservedByResourceDao';
+import { DeclaredAwsCostReportSpendObservedDao } from '@/src/access/daos/DeclaredAwsCostReportSpendObservedDao';
+import { delParameter } from '@/src/access/sdks/sdkSsm/delParameter';
+import { setParameter } from '@/src/access/sdks/sdkSsm/setParameter';
+import { ec2InstanceMetadataOptionsSecure } from '@/src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
+import { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
+import { DeclaredAwsEc2SshKeyAuthorized } from '@/src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
+import type { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
+import { DeclaredAwsSsmParameterSecure } from '@/src/domain.objects/DeclaredAwsSsmParameterSecure';
+import { castIntoDeclaredAwsCostReportSpendObservedByResource } from '@/src/domain.operations/costReportSpendObservedByResource/castIntoDeclaredAwsCostReportSpendObservedByResource';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
+import { setEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
+import { asDeclaredAwsEc2InstanceMetadataOptions } from '@/src/domain.operations/ec2LaunchTemplate/asDeclaredAwsEc2InstanceMetadataOptions';
+import { getOneEc2SshKeyAuthorized } from '@/src/domain.operations/ec2SshKeyAuthorized/getOneEc2SshKeyAuthorized';
+import { setEc2SshKeyAuthorized } from '@/src/domain.operations/ec2SshKeyAuthorized/setEc2SshKeyAuthorized';
+import { getAllIamUserAccessKeys } from '@/src/domain.operations/iamUserAccessKey/getAllIamUserAccessKeys';
+import { getDeclastructAwsProvider } from '@/src/domain.operations/provider/getDeclastructAwsProvider';
+import { getOneS3Bucket } from '@/src/domain.operations/s3Bucket/getOneS3Bucket';
+import { setSsmParameterSecure } from '@/src/domain.operations/ssmParameterSecure/setSsmParameterSecure';
 
 import {
   COST_REPORT_BY_RESOURCE_RANGE,

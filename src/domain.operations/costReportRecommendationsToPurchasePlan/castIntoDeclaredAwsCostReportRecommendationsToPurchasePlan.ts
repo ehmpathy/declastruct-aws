@@ -2,13 +2,13 @@ import type { GetSavingsPlansPurchaseRecommendationCommandOutput as SdkAwsGetSav
 import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsCostAmount } from '@src/domain.objects/DeclaredAwsCostAmount';
-import type { DeclaredAwsCostReportFilter } from '@src/domain.objects/DeclaredAwsCostReportFilter';
+import { DeclaredAwsCostAmount } from '@/src/domain.objects/DeclaredAwsCostAmount';
+import type { DeclaredAwsCostReportFilter } from '@/src/domain.objects/DeclaredAwsCostReportFilter';
 import {
   DeclaredAwsCostReportRecommendationsToPurchasePlan,
   DeclaredAwsCostReportRecommendationsToPurchasePlanItem,
   DeclaredAwsCostReportRecommendationsToPurchasePlanSummary,
-} from '@src/domain.objects/DeclaredAwsCostReportRecommendationsToPurchasePlan';
+} from '@/src/domain.objects/DeclaredAwsCostReportRecommendationsToPurchasePlan';
 
 /**
  * .what = transforms an aws purchase-plan recommendation response into the domain report

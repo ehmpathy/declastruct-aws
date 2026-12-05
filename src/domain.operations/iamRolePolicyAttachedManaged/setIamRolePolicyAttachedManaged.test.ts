@@ -5,9 +5,9 @@ import {
 } from '@aws-sdk/client-iam';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import { DeclaredAwsIamRoleDao } from '@src/access/daos/DeclaredAwsIamRoleDao';
-import { DeclaredAwsIamRolePolicyAttachedManaged } from '@src/domain.objects/DeclaredAwsIamRolePolicyAttachedManaged';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import { DeclaredAwsIamRoleDao } from '@/src/access/daos/DeclaredAwsIamRoleDao';
+import { DeclaredAwsIamRolePolicyAttachedManaged } from '@/src/domain.objects/DeclaredAwsIamRolePolicyAttachedManaged';
 
 import { setIamRolePolicyAttachedManaged } from './setIamRolePolicyAttachedManaged';
 

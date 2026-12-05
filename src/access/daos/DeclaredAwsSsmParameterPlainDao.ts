@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSsmParameterPlain } from '@src/domain.objects/DeclaredAwsSsmParameterPlain';
-import { delSsmParameterPlain } from '@src/domain.operations/ssmParameterPlain/delSsmParameterPlain';
-import { getOneSsmParameterPlain } from '@src/domain.operations/ssmParameterPlain/getOneSsmParameterPlain';
-import { setSsmParameterPlain } from '@src/domain.operations/ssmParameterPlain/setSsmParameterPlain';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSsmParameterPlain } from '@/src/domain.objects/DeclaredAwsSsmParameterPlain';
+import { delSsmParameterPlain } from '@/src/domain.operations/ssmParameterPlain/delSsmParameterPlain';
+import { getOneSsmParameterPlain } from '@/src/domain.operations/ssmParameterPlain/getOneSsmParameterPlain';
+import { setSsmParameterPlain } from '@/src/domain.operations/ssmParameterPlain/setSsmParameterPlain';
 
 /**
  * .what = declastruct DAO for plaintext AWS SSM Parameter resources

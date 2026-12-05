@@ -5,7 +5,7 @@ import { assure } from 'type-fns';
 import {
   DeclaredAwsSesAccountDetails,
   isSesReviewStatus,
-} from '@src/domain.objects/DeclaredAwsSesAccountDetails';
+} from '@/src/domain.objects/DeclaredAwsSesAccountDetails';
 
 /**
  * .what = transforms a raw SES GetAccount read into DeclaredAwsSesAccountDetails

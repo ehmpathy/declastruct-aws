@@ -4,9 +4,9 @@ import {
 } from '@aws-sdk/client-organizations';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as getRootIdModule from '@/src/domain.operations/organization/getOrganizationRootId';
 
-import * as getRootIdModule from '../organization/getOrganizationRootId';
 import { delOrganizationPolicyEligibility } from './delOrganizationPolicyEligibility';
 import * as getOneModule from './getOneOrganizationPolicyEligibility';
 

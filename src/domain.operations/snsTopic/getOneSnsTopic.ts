@@ -8,10 +8,10 @@ import type {
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { getTopicAttributes } from '@src/access/sdks/sdkSns/getTopicAttributes';
-import { listTopicTags } from '@src/access/sdks/sdkSns/listTopicTags';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
+import { getTopicAttributes } from '@/src/access/sdks/sdkSns/getTopicAttributes';
+import { listTopicTags } from '@/src/access/sdks/sdkSns/listTopicTags';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
 
 import { asSnsTopicRef } from './asSnsTopicRef';
 import { castIntoDeclaredAwsSnsTopic } from './castIntoDeclaredAwsSnsTopic';

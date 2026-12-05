@@ -1,11 +1,17 @@
+**/.claude/scheduled_tasks*
+*.bak.*
 *.bak.json
 *.local.json
 *.log
 *.plan.json
 *.tsbuildinfo
+.agent/.cache/
+.agent/.notes/
 .artifact
+.cache/
 .claude/scheduled_tasks.lock
 .env
+.log/slowtest/
 .serverless
 .temp
 .terraform
@@ -15,4 +21,6 @@
 coverage
 dist
 node_modules
-!.agent/.actors/actor.via.slug=.default/
+!.test*/**/node_modules
+!.test*/**/node_modules/**
+!.agent/.actors/actor.via.repo=ambient/

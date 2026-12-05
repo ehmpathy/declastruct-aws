@@ -5,9 +5,9 @@ import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsBudgetsClient } from '@src/access/sdks/getAwsBudgetsClient';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsBudgetNotification } from '@src/domain.objects/DeclaredAwsBudgetNotification';
+import { getAwsBudgetsClient } from '@/src/access/sdks/getAwsBudgetsClient';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsBudgetNotification } from '@/src/domain.objects/DeclaredAwsBudgetNotification';
 
 /**
  * .what = deletes a budget notification by unique tuple or ref

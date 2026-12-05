@@ -4,8 +4,8 @@ import {
 } from '@aws-sdk/client-cost-explorer';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as clientModule from '@src/access/sdks/getAwsCostExplorerClient';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as clientModule from '@/src/access/sdks/getAwsCostExplorerClient';
 
 import * as castModule from './castIntoDeclaredAwsCostReportRecommendationsToPurchasePlan';
 import { getOneCostReportRecommendationsToPurchasePlan } from './getOneCostReportRecommendationsToPurchasePlan';
@@ -14,7 +14,7 @@ import { getOneCostReportRecommendationsToPurchasePlan } from './getOneCostRepor
 jest.mock('with-simple-cache', () => ({
   withSimpleCacheAsync: (logic: unknown) => logic,
 }));
-jest.mock('@src/access/sdks/getAwsCostExplorerClient');
+jest.mock('@/src/access/sdks/getAwsCostExplorerClient');
 jest.mock('./castIntoDeclaredAwsCostReportRecommendationsToPurchasePlan');
 
 const mockSend = jest.fn();

@@ -4,12 +4,12 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import { asIsoTimeStamp } from 'iso-time';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsCostAmount } from '@src/domain.objects/DeclaredAwsCostAmount';
-import type { DeclaredAwsCostReportFilter } from '@src/domain.objects/DeclaredAwsCostReportFilter';
+import { DeclaredAwsCostAmount } from '@/src/domain.objects/DeclaredAwsCostAmount';
+import type { DeclaredAwsCostReportFilter } from '@/src/domain.objects/DeclaredAwsCostReportFilter';
 import {
   DeclaredAwsCostReportSpendForecast,
   DeclaredAwsCostReportSpendForecastPoint,
-} from '@src/domain.objects/DeclaredAwsCostReportSpendForecast';
+} from '@/src/domain.objects/DeclaredAwsCostReportSpendForecast';
 
 /**
  * .what = transforms a GetCostForecast response into the domain report

@@ -4,9 +4,9 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { setTopic } from '@src/access/sdks/sdkSns/setTopic';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
+import { setTopic } from '@/src/access/sdks/sdkSns/setTopic';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
 
 import { getOneSnsTopic } from './getOneSnsTopic';
 import { reconcileSnsTopicTags } from './reconcileSnsTopicTags';

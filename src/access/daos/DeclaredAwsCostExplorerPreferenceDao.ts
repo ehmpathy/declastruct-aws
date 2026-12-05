@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCostExplorerPreference } from '@src/domain.objects/DeclaredAwsCostExplorerPreference';
-import { getCostExplorerPreferenceGuidanceError } from '@src/domain.operations/costExplorerPreference/getCostExplorerPreferenceGuidanceError';
-import { getOneCostExplorerPreference } from '@src/domain.operations/costExplorerPreference/getOneCostExplorerPreference';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCostExplorerPreference } from '@/src/domain.objects/DeclaredAwsCostExplorerPreference';
+import { getCostExplorerPreferenceGuidanceError } from '@/src/domain.operations/costExplorerPreference/getCostExplorerPreferenceGuidanceError';
+import { getOneCostExplorerPreference } from '@/src/domain.operations/costExplorerPreference/getOneCostExplorerPreference';
 
 /**
  * .what = declastruct DAO for the Cost Explorer preference precondition

@@ -6,7 +6,7 @@ import {
 } from '@aws-sdk/client-ec2';
 import { BadRequestError } from 'helpful-errors';
 
-import { getResourceOwnershipVerdict } from '@src/infra/ownership/getResourceOwnershipVerdict';
+import { getResourceOwnershipVerdict } from '@/src/infra/ownership/getResourceOwnershipVerdict';
 
 /**
  * .what = reconciles a route table's subnet associations to exactly the desired set

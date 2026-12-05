@@ -6,12 +6,12 @@ import { BadRequestError, UnexpectedCodePathError } from 'helpful-errors';
 import * as path from 'path';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSsmVpcTunnel } from '@src/domain.objects/DeclaredAwsSsmVpcTunnel';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
-import { getEc2InstanceSession } from '@src/domain.operations/ec2InstanceSession/getEc2InstanceSession';
-import { setEc2InstanceSession } from '@src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
-import { getRdsCluster } from '@src/domain.operations/rdsCluster/getRdsCluster';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSsmVpcTunnel } from '@/src/domain.objects/DeclaredAwsSsmVpcTunnel';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
+import { getEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSession/getEc2InstanceSession';
+import { setEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
+import { getRdsCluster } from '@/src/domain.operations/rdsCluster/getRdsCluster';
 
 import { castIntoDeclaredAwsSsmVpcTunnel } from './castIntoDeclaredAwsSsmVpcTunnel';
 import { asSsmStartSessionArgs } from './utils/asSsmStartSessionArgs';

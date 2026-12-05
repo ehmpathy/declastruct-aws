@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsVpc } from '@src/domain.objects/DeclaredAwsVpc';
-import { delVpc } from '@src/domain.operations/vpc/delVpc';
-import { getOneVpc } from '@src/domain.operations/vpc/getOneVpc';
-import { setVpc } from '@src/domain.operations/vpc/setVpc';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsVpc } from '@/src/domain.objects/DeclaredAwsVpc';
+import { delVpc } from '@/src/domain.operations/vpc/delVpc';
+import { getOneVpc } from '@/src/domain.operations/vpc/getOneVpc';
+import { setVpc } from '@/src/domain.operations/vpc/setVpc';
 
 /**
  * .what = declastruct DAO for AWS VPC resources

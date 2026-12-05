@@ -33,7 +33,18 @@ ignores:
   # referenced only in jest testMatch exclusions ('!**/.yalc/**'), never imported —
   # depcheck cannot see that usage, so it must be ignored explicitly
   - yalc
+  - "@/*"
+  - "@/.*"
+  - rhachet*
+  - test-fns
+  - type-fns
+  - yaml
 ignorePatterns:
   # rmsafe soft-deletes files into this cache; stale trashed files must not be
   # scanned for deps (e.g. a removed file that still imported simple-log-methods)
   - .agent/.cache
+  - .agent/.actors
+  - .temp
+  - .claude
+  - .agent/repo=*
+  - "!.agent/repo=.this"

@@ -1,6 +1,6 @@
 import { getError, given, then, when } from 'test-fns';
 
-import { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
+import { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
 
 import { assertS3BucketVersionsNotRetracted } from './assertS3BucketVersionsNotRetracted';
 

@@ -3,12 +3,12 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { createConfigurationSetEventDestination } from '@src/access/sdks/sdkSesv2/createConfigurationSetEventDestination';
-import { updateConfigurationSetEventDestination } from '@src/access/sdks/sdkSesv2/updateConfigurationSetEventDestination';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesConfigurationSetEventDestination } from '@src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
-import { asSnsTopicArn } from '@src/domain.operations/snsTopic/asSnsTopicArn';
-import { assertExactlyOnePresent } from '@src/infra/validation/assertExactlyOnePresent';
+import { createConfigurationSetEventDestination } from '@/src/access/sdks/sdkSesv2/createConfigurationSetEventDestination';
+import { updateConfigurationSetEventDestination } from '@/src/access/sdks/sdkSesv2/updateConfigurationSetEventDestination';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesConfigurationSetEventDestination } from '@/src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
+import { asSnsTopicArn } from '@/src/domain.operations/snsTopic/asSnsTopicArn';
+import { assertExactlyOnePresent } from '@/src/infra/validation/assertExactlyOnePresent';
 
 import { asCloudwatchDimensionParams } from './asCloudwatchDimensionParams';
 import { getOneSesConfigurationSetEventDestination } from './getOneSesConfigurationSetEventDestination';

@@ -2,11 +2,11 @@ import type { HasReadonly } from 'domain-objects';
 import { BadRequestError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { sdkSsm } from '@src/access/sdks/sdkSsm';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsEc2SshKeyAuthorized } from '@src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
-import { getOneEc2InstanceId } from '@src/domain.operations/ec2Instance/getOneEc2InstanceId';
-import { execSsmCommand } from '@src/domain.operations/ssmCommand/execSsmCommand';
+import { sdkSsm } from '@/src/access/sdks/sdkSsm';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsEc2SshKeyAuthorized } from '@/src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
+import { getOneEc2InstanceId } from '@/src/domain.operations/ec2Instance/getOneEc2InstanceId';
+import { execSsmCommand } from '@/src/domain.operations/ssmCommand/execSsmCommand';
 
 import { asEc2SshKeyAuthorized } from './asEc2SshKeyAuthorized';
 import { asEc2SshKeyAuthorizedSsmParameterName } from './asEc2SshKeyAuthorizedSsmParameterName';

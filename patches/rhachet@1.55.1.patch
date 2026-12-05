@@ -1,0 +1,34 @@
+diff --git a/dist/domain.operations/keyrack/reach/getAllKeyrackProbeSlugs.js b/dist/domain.operations/keyrack/reach/getAllKeyrackProbeSlugs.js
+--- a/dist/domain.operations/keyrack/reach/getAllKeyrackProbeSlugs.js
++++ b/dist/domain.operations/keyrack/reach/getAllKeyrackProbeSlugs.js
+@@ -24,9 +24,10 @@
+  */
+ const getAllKeyrackProbeSlugs = (input) => {
+     const slugForEnvAll = (0, getEnvAllFallbackSlug_1.getEnvAllFallbackSlug)({ for: { slug: input.slug } });
+-    if (!slugForEnvAll)
+-        return [input.slug];
+-    return [input.slug, slugForEnvAll];
++    // patch (ehmpathy/rhachet#913): an org demand also probes the @all org at its own env, last
++    const parts = input.slug.split('.');
++    const slugForOrgAll = parts.length >= 3 && parts[0] !== '@all' ? `@all.${parts.slice(1).join('.')}` : null;
++    return [input.slug, slugForEnvAll, slugForOrgAll].filter((slug) => slug !== null);
+ };
+ exports.getAllKeyrackProbeSlugs = getAllKeyrackProbeSlugs;
+ //# sourceMappingURL=getAllKeyrackProbeSlugs.js.map
+\ No newline at end of file
+diff --git a/dist/domain.operations/keyrack/decideIsKeySlugEqual.js b/dist/domain.operations/keyrack/decideIsKeySlugEqual.js
+--- a/dist/domain.operations/keyrack/decideIsKeySlugEqual.js
++++ b/dist/domain.operations/keyrack/decideIsKeySlugEqual.js
+@@ -33,6 +33,12 @@
+         if (input.proposed === allSlug)
+             return true;
+     }
++    // patch (ehmpathy/rhachet#913): @all.$env.KEY satisfies org.$env.KEY
++    if (parts.length >= 3 && parts[0] !== '@all') {
++        const orgAllSlug = `@all.${parts.slice(1).join('.')}`;
++        if (input.proposed === orgAllSlug)
++            return true;
++    }
+     return false;
+ };
+ exports.decideIsKeySlugEqual = decideIsKeySlugEqual;

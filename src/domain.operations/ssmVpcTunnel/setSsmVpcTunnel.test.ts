@@ -3,7 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { getError, given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import { setSsmVpcTunnel } from './setSsmVpcTunnel';
 import { getVpcTunnelHash } from './utils/getVpcTunnelHash';

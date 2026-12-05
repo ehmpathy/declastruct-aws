@@ -2,8 +2,8 @@ import type { Ref } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpcInternetGateway } from '@src/domain.objects/DeclaredAwsVpcInternetGateway';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpcInternetGateway } from '@/src/domain.objects/DeclaredAwsVpcInternetGateway';
 
 import { getOneVpcInternetGateway } from './getOneVpcInternetGateway';
 
