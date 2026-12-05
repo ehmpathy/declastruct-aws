@@ -1,22 +1,22 @@
-# F7 — igw race cured in the operation, not via a restored retry
+# F7 — igw race cured in the operation, not via a retry
 
 ## .the fork
 
-ci run 1 failed one integration test: `setVpcInternetGateway` read its new gateway back before ec2 showed the attachment. main hid this with `jest.retryTimes(2)` in `jest.integration.env.ts`; the template drops it.
-- (a) restore `jest.retryTimes(2)` in the env file — one line, covers every transient aws stall
+ci run 1 failed one integration test: `setVpcInternetGateway` read its new gateway back before ec2 showed the attachment. `jest.retryTimes(2)` is present and fired twice; all three attempts failed on the same gateway.
+- (a) widen the net — more retries, or a delay between them, in `jest.integration.env.ts`
 - (b) cure the race in the operation — the set awaits a visible attachment before its read-back
 
 ## .taken, why
 
-(b). the retry hides a real defect: any caller of `setVpcInternetGateway` (a declastruct apply, not only the test) can hit the same race and fail. a retry in the test env fixes the test, never the product. the env file is template-owned, so a local edit drifts from the practice on every upgrade.
+(b). a retry re-runs the findsert, whose first read throws on a gateway with no attachment, so more retries reach the same throw. and any caller of `setVpcInternetGateway` (a declastruct apply, not only the test) can hit the race; a net in the test env fixes the test, never the product.
 
 ## .rework, why clean
 
-revert to (a) is one line in `jest.integration.env.ts`; the operation fix stays correct either way.
+the poll is one block in `setVpcInternetGateway` plus a transformer; removal is a revert of those two.
 
 ## .confidence, why not higher
 
-88%. other slow or eventually-consistent suites may surface on later runs now that no retry absorbs them; each owes the same cure. if they pile up, a human may prefer (a) as a stopgap.
+88%. the poll closes the window after a fresh attach, but a findsert still cannot converge from a gateway left unattached (attach lost, or the poll timed out). that gap predates this route; caught as dream `v2026_12_05.speed.igw-findsert-converges-from-unattached.md`.
 
 ## .where
 
