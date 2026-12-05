@@ -2,7 +2,7 @@ import { HelpfulError } from 'helpful-errors';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
 import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
-import { awaitStableReads } from '@/src/domain.operations/s3Bucket/awaitStableReads';
+import { awaitStableReads } from '@/src/domain.operations/awaitStableReads';
 
 import { createBucket } from './createBucket';
 import { delBucket } from './delBucket';

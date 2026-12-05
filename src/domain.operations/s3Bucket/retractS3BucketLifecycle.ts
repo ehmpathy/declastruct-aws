@@ -4,8 +4,7 @@ import type { ContextLogTrail } from 'sdk-logs';
 import { delBucketLifecycle } from '@/src/access/sdks/sdkS3/delBucketLifecycle';
 import { getBucketLifecycle } from '@/src/access/sdks/sdkS3/getBucketLifecycle';
 import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
-
-import { awaitStableReads } from './awaitStableReads';
+import { awaitStableReads } from '@/src/domain.operations/awaitStableReads';
 
 /**
  * .what = deletes a bucket's lifecycle rule and polls until it reads ABSENT on several consecutive

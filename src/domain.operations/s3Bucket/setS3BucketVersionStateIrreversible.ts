@@ -9,8 +9,7 @@ import {
   asAwsS3BucketVersionStatus,
   isAwsS3BucketVersionStatus,
 } from '@/src/domain.objects/isAwsS3BucketVersionStatus';
-
-import { awaitStableReads } from './awaitStableReads';
+import { awaitStableReads } from '@/src/domain.operations/awaitStableReads';
 
 /**
  * .what = the one IRREVERSIBLE write of an s3 bucket upsert: the version-state put, plus the

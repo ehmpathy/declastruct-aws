@@ -29,4 +29,4 @@ clean: one line in each of two workflow files. caveat: a future declapract apply
 
 ## .verdict
 
-open — applied at 3.3 (`sedreplace` on both files; the repo's only actions var is `CREDS_CICD_AWS_DEMO_OIDC_ROLE_ARN`). proof awaits the first ci run.
+proven at 3.3: pr #148 run 1 assumed the demo role; 228 integration tests and the acceptance shard passed against the demo account. the director confirmed the workflow-side fix stands (seed S6).

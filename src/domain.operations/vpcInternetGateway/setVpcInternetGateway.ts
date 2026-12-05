@@ -2,6 +2,7 @@ import {
   AttachInternetGatewayCommand,
   CreateInternetGatewayCommand,
   CreateTagsCommand,
+  DescribeInternetGatewaysCommand,
   EC2Client,
 } from '@aws-sdk/client-ec2';
 import { asProcedure } from 'as-procedure';
@@ -12,9 +13,11 @@ import type { VisualogicContext } from 'visualogic';
 
 import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 import type { DeclaredAwsVpcInternetGateway } from '@/src/domain.objects/DeclaredAwsVpcInternetGateway';
+import { awaitStableReads } from '@/src/domain.operations/awaitStableReads';
 import { getOneVpcId } from '@/src/domain.operations/vpc/getOneVpcId';
 
 import { getOneVpcInternetGateway } from './getOneVpcInternetGateway';
+import { isVpcInternetGatewayAttached } from './isVpcInternetGatewayAttached';
 
 /**
  * .what = creates or updates a VPC internet gateway
@@ -94,6 +97,26 @@ export const setVpcInternetGateway = asProcedure(
           VpcId: vpcId,
         }),
       );
+
+      // await the attachment: ec2 describe lags the attach, and the read-back below needs it
+      await awaitStableReads({
+        read: async () => {
+          const response = await ec2.send(
+            new DescribeInternetGatewaysCommand({
+              InternetGatewayIds: [newIgwId],
+            }),
+          );
+          return response.InternetGateways?.[0] ?? null;
+        },
+        isStable: (igw) => isVpcInternetGatewayAttached({ igw, vpcId }),
+        stableReadsRequired: 1,
+        deadlineMs: 60_000,
+        onTimeout: (igw) =>
+          new UnexpectedCodePathError(
+            'internet gateway attachment not visible after attach',
+            { igwId: newIgwId, vpcId, igw },
+          ),
+      });
 
       return newIgwId;
     })();

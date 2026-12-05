@@ -7,4 +7,5 @@
 | F3-acceptance-strict-keyrack-kept | keep acceptance keyrack `strict`, ask a human for the tool key | clean | ruled: strict; key met by `@all` via rhachet patch | 100% |
 | F4-repo-boot-refs-all | repo boot.yml: `say: []` for briefs + skills (50k → 894 tokens) | clean | ruled: paths-only boot stands | 100% |
 | F5-acceptance-proven-in-scoped-batches | prove acceptance in five `--scope` batches, each under 420s, rather than one run | clean | best-guessed | 85% |
-| F6-ci-oidc-role-points-at-demo-var | ci oidc role: workflows read the extant `DEMO` var, since the suites test the demo account | clean | best-guessed | 85% |
+| F6-ci-oidc-role-points-at-demo-var | ci oidc role: workflows read the extant `DEMO` var, since the suites test the demo account | clean | proven: pr #148 run 1, 228 integration tests passed on the demo account | 95% |
+| F7-igw-race-cured-in-operation-not-retry | cure the igw read-after-attach race in `setVpcInternetGateway`, not via a restored suite-wide `jest.retryTimes` | clean | best-guessed | 88% |
