@@ -3,8 +3,8 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsCloudwatchMetricAlarm } from '@src/domain.objects/DeclaredAwsCloudwatchMetricAlarm';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+import { DeclaredAwsCloudwatchMetricAlarm } from '@/src/domain.objects/DeclaredAwsCloudwatchMetricAlarm';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 
 /**
  * .what = maps an AWS MetricAlarm (+ its tags) into a DeclaredAwsCloudwatchMetricAlarm

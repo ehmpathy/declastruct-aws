@@ -1,11 +1,11 @@
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as clientModule from '@src/access/sdks/getAwsCostExplorerClient';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as clientModule from '@/src/access/sdks/getAwsCostExplorerClient';
 
 import { getOneCostExplorerPreference } from './getOneCostExplorerPreference';
 
-jest.mock('@src/access/sdks/getAwsCostExplorerClient');
+jest.mock('@/src/access/sdks/getAwsCostExplorerClient');
 
 const mockSend = jest.fn();
 (clientModule.getAwsCostExplorerClient as jest.Mock).mockReturnValue({

@@ -1,7 +1,7 @@
 import type { InstanceStateName } from '@aws-sdk/client-ec2';
 import { UnexpectedCodePathError } from 'helpful-errors';
 
-import type { DeclaredAwsEc2InstanceSession } from '@src/domain.objects/DeclaredAwsEc2InstanceSession';
+import type { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
 
 /**
  * .what = maps AWS instance state to session status

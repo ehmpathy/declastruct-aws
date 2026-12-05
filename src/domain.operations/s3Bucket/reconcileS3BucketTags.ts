@@ -1,8 +1,8 @@
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { delBucketTags } from '@src/access/sdks/sdkS3/delBucketTags';
-import { putBucketTags } from '@src/access/sdks/sdkS3/putBucketTags';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import { delBucketTags } from '@/src/access/sdks/sdkS3/delBucketTags';
+import { putBucketTags } from '@/src/access/sdks/sdkS3/putBucketTags';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = reconciles an S3 bucket's tags to the desired set

@@ -1,6 +1,6 @@
 import type { Dimension, Expression } from '@aws-sdk/client-cost-explorer';
 
-import type { DeclaredAwsCostReportFilter } from '@src/domain.objects/DeclaredAwsCostReportFilter';
+import type { DeclaredAwsCostReportFilter } from '@/src/domain.objects/DeclaredAwsCostReportFilter';
 
 import { assertCostReportFilterDimensionValid } from './assertCostReportFilterDimensionValid';
 

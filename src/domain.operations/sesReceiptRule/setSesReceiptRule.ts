@@ -3,10 +3,10 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { createReceiptRule } from '@src/access/sdks/sdkSes/createReceiptRule';
-import { updateReceiptRule } from '@src/access/sdks/sdkSes/updateReceiptRule';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesReceiptRule } from '@src/domain.objects/DeclaredAwsSesReceiptRule';
+import { createReceiptRule } from '@/src/access/sdks/sdkSes/createReceiptRule';
+import { updateReceiptRule } from '@/src/access/sdks/sdkSes/updateReceiptRule';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesReceiptRule } from '@/src/domain.objects/DeclaredAwsSesReceiptRule';
 
 import { asReceiptRuleResolved } from './asReceiptRuleResolved';
 import { getOneSesReceiptRule } from './getOneSesReceiptRule';

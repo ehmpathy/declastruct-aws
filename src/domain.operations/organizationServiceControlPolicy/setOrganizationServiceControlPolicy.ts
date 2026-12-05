@@ -11,9 +11,9 @@ import { BadRequestError, HelpfulError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsOrganizationServiceControlPolicy } from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
-import { castFromDeclaredAwsIamPolicyDocument } from '@src/domain.operations/iamRole/castFromDeclaredAwsIamPolicyDocument';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsOrganizationServiceControlPolicy } from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
+import { castFromDeclaredAwsIamPolicyDocument } from '@/src/domain.operations/iamRole/castFromDeclaredAwsIamPolicyDocument';
 
 import { castIntoDeclaredAwsOrganizationServiceControlPolicy } from './castIntoDeclaredAwsOrganizationServiceControlPolicy';
 import { getOneOrganizationServiceControlPolicy } from './getOneOrganizationServiceControlPolicy';

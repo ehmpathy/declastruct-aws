@@ -1,8 +1,8 @@
 import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+import { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 
 /**
  * .what = transforms a raw SNS topic (arn + name + tags) into DeclaredAwsSnsTopic

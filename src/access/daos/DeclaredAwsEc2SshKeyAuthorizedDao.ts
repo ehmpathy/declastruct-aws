@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsEc2SshKeyAuthorized } from '@src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
-import { getOneEc2SshKeyAuthorized } from '@src/domain.operations/ec2SshKeyAuthorized/getOneEc2SshKeyAuthorized';
-import { setEc2SshKeyAuthorized } from '@src/domain.operations/ec2SshKeyAuthorized/setEc2SshKeyAuthorized';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsEc2SshKeyAuthorized } from '@/src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
+import { getOneEc2SshKeyAuthorized } from '@/src/domain.operations/ec2SshKeyAuthorized/getOneEc2SshKeyAuthorized';
+import { setEc2SshKeyAuthorized } from '@/src/domain.operations/ec2SshKeyAuthorized/setEc2SshKeyAuthorized';
 
 /**
  * .what = declastruct DAO for AWS EC2 authorized SSH key resources

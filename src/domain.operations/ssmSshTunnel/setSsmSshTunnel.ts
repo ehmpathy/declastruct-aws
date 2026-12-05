@@ -7,9 +7,9 @@ import { BadRequestError, UnexpectedCodePathError } from 'helpful-errors';
 import * as path from 'path';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSsmSshTunnel } from '@src/domain.objects/DeclaredAwsSsmSshTunnel';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSsmSshTunnel } from '@/src/domain.objects/DeclaredAwsSsmSshTunnel';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
 
 import { asSsmSshTunnel } from './asSsmSshTunnel';
 import { getSshTunnelHash } from './utils/getSshTunnelHash';

@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSsoPermissionSet } from '@src/domain.objects/DeclaredAwsSsoPermissionSet';
-import { getOneSsoPermissionSet } from '@src/domain.operations/ssoPermissionSet/getOneSsoPermissionSet';
-import { setSsoPermissionSet } from '@src/domain.operations/ssoPermissionSet/setSsoPermissionSet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSsoPermissionSet } from '@/src/domain.objects/DeclaredAwsSsoPermissionSet';
+import { getOneSsoPermissionSet } from '@/src/domain.operations/ssoPermissionSet/getOneSsoPermissionSet';
+import { setSsoPermissionSet } from '@/src/domain.operations/ssoPermissionSet/setSsoPermissionSet';
 
 /**
  * .what = declastruct DAO for AWS SSO permission set resources

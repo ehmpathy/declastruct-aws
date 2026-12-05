@@ -1,6 +1,6 @@
 import { given, then, when } from 'test-fns';
 
-import { DeclaredAwsIamPolicyDocument } from '@src/domain.objects/DeclaredAwsIamPolicyDocument';
+import { DeclaredAwsIamPolicyDocument } from '@/src/domain.objects/DeclaredAwsIamPolicyDocument';
 
 import { castIntoDeclaredAwsIamRolePolicyAttachedInline } from './castIntoDeclaredAwsIamRolePolicyAttachedInline';
 

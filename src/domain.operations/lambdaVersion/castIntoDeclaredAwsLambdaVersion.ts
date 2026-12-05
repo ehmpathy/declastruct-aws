@@ -7,10 +7,10 @@ import {
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import type { DeclaredAwsLambda } from '@src/domain.objects/DeclaredAwsLambda';
-import { DeclaredAwsLambdaVersion } from '@src/domain.objects/DeclaredAwsLambdaVersion';
-import { asHashFromBase64 } from '@src/domain.operations/lambda/utils/asHashFromBase64';
-import { parseRoleArnIntoRef } from '@src/domain.operations/lambda/utils/parseRoleArnIntoRef';
+import type { DeclaredAwsLambda } from '@/src/domain.objects/DeclaredAwsLambda';
+import { DeclaredAwsLambdaVersion } from '@/src/domain.objects/DeclaredAwsLambdaVersion';
+import { asHashFromBase64 } from '@/src/domain.operations/lambda/utils/asHashFromBase64';
+import { parseRoleArnIntoRef } from '@/src/domain.operations/lambda/utils/parseRoleArnIntoRef';
 
 import { calcAwsLambdaConfigHash } from './utils/calcAwsLambdaConfigHash';
 

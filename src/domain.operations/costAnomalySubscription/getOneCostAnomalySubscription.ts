@@ -17,10 +17,10 @@ import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsCostExplorerClient } from '@src/access/sdks/getAwsCostExplorerClient';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsCostAnomalyMonitor } from '@src/domain.objects/DeclaredAwsCostAnomalyMonitor';
-import { DeclaredAwsCostAnomalySubscription } from '@src/domain.objects/DeclaredAwsCostAnomalySubscription';
+import { getAwsCostExplorerClient } from '@/src/access/sdks/getAwsCostExplorerClient';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsCostAnomalyMonitor } from '@/src/domain.objects/DeclaredAwsCostAnomalyMonitor';
+import { DeclaredAwsCostAnomalySubscription } from '@/src/domain.objects/DeclaredAwsCostAnomalySubscription';
 
 import { castIntoDeclaredAwsCostAnomalySubscription } from './castIntoDeclaredAwsCostAnomalySubscription';
 

@@ -1,12 +1,11 @@
 import { BadRequestError } from 'helpful-errors';
 
-import { DeclaredAwsIamPolicyDocument } from '@src/domain.objects/DeclaredAwsIamPolicyDocument';
-import type { DeclaredAwsIamPolicyStatement } from '@src/domain.objects/DeclaredAwsIamPolicyStatement';
-import { DeclaredAwsIamPrincipalScope } from '@src/domain.objects/DeclaredAwsIamPrincipalScope';
-import { DeclaredAwsIamStatementScope } from '@src/domain.objects/DeclaredAwsIamStatementScope';
-
-import type { SdkAwsPolicyPrincipal } from '../iamRole/castFromDeclaredAwsIamPrincipal';
-import { castIntoDeclaredAwsIamPrincipal } from '../iamRole/castIntoDeclaredAwsIamPrincipal';
+import { DeclaredAwsIamPolicyDocument } from '@/src/domain.objects/DeclaredAwsIamPolicyDocument';
+import type { DeclaredAwsIamPolicyStatement } from '@/src/domain.objects/DeclaredAwsIamPolicyStatement';
+import { DeclaredAwsIamPrincipalScope } from '@/src/domain.objects/DeclaredAwsIamPrincipalScope';
+import { DeclaredAwsIamStatementScope } from '@/src/domain.objects/DeclaredAwsIamStatementScope';
+import type { SdkAwsPolicyPrincipal } from '@/src/domain.operations/iamRole/castFromDeclaredAwsIamPrincipal';
+import { castIntoDeclaredAwsIamPrincipal } from '@/src/domain.operations/iamRole/castIntoDeclaredAwsIamPrincipal';
 
 /**
  * .what = folds a positive value and its `Not*` counterpart into one domain match field

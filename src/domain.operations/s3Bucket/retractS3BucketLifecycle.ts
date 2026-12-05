@@ -1,9 +1,9 @@
 import { HelpfulError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { delBucketLifecycle } from '@src/access/sdks/sdkS3/delBucketLifecycle';
-import { getBucketLifecycle } from '@src/access/sdks/sdkS3/getBucketLifecycle';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import { delBucketLifecycle } from '@/src/access/sdks/sdkS3/delBucketLifecycle';
+import { getBucketLifecycle } from '@/src/access/sdks/sdkS3/getBucketLifecycle';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 import { awaitStableReads } from './awaitStableReads';
 

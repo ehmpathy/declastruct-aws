@@ -1,6 +1,6 @@
 import { type RefByPrimary, serialize } from 'domain-objects';
 
-import type { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
+import type { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 
 /**
  * .what = decides whether a tracked ssh-key authorization is STALE relative to the

@@ -8,7 +8,7 @@ import {
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 
-import { DeclaredAwsSsmParameterPlain } from '@src/domain.objects/DeclaredAwsSsmParameterPlain';
+import { DeclaredAwsSsmParameterPlain } from '@/src/domain.objects/DeclaredAwsSsmParameterPlain';
 
 /**
  * .what = derives the GetParameter identifier from a plain param's ref, unique key, or primary key

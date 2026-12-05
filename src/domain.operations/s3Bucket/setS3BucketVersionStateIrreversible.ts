@@ -1,14 +1,14 @@
 import { HelpfulError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { getBucketVersioning } from '@src/access/sdks/sdkS3/getBucketVersioning';
-import { putBucketVersioning } from '@src/access/sdks/sdkS3/putBucketVersioning';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
+import { getBucketVersioning } from '@/src/access/sdks/sdkS3/getBucketVersioning';
+import { putBucketVersioning } from '@/src/access/sdks/sdkS3/putBucketVersioning';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
 import {
   asAwsS3BucketVersionStatus,
   isAwsS3BucketVersionStatus,
-} from '@src/domain.objects/isAwsS3BucketVersionStatus';
+} from '@/src/domain.objects/isAwsS3BucketVersionStatus';
 
 import { awaitStableReads } from './awaitStableReads';
 

@@ -6,10 +6,10 @@ import {
 import type { Hash } from 'hash-fns';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import { DeclaredAwsLambdaVersionDao } from '@src/access/daos/DeclaredAwsLambdaVersionDao';
-import type { DeclaredAwsLambdaAlias } from '@src/domain.objects/DeclaredAwsLambdaAlias';
-import * as getLambdaModule from '@src/domain.operations/lambda/getOneLambda';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import { DeclaredAwsLambdaVersionDao } from '@/src/access/daos/DeclaredAwsLambdaVersionDao';
+import type { DeclaredAwsLambdaAlias } from '@/src/domain.objects/DeclaredAwsLambdaAlias';
+import * as getLambdaModule from '@/src/domain.operations/lambda/getOneLambda';
 
 import * as getLambdaAliasModule from './getOneLambdaAlias';
 import { setLambdaAlias } from './setLambdaAlias';

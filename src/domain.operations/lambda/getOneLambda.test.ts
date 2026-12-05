@@ -1,7 +1,7 @@
 import { GetFunctionCommand, LambdaClient } from '@aws-sdk/client-lambda';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import * as castModule from './castIntoDeclaredAwsLambda';
 import { getOneLambda } from './getOneLambda';
@@ -36,7 +36,9 @@ describe('getOneLambda', () => {
           Environment: { Variables: {} },
           CodeSize: 1024,
           CodeSha256: 'abc123',
-          LastModified: '2024-01-01T00:00:00.000+0000',
+          LastModified: new Date('2024-01-01')
+            .toISOString()
+            .replace('Z', '+0000'), // aws lambda's offset shape
         },
         Tags: { codeZipUri: 'path/to/code.zip' },
       };
@@ -74,7 +76,9 @@ describe('getOneLambda', () => {
           Environment: { Variables: {} },
           CodeSize: 1024,
           CodeSha256: 'abc123',
-          LastModified: '2024-01-01T00:00:00.000+0000',
+          LastModified: new Date('2024-01-01')
+            .toISOString()
+            .replace('Z', '+0000'), // aws lambda's offset shape
         },
         Tags: {},
       };
@@ -108,7 +112,9 @@ describe('getOneLambda', () => {
           Environment: { Variables: {} },
           CodeSize: 1024,
           CodeSha256: 'abc123',
-          LastModified: '2024-01-01T00:00:00.000+0000',
+          LastModified: new Date('2024-01-01')
+            .toISOString()
+            .replace('Z', '+0000'), // aws lambda's offset shape
         },
         Tags: {},
       };
@@ -145,7 +151,9 @@ describe('getOneLambda', () => {
           Environment: { Variables: {} },
           CodeSize: 1024,
           CodeSha256: 'abc123',
-          LastModified: '2024-01-01T00:00:00.000+0000',
+          LastModified: new Date('2024-01-01')
+            .toISOString()
+            .replace('Z', '+0000'), // aws lambda's offset shape
         },
         Tags: {},
       };

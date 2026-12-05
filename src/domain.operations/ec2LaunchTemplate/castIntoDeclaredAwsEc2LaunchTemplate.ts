@@ -3,7 +3,7 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsEc2LaunchTemplate } from '@src/domain.objects/DeclaredAwsEc2LaunchTemplate';
+import { DeclaredAwsEc2LaunchTemplate } from '@/src/domain.objects/DeclaredAwsEc2LaunchTemplate';
 
 import { asDeclaredAwsEc2InstanceMetadataOptions } from './asDeclaredAwsEc2InstanceMetadataOptions';
 

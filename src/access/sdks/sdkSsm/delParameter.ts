@@ -5,7 +5,7 @@ import {
 } from '@aws-sdk/client-ssm';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = true when the error is the SSM ParameterNotFound service error

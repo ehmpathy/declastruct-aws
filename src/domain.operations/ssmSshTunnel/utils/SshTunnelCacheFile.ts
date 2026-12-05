@@ -1,6 +1,6 @@
 import type { RefByUnique } from 'domain-objects';
 
-import type { DeclaredAwsSsmSshTunnel } from '@src/domain.objects/DeclaredAwsSsmSshTunnel';
+import type { DeclaredAwsSsmSshTunnel } from '@/src/domain.objects/DeclaredAwsSsmSshTunnel';
 
 /**
  * .what = schema for SSH tunnel cache file contents

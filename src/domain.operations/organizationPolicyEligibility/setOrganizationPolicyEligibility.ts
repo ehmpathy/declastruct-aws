@@ -7,9 +7,9 @@ import { asProcedure } from 'as-procedure';
 import { HelpfulError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsOrganizationPolicyEligibility } from '@src/domain.objects/DeclaredAwsOrganizationPolicyEligibility';
-import { getOrganizationRootId } from '@src/domain.operations/organization/getOrganizationRootId';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsOrganizationPolicyEligibility } from '@/src/domain.objects/DeclaredAwsOrganizationPolicyEligibility';
+import { getOrganizationRootId } from '@/src/domain.operations/organization/getOrganizationRootId';
 
 import { getOneOrganizationPolicyEligibility } from './getOneOrganizationPolicyEligibility';
 

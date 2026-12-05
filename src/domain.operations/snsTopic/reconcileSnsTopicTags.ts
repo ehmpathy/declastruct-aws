@@ -1,9 +1,9 @@
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { delTopicTags } from '@src/access/sdks/sdkSns/delTopicTags';
-import { setTopicTags } from '@src/access/sdks/sdkSns/setTopicTags';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { getAllTagKeysToRemove } from '@src/domain.operations/tags/getAllTagKeysToRemove';
+import { delTopicTags } from '@/src/access/sdks/sdkSns/delTopicTags';
+import { setTopicTags } from '@/src/access/sdks/sdkSns/setTopicTags';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { getAllTagKeysToRemove } from '@/src/domain.operations/tags/getAllTagKeysToRemove';
 
 /**
  * .what = reconciles an SNS topic's tags to the desired set (drop absent, add desired)

@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsOrganizationServiceControlPolicy } from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
-import { delOrganizationServiceControlPolicy } from '@src/domain.operations/organizationServiceControlPolicy/delOrganizationServiceControlPolicy';
-import { getOneOrganizationServiceControlPolicy } from '@src/domain.operations/organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
-import { setOrganizationServiceControlPolicy } from '@src/domain.operations/organizationServiceControlPolicy/setOrganizationServiceControlPolicy';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsOrganizationServiceControlPolicy } from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
+import { delOrganizationServiceControlPolicy } from '@/src/domain.operations/organizationServiceControlPolicy/delOrganizationServiceControlPolicy';
+import { getOneOrganizationServiceControlPolicy } from '@/src/domain.operations/organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
+import { setOrganizationServiceControlPolicy } from '@/src/domain.operations/organizationServiceControlPolicy/setOrganizationServiceControlPolicy';
 
 /**
  * .what = declastruct DAO for AWS Organization Service Control Policy resources

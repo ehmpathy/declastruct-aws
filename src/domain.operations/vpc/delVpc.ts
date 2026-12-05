@@ -3,8 +3,8 @@ import { asProcedure } from 'as-procedure';
 import type { Ref } from 'domain-objects';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpc } from '@src/domain.objects/DeclaredAwsVpc';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpc } from '@/src/domain.objects/DeclaredAwsVpc';
 
 import { getOneVpc } from './getOneVpc';
 

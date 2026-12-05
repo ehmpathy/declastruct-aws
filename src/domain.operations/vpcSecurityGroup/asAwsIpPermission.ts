@@ -1,6 +1,6 @@
 import type { IpPermission } from '@aws-sdk/client-ec2';
 
-import type { DeclaredAwsVpcSecurityGroupRule } from '@src/domain.objects/DeclaredAwsVpcSecurityGroupRule';
+import type { DeclaredAwsVpcSecurityGroupRule } from '@/src/domain.objects/DeclaredAwsVpcSecurityGroupRule';
 
 /**
  * .what = converts a domain security group rule to AWS IpPermission format

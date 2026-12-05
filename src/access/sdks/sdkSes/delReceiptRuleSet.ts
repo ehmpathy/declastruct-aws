@@ -1,9 +1,8 @@
 import { DeleteReceiptRuleSetCommand, SESClient } from '@aws-sdk/client-ses';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-
-import { getAwsClientConfig } from '../getAwsClientConfig';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = deletes an SES receipt rule set (and the rules it holds)

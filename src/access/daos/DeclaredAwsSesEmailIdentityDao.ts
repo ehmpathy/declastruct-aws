@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
-import { delSesEmailIdentity } from '@src/domain.operations/sesEmailIdentity/delSesEmailIdentity';
-import { getOneSesEmailIdentity } from '@src/domain.operations/sesEmailIdentity/getOneSesEmailIdentity';
-import { setSesEmailIdentity } from '@src/domain.operations/sesEmailIdentity/setSesEmailIdentity';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
+import { delSesEmailIdentity } from '@/src/domain.operations/sesEmailIdentity/delSesEmailIdentity';
+import { getOneSesEmailIdentity } from '@/src/domain.operations/sesEmailIdentity/getOneSesEmailIdentity';
+import { setSesEmailIdentity } from '@/src/domain.operations/sesEmailIdentity/setSesEmailIdentity';
 
 /**
  * .what = declastruct DAO for AWS SES Email Identity resources

@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsIamInstanceProfile } from '@src/domain.objects/DeclaredAwsIamInstanceProfile';
-import { getIamInstanceProfile } from '@src/domain.operations/iamInstanceProfile/getIamInstanceProfile';
-import { setIamInstanceProfile } from '@src/domain.operations/iamInstanceProfile/setIamInstanceProfile';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsIamInstanceProfile } from '@/src/domain.objects/DeclaredAwsIamInstanceProfile';
+import { getIamInstanceProfile } from '@/src/domain.operations/iamInstanceProfile/getIamInstanceProfile';
+import { setIamInstanceProfile } from '@/src/domain.operations/iamInstanceProfile/setIamInstanceProfile';
 
 /**
  * .what = declastruct DAO for AWS IAM instance profile resources

@@ -15,7 +15,12 @@ export const getS3BucketUnmodeledValueError = (input: {
   field: string;
   value: string;
   modeled: readonly string[];
-}): UnexpectedCodePathError =>
+}): UnexpectedCodePathError<{
+  bucket: string;
+  field: string;
+  value: string;
+  modeled: readonly string[];
+}> =>
   new UnexpectedCodePathError(
     `bucket "${input.bucket}" reads ${input.field} = "${input.value}", a value declastruct-aws does not model (modeled: ${input.modeled.join(', ')}). it fails loud rather than guess, since a guess would skew the plan. fix: upgrade declastruct-aws; if already on the latest, file an issue at ehmpathy/declastruct-aws that names this field and value`,
     {

@@ -10,9 +10,9 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpcInternetGateway } from '@src/domain.objects/DeclaredAwsVpcInternetGateway';
-import { getOneVpcId } from '@src/domain.operations/vpc/getOneVpcId';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpcInternetGateway } from '@/src/domain.objects/DeclaredAwsVpcInternetGateway';
+import { getOneVpcId } from '@/src/domain.operations/vpc/getOneVpcId';
 
 import { getOneVpcInternetGateway } from './getOneVpcInternetGateway';
 

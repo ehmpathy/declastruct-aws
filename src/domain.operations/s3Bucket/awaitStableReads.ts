@@ -1,5 +1,4 @@
 import { sleep } from '@ehmpathy/uni-time';
-import type { HelpfulError } from 'helpful-errors';
 
 /**
  * .what = poll a read until a predicate holds on several CONSECUTIVE reads, or throw on deadline
@@ -12,7 +11,7 @@ export const awaitStableReads = async <T>(input: {
   isStable: (value: T) => boolean;
   stableReadsRequired: number;
   deadlineMs: number;
-  onTimeout: (lastRead: T) => HelpfulError;
+  onTimeout: (lastRead: T) => Error; // the poll only throws it, so any error fits; each caller picks its class + metadata
 }): Promise<T> => {
   const deadline = Date.now() + input.deadlineMs;
   let stableReads = 0;

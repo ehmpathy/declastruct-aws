@@ -4,7 +4,7 @@ import {
   type DeclaredAwsEc2InstanceMetadataOptions,
   ec2InstanceMetadataOptionsAwsImplicit,
   ec2InstanceMetadataOptionsSecure,
-} from '@src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
+} from '@/src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
 
 /**
  * .what = reads AWS's LaunchTemplateInstanceMetadataOptions shape into the domain

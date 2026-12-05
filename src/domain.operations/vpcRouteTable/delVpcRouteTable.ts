@@ -8,8 +8,8 @@ import { asProcedure } from 'as-procedure';
 import type { Ref } from 'domain-objects';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpcRouteTable } from '@src/domain.objects/DeclaredAwsVpcRouteTable';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpcRouteTable } from '@/src/domain.objects/DeclaredAwsVpcRouteTable';
 
 import { getOneVpcRouteTable } from './getOneVpcRouteTable';
 

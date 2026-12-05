@@ -1,4 +1,4 @@
-import type { DeclaredAwsS3BucketLifecycleTransition } from '@src/domain.objects/DeclaredAwsS3BucketLifecycleTransition';
+import type { DeclaredAwsS3BucketLifecycleTransition } from '@/src/domain.objects/DeclaredAwsS3BucketLifecycleTransition';
 
 /**
  * .what = casts the declared lifecycle transitions into the putBucketLifecycle param shape

@@ -10,8 +10,8 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpc } from '@src/domain.objects/DeclaredAwsVpc';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpc } from '@/src/domain.objects/DeclaredAwsVpc';
 
 import { getOneVpc } from './getOneVpc';
 

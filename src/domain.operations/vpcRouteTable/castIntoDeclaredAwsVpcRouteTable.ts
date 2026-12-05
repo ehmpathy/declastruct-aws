@@ -3,9 +3,9 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import type { DeclaredAwsVpcRoute } from '@src/domain.objects/DeclaredAwsVpcRoute';
-import { DeclaredAwsVpcRouteTable } from '@src/domain.objects/DeclaredAwsVpcRouteTable';
-import type { DeclaredAwsVpcRouteTableAssociation } from '@src/domain.objects/DeclaredAwsVpcRouteTableAssociation';
+import type { DeclaredAwsVpcRoute } from '@/src/domain.objects/DeclaredAwsVpcRoute';
+import { DeclaredAwsVpcRouteTable } from '@/src/domain.objects/DeclaredAwsVpcRouteTable';
+import type { DeclaredAwsVpcRouteTableAssociation } from '@/src/domain.objects/DeclaredAwsVpcRouteTableAssociation';
 
 /**
  * .what = casts an AWS SDK RouteTable to a DeclaredAwsVpcRouteTable

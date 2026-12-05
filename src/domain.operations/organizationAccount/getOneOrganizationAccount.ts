@@ -20,10 +20,10 @@ import {
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsOrganizationsClient } from '@src/access/sdks/getAwsOrganizationsClient';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsOrganization } from '@src/domain.objects/DeclaredAwsOrganization';
-import { DeclaredAwsOrganizationAccount } from '@src/domain.objects/DeclaredAwsOrganizationAccount';
+import { getAwsOrganizationsClient } from '@/src/access/sdks/getAwsOrganizationsClient';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsOrganization } from '@/src/domain.objects/DeclaredAwsOrganization';
+import { DeclaredAwsOrganizationAccount } from '@/src/domain.objects/DeclaredAwsOrganizationAccount';
 
 import { castIntoDeclaredAwsOrganizationAccount } from './castIntoDeclaredAwsOrganizationAccount';
 import { getOneOrganizationAccountTags } from './getOneOrganizationAccountTags';

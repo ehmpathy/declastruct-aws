@@ -1,11 +1,11 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
 import {
   delTestIamUserThrowaway,
   setTestIamUserThrowaway,
   TEST_IAM_USER_PREFIX,
-} from '@src/.test/setTestIamUserThrowaway';
+} from '@/src/.test/setTestIamUserThrowaway';
 
 import { getAllIamUserAccessKeys } from './getAllIamUserAccessKeys';
 

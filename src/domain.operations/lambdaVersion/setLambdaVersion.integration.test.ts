@@ -2,8 +2,8 @@ import type { Hash } from 'hash-fns';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { getOneLambda } from '@src/domain.operations/lambda/getOneLambda';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { getOneLambda } from '@/src/domain.operations/lambda/getOneLambda';
 
 import { getOneLambdaVersion } from './getOneLambdaVersion';
 import { setLambdaVersion } from './setLambdaVersion';

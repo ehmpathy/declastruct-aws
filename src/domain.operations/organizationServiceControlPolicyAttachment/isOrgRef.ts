@@ -1,7 +1,7 @@
 import type { Ref } from 'domain-objects';
 
-import type { DeclaredAwsOrganization } from '@src/domain.objects/DeclaredAwsOrganization';
-import type { ServiceControlPolicyAttachmentTarget } from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicyAttachment';
+import type { DeclaredAwsOrganization } from '@/src/domain.objects/DeclaredAwsOrganization';
+import type { ServiceControlPolicyAttachmentTarget } from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicyAttachment';
 
 /**
  * .what = type guard for org ref (vs account ref)

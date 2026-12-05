@@ -1,8 +1,8 @@
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCostReportSpendObservedByResource } from '@src/domain.objects/DeclaredAwsCostReportSpendObservedByResource';
-import { getOneCostReportSpendObservedByResource } from '@src/domain.operations/costReportSpendObservedByResource/getOneCostReportSpendObservedByResource';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCostReportSpendObservedByResource } from '@/src/domain.objects/DeclaredAwsCostReportSpendObservedByResource';
+import { getOneCostReportSpendObservedByResource } from '@/src/domain.operations/costReportSpendObservedByResource/getOneCostReportSpendObservedByResource';
 
 import { genDeclastructReadonlyReportDao } from './genDeclastructReadonlyReportDao';
 

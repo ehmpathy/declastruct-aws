@@ -6,9 +6,9 @@ import {
 import { getError } from 'helpful-errors';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { getAwsClientConfig } from '@src/access/sdks/getAwsClientConfig';
-import { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
 
 import { delS3Bucket } from './delS3Bucket';
 import { getOneS3Bucket } from './getOneS3Bucket';

@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSsmVpcTunnel } from '@src/domain.objects/DeclaredAwsSsmVpcTunnel';
-import { getOneSsmVpcTunnel } from '@src/domain.operations/ssmVpcTunnel/getOneSsmVpcTunnel';
-import { setSsmVpcTunnel } from '@src/domain.operations/ssmVpcTunnel/setSsmVpcTunnel';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSsmVpcTunnel } from '@/src/domain.objects/DeclaredAwsSsmVpcTunnel';
+import { getOneSsmVpcTunnel } from '@/src/domain.operations/ssmVpcTunnel/getOneSsmVpcTunnel';
+import { setSsmVpcTunnel } from '@/src/domain.operations/ssmVpcTunnel/setSsmVpcTunnel';
 
 /**
  * .what = declastruct DAO for AWS VPC tunnel resources

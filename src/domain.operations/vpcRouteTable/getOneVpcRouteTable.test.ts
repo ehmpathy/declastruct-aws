@@ -1,21 +1,23 @@
 import { DescribeRouteTablesCommand, EC2Client } from '@aws-sdk/client-ec2';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
-import { getOneVpcExid } from '@src/domain.operations/vpc/getOneVpcExid';
-import { getOneVpcInternetGateway } from '@src/domain.operations/vpcInternetGateway/getOneVpcInternetGateway';
-import { getOneVpcSubnet } from '@src/domain.operations/vpcSubnet/getOneVpcSubnet';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
+import { getOneVpcExid } from '@/src/domain.operations/vpc/getOneVpcExid';
+import { getOneVpcInternetGateway } from '@/src/domain.operations/vpcInternetGateway/getOneVpcInternetGateway';
+import { getOneVpcSubnet } from '@/src/domain.operations/vpcSubnet/getOneVpcSubnet';
 
 import * as castModule from './castIntoDeclaredAwsVpcRouteTable';
 import { getOneVpcRouteTable } from './getOneVpcRouteTable';
 
 jest.mock('@aws-sdk/client-ec2');
 jest.mock('./castIntoDeclaredAwsVpcRouteTable');
-jest.mock('@src/domain.operations/vpc/getOneVpcExid');
-jest.mock('@src/domain.operations/vpcInternetGateway/getOneVpcInternetGateway');
-jest.mock('@src/domain.operations/vpcSubnet/getOneVpcSubnet');
-jest.mock('@src/domain.operations/ec2Instance/getEc2Instance');
+jest.mock('@/src/domain.operations/vpc/getOneVpcExid');
+jest.mock(
+  '@/src/domain.operations/vpcInternetGateway/getOneVpcInternetGateway',
+);
+jest.mock('@/src/domain.operations/vpcSubnet/getOneVpcSubnet');
+jest.mock('@/src/domain.operations/ec2Instance/getEc2Instance');
 
 const mockSend = jest.fn();
 (EC2Client as jest.Mock).mockImplementation(() => ({

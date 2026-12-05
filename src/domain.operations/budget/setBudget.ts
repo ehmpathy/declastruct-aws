@@ -10,10 +10,10 @@ import { BadRequestError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsBudgetsClient } from '@src/access/sdks/getAwsBudgetsClient';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsBudget } from '@src/domain.objects/DeclaredAwsBudget';
-import { getAllTagKeysToRemove } from '@src/domain.operations/tags/getAllTagKeysToRemove';
+import { getAwsBudgetsClient } from '@/src/access/sdks/getAwsBudgetsClient';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsBudget } from '@/src/domain.objects/DeclaredAwsBudget';
+import { getAllTagKeysToRemove } from '@/src/domain.operations/tags/getAllTagKeysToRemove';
 
 import { asBudgetArn } from './asBudgetArn';
 import { castFromDeclaredAwsBudget } from './castFromDeclaredAwsBudget';

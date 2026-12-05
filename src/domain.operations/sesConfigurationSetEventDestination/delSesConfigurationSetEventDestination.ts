@@ -3,9 +3,9 @@ import { isRefByUnique, type Ref } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { delConfigurationSetEventDestination } from '@src/access/sdks/sdkSesv2/delConfigurationSetEventDestination';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSesConfigurationSetEventDestination } from '@src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
+import { delConfigurationSetEventDestination } from '@/src/access/sdks/sdkSesv2/delConfigurationSetEventDestination';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSesConfigurationSetEventDestination } from '@/src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
 
 /**
  * .what = deletes an SES configuration-set event destination by unique ref

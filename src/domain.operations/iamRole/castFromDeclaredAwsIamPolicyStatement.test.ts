@@ -1,7 +1,7 @@
 import { getError } from 'helpful-errors';
 import { given, then, when } from 'test-fns';
 
-import { DeclaredAwsIamPolicyStatement } from '@src/domain.objects/DeclaredAwsIamPolicyStatement';
+import { DeclaredAwsIamPolicyStatement } from '@/src/domain.objects/DeclaredAwsIamPolicyStatement';
 
 import { castFromDeclaredAwsIamPolicyStatement } from './castFromDeclaredAwsIamPolicyStatement';
 import { castIntoDeclaredAwsIamPolicyStatement } from './castIntoDeclaredAwsIamPolicyStatement';

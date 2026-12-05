@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsVpcSecurityGroup } from '@src/domain.objects/DeclaredAwsVpcSecurityGroup';
-import { delVpcSecurityGroup } from '@src/domain.operations/vpcSecurityGroup/delVpcSecurityGroup';
-import { getOneVpcSecurityGroup } from '@src/domain.operations/vpcSecurityGroup/getOneVpcSecurityGroup';
-import { setVpcSecurityGroup } from '@src/domain.operations/vpcSecurityGroup/setVpcSecurityGroup';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsVpcSecurityGroup } from '@/src/domain.objects/DeclaredAwsVpcSecurityGroup';
+import { delVpcSecurityGroup } from '@/src/domain.operations/vpcSecurityGroup/delVpcSecurityGroup';
+import { getOneVpcSecurityGroup } from '@/src/domain.operations/vpcSecurityGroup/getOneVpcSecurityGroup';
+import { setVpcSecurityGroup } from '@/src/domain.operations/vpcSecurityGroup/setVpcSecurityGroup';
 
 /**
  * .what = declastruct DAO for AWS VPC security group resources

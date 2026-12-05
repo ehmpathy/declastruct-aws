@@ -6,8 +6,8 @@ import {
 import { BadRequestError } from 'helpful-errors';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as getAwsOrganizationsClientModule from '@src/access/sdks/getAwsOrganizationsClient';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as getAwsOrganizationsClientModule from '@/src/access/sdks/getAwsOrganizationsClient';
 
 import * as getOneAccountModule from './getOneOrganizationAccount';
 import { setOrganizationAccount } from './setOrganizationAccount';

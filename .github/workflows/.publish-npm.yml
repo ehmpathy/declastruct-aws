@@ -3,8 +3,9 @@ name: .publish-npm
 on:
   workflow_call:
 
+# .why = least privilege: only the publish job grants id-token, at job scope
 permissions:
-  id-token: write # required for oidc
+  contents: read
 
 jobs:
   install:
@@ -12,6 +13,9 @@ jobs:
 
   publish:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # required for oidc
     needs: [install]
     steps:
       - name: checkout
@@ -45,13 +49,6 @@ jobs:
 
       - name: verify oidc compat
         run: |
-          # oidc publish requires npm >= 11.5.1, but the node pinned in .nvmrc
-          # (22.21.0) ships an older bundled npm, so we upgrade npm here. pin the
-          # MAJOR (npm@11) rather than float npm@latest: npm@latest rolled to
-          # npm@12, whose node engine floor (^22.22.2 || ^24.15.0 || >=26.0.0)
-          # rejects the pinned node with EBADENGINE. every npm 11.x supports oidc
-          # (>=11.5.1) and needs only node >=22.9.0, so it stays compatible with
-          # the pinned node while it still lands the newest 11.x patch.
           NPM_VERSION=$(npm --version)
           MIN_VERSION="11.5.1"
           if [ "$(printf '%s\n' "$MIN_VERSION" "$NPM_VERSION" | sort -V | head -n1)" != "$MIN_VERSION" ]; then
@@ -65,4 +62,35 @@ jobs:
         run: npm run build
 
       - name: publish
+        id: publish
+        continue-on-error: true
         run: npm publish --access public --provenance
+
+      # if publish fails, check whether the intent was successful still, for behavioral idempotency (i.e., if the failure just reported that this is a retry, then its an idempotent success)
+      - name: idempotify
+        if: steps.publish.outcome == 'failure'
+        run: |
+          # get package info
+          PACKAGE_NAME=$(jq -r '.name' package.json)
+          PACKAGE_VERSION=$(jq -r '.version' package.json)
+
+          # check if version exists on npm
+          if ! npm view "$PACKAGE_NAME@$PACKAGE_VERSION" dist.shasum > /dev/null 2>&1; then
+            echo "::error::publish: this version failed to be published. see prior step for cause"
+            exit 1
+          fi
+
+          # get shasums: local (via dry-run) and published (via registry)
+          EXPECTED_SHASUM=$(npm pack --dry-run --json 2>/dev/null | jq -r '.[0].shasum')
+          DETECTED_SHASUM=$(npm view "$PACKAGE_NAME@$PACKAGE_VERSION" dist.shasum)
+          echo "EXPECTED_SHASUM=$EXPECTED_SHASUM"
+          echo "DETECTED_SHASUM=$DETECTED_SHASUM"
+
+          # compare shasums
+          if [ "$EXPECTED_SHASUM" = "$DETECTED_SHASUM" ]; then
+            echo "publish: idempotent success. detected version matches expected version. this was a succesful retry"
+            exit 0
+          else
+            echo "::error::publish: this version was already published with a different payload. overwrites are forbidden. EXPECTED_SHASUM=$EXPECTED_SHASUM, DETECTED_SHASUM=$DETECTED_SHASUM"
+            exit 1
+          fi

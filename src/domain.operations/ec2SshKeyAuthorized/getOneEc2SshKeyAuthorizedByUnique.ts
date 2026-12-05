@@ -1,10 +1,10 @@
 import type { HasReadonly, RefByUnique } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { sdkSsm } from '@src/access/sdks/sdkSsm';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsEc2SshKeyAuthorized } from '@src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
-import { getOneEc2InstanceId } from '@src/domain.operations/ec2Instance/getOneEc2InstanceId';
+import { sdkSsm } from '@/src/access/sdks/sdkSsm';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsEc2SshKeyAuthorized } from '@/src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
+import { getOneEc2InstanceId } from '@/src/domain.operations/ec2Instance/getOneEc2InstanceId';
 
 import { asEc2SshKeyAuthorized } from './asEc2SshKeyAuthorized';
 import { asEc2SshKeyAuthorizedRecordedInstance } from './asEc2SshKeyAuthorizedRecordedInstance';

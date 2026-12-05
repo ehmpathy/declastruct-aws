@@ -1,4 +1,4 @@
-import type { DeclaredAwsSsmSshTunnel } from '@src/domain.objects/DeclaredAwsSsmSshTunnel';
+import type { DeclaredAwsSsmSshTunnel } from '@/src/domain.objects/DeclaredAwsSsmSshTunnel';
 
 /**
  * .what = derives active state from SSH tunnel record

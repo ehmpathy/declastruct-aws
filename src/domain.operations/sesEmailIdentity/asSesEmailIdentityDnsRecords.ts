@@ -1,4 +1,4 @@
-import type { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
+import type { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
 
 import { isSesEmailIdentityEmail } from './isSesEmailIdentityEmail';
 

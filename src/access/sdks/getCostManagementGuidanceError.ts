@@ -12,7 +12,12 @@ import { BadRequestError } from 'helpful-errors';
  */
 export const getCostManagementGuidanceError = (input: {
   error: unknown;
-}): BadRequestError | null => {
+}): BadRequestError<{
+  how: string[];
+  note: string;
+  links: { costExplorer: string; budgets: string };
+  awsError: string;
+}> | null => {
   if (!(input.error instanceof Error)) return null;
 
   // the enablement signal: aws asks to "enable budgets" / "enable cost explorer"

@@ -7,7 +7,7 @@ import {
 import { mockClient } from 'aws-sdk-client-mock';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import { getOneEc2SshKeyAuthorizedByUnique } from './getOneEc2SshKeyAuthorizedByUnique';
 
@@ -29,7 +29,7 @@ const genParamValue = (instanceId: string): string =>
   JSON.stringify({
     publicKey: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5 test@box',
     fingerprint: 'SHA256:abc123',
-    authorizedAt: '2026-07-27T00:00:00.000Z',
+    authorizedAt: new Date('2026-07-27').toISOString(),
     comment: 'vlad-pop-os',
     user: 'ec2-user',
     instanceId,
@@ -43,7 +43,7 @@ const resolveParam = (instanceId: string): void => {
       Type: 'SecureString',
       Version: 1,
       ARN: 'arn:aws:ssm:us-east-1:123456789012:parameter/declastruct/ec2/ssh-keys/grove-1/vlad-pop-os',
-      LastModifiedDate: new Date('2026-07-27T00:00:00.000Z'),
+      LastModifiedDate: new Date('2026-07-27'),
     },
   });
 };

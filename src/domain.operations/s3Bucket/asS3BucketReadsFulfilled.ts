@@ -1,7 +1,7 @@
 import { HelpfulError } from 'helpful-errors';
 
-import type { S3BucketLifecycleParams } from '@src/domain.objects/S3BucketLifecycleParams';
-import type { S3BucketPublicAccessBlockParams } from '@src/domain.objects/S3BucketPublicAccessBlockParams';
+import type { S3BucketLifecycleParams } from '@/src/domain.objects/S3BucketLifecycleParams';
+import type { S3BucketPublicAccessBlockParams } from '@/src/domain.objects/S3BucketPublicAccessBlockParams';
 
 /**
  * .what = unwraps the four settled bucket-level reads, or throws loud and names EVERY one that failed

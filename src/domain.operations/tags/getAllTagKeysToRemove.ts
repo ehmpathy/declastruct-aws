@@ -1,4 +1,4 @@
-import type { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+import type { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 
 /**
  * .what = derives the tag keys present before but absent from the desired set

@@ -1,11 +1,11 @@
 import { given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { getAccount } from '@src/access/sdks/sdkSesv2/getAccount';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { getAccount } from '@/src/access/sdks/sdkSesv2/getAccount';
 import {
   DeclaredAwsSesAccountDetails,
   SES_REVIEW_STATUSES,
-} from '@src/domain.objects/DeclaredAwsSesAccountDetails';
+} from '@/src/domain.objects/DeclaredAwsSesAccountDetails';
 
 import { getOneSesAccountDetails } from './getOneSesAccountDetails';
 import { setSesAccountDetails } from './setSesAccountDetails';

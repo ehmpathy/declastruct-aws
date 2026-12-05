@@ -4,7 +4,7 @@ import {
 } from '@aws-sdk/client-organizations';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import { getOneOrganizationPolicyEligibility } from './getOneOrganizationPolicyEligibility';
 

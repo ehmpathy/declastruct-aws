@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsVpcInternetGateway } from '@src/domain.objects/DeclaredAwsVpcInternetGateway';
-import { delVpcInternetGateway } from '@src/domain.operations/vpcInternetGateway/delVpcInternetGateway';
-import { getOneVpcInternetGateway } from '@src/domain.operations/vpcInternetGateway/getOneVpcInternetGateway';
-import { setVpcInternetGateway } from '@src/domain.operations/vpcInternetGateway/setVpcInternetGateway';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsVpcInternetGateway } from '@/src/domain.objects/DeclaredAwsVpcInternetGateway';
+import { delVpcInternetGateway } from '@/src/domain.operations/vpcInternetGateway/delVpcInternetGateway';
+import { getOneVpcInternetGateway } from '@/src/domain.operations/vpcInternetGateway/getOneVpcInternetGateway';
+import { setVpcInternetGateway } from '@/src/domain.operations/vpcInternetGateway/setVpcInternetGateway';
 
 /**
  * .what = declastruct DAO for AWS VPC internet gateway resources

@@ -1,6 +1,6 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
 
 import { getOneEc2InstanceId } from './getOneEc2InstanceId';
 

@@ -1,7 +1,7 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
 
 import { delSnsTopic } from './delSnsTopic';
 import { getOneSnsTopic } from './getOneSnsTopic';

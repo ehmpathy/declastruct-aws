@@ -1,4 +1,4 @@
-import type { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
+import type { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 
 /**
  * .what = lists the IMMUTABLE attributes that differ between an extant EC2 instance

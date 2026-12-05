@@ -8,11 +8,11 @@ import type {
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { describeOneParameter } from '@src/access/sdks/sdkSsm/describeOneParameter';
-import { listOneParameterTags } from '@src/access/sdks/sdkSsm/listOneParameterTags';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSsmParameterSecure } from '@src/domain.objects/DeclaredAwsSsmParameterSecure';
-import { assertSsmParameterType } from '@src/domain.operations/ssmParameter/assertSsmParameterType';
+import { describeOneParameter } from '@/src/access/sdks/sdkSsm/describeOneParameter';
+import { listOneParameterTags } from '@/src/access/sdks/sdkSsm/listOneParameterTags';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSsmParameterSecure } from '@/src/domain.objects/DeclaredAwsSsmParameterSecure';
+import { assertSsmParameterType } from '@/src/domain.operations/ssmParameter/assertSsmParameterType';
 
 import { asSsmParameterName } from './asSsmParameterName';
 import { castIntoDeclaredAwsSsmParameterSecure } from './castIntoDeclaredAwsSsmParameterSecure';

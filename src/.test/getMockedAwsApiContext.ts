@@ -1,6 +1,6 @@
 import { type ContextLogTrail, genLogMethods, LogLevel } from 'sdk-logs';
 
-import { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = creates a mocked AWS API context for unit testing

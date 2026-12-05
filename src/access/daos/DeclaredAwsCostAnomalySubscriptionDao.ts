@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCostAnomalySubscription } from '@src/domain.objects/DeclaredAwsCostAnomalySubscription';
-import { delCostAnomalySubscription } from '@src/domain.operations/costAnomalySubscription/delCostAnomalySubscription';
-import { getOneCostAnomalySubscription } from '@src/domain.operations/costAnomalySubscription/getOneCostAnomalySubscription';
-import { setCostAnomalySubscription } from '@src/domain.operations/costAnomalySubscription/setCostAnomalySubscription';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCostAnomalySubscription } from '@/src/domain.objects/DeclaredAwsCostAnomalySubscription';
+import { delCostAnomalySubscription } from '@/src/domain.operations/costAnomalySubscription/delCostAnomalySubscription';
+import { getOneCostAnomalySubscription } from '@/src/domain.operations/costAnomalySubscription/getOneCostAnomalySubscription';
+import { setCostAnomalySubscription } from '@/src/domain.operations/costAnomalySubscription/setCostAnomalySubscription';
 
 /**
  * .what = declastruct DAO for AWS Cost Anomaly Subscription resources

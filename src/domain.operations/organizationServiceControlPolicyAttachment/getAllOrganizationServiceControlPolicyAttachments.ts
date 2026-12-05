@@ -15,17 +15,17 @@ import { BadRequestError, HelpfulError } from 'helpful-errors';
 import { assure, type PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsOrganization } from '@src/domain.objects/DeclaredAwsOrganization';
-import type { DeclaredAwsOrganizationAccount } from '@src/domain.objects/DeclaredAwsOrganizationAccount';
-import type { DeclaredAwsOrganizationServiceControlPolicy } from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsOrganization } from '@/src/domain.objects/DeclaredAwsOrganization';
+import type { DeclaredAwsOrganizationAccount } from '@/src/domain.objects/DeclaredAwsOrganizationAccount';
+import type { DeclaredAwsOrganizationServiceControlPolicy } from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
 import {
   DeclaredAwsOrganizationServiceControlPolicyAttachment,
   type ServiceControlPolicyAttachmentTarget,
-} from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicyAttachment';
-import { getOneOrganizationServiceControlPolicy } from '@src/domain.operations/organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
+} from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicyAttachment';
+import { getOneOrganization } from '@/src/domain.operations/organization/getOneOrganization';
+import { getOneOrganizationServiceControlPolicy } from '@/src/domain.operations/organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
 
-import { getOneOrganization } from '../organization/getOneOrganization';
 import { asTargetId } from './asTargetId';
 import { isOrgRef } from './isOrgRef';
 

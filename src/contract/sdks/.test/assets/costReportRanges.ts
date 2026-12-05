@@ -1,4 +1,4 @@
-import { asIsoTimeStamp } from 'iso-time';
+import { asIsoTimeStamp, type IsoTimeStampRange } from 'iso-time';
 
 /**
  * .what = the UTC day-start IsoTimeStamp for a date shifted by `addDays` from now
@@ -17,7 +17,8 @@ const asUtcDayStartStamp = (input: { addDays: number }): string => {
       now.getUTCDate() + input.addDays,
     ),
   );
-  return `${shifted.toISOString().slice(0, 10)}T00:00:00.000Z`;
+  // Date.UTC with no clock args already sits at day start
+  return shifted.toISOString();
 };
 
 /**
@@ -36,12 +37,12 @@ const asUtcDayStartStamp = (input: { addDays: number }): string => {
  *   cross-day KEEP identity; the masked snapshot masks the dates, so the dynamic window
  *   does not churn the snapshot. the user-visible symbolic-relative-range is wisher-gated.
  */
-export const COST_REPORT_OBSERVED_RANGE = {
-  since: asIsoTimeStamp('2026-06-01T00:00:00.000Z'),
-  until: asIsoTimeStamp('2026-07-01T00:00:00.000Z'),
+export const COST_REPORT_OBSERVED_RANGE: IsoTimeStampRange = {
+  since: asIsoTimeStamp(new Date('2026-06-01').toISOString()),
+  until: asIsoTimeStamp(new Date('2026-07-01').toISOString()),
 };
 
-export const COST_REPORT_FORECAST_RANGE = {
+export const COST_REPORT_FORECAST_RANGE: IsoTimeStampRange = {
   since: asIsoTimeStamp(asUtcDayStartStamp({ addDays: 0 })),
   until: asIsoTimeStamp(asUtcDayStartStamp({ addDays: 30 })),
 };
@@ -56,7 +57,7 @@ export const COST_REPORT_FORECAST_RANGE = {
  *   (declared + read within one run), so it needs no stable cross-day KEEP identity; the
  *   masked snapshot masks the dates, so the dynamic window does not churn the snapshot
  */
-export const COST_REPORT_BY_RESOURCE_RANGE = {
+export const COST_REPORT_BY_RESOURCE_RANGE: IsoTimeStampRange = {
   since: asIsoTimeStamp(asUtcDayStartStamp({ addDays: -13 })),
   until: asIsoTimeStamp(asUtcDayStartStamp({ addDays: 0 })),
 };

@@ -11,11 +11,11 @@ import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsClientConfig } from '@src/access/sdks/getAwsClientConfig';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
-import { getOneVpcSecurityGroup } from '@src/domain.operations/vpcSecurityGroup/getOneVpcSecurityGroup';
-import { getOneVpcSubnet } from '@src/domain.operations/vpcSubnet/getOneVpcSubnet';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
+import { getOneVpcSecurityGroup } from '@/src/domain.operations/vpcSecurityGroup/getOneVpcSecurityGroup';
+import { getOneVpcSubnet } from '@/src/domain.operations/vpcSubnet/getOneVpcSubnet';
 
 import { castIntoDeclaredAwsEc2Instance } from './castIntoDeclaredAwsEc2Instance';
 

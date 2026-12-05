@@ -1,6 +1,6 @@
 import { BadRequestError } from 'helpful-errors';
 
-import { COST_METRIC_NAMES } from '../costReport/COST_METRIC_NAMES';
+import { COST_METRIC_NAMES } from '@/src/domain.operations/costReport/COST_METRIC_NAMES';
 
 /**
  * .what = validates the observed-report metric name and returns it verbatim

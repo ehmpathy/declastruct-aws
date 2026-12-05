@@ -4,15 +4,14 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import { asIsoTimeStamp } from 'iso-time';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsCostAmount } from '@src/domain.objects/DeclaredAwsCostAmount';
-import type { DeclaredAwsCostReportFilter } from '@src/domain.objects/DeclaredAwsCostReportFilter';
+import { DeclaredAwsCostAmount } from '@/src/domain.objects/DeclaredAwsCostAmount';
+import type { DeclaredAwsCostReportFilter } from '@/src/domain.objects/DeclaredAwsCostReportFilter';
 import {
   DeclaredAwsCostReportSpendObservedByResource,
   DeclaredAwsCostReportSpendObservedByResourceBucket,
   DeclaredAwsCostReportSpendObservedByResourceGroup,
-} from '@src/domain.objects/DeclaredAwsCostReportSpendObservedByResource';
-
-import { sumDecimalStrings } from '../costReport/sumDecimalStrings';
+} from '@/src/domain.objects/DeclaredAwsCostReportSpendObservedByResource';
+import { sumDecimalStrings } from '@/src/domain.operations/costReport/sumDecimalStrings';
 
 /**
  * .what = transforms a GetCostAndUsageWithResources response into the domain report

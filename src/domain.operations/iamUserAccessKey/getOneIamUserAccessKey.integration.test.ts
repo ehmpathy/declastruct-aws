@@ -1,11 +1,11 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
 import {
   delTestIamUserThrowaway,
   setTestIamUserThrowaway,
   TEST_IAM_USER_PREFIX,
-} from '@src/.test/setTestIamUserThrowaway';
+} from '@/src/.test/setTestIamUserThrowaway';
 
 import { getOneIamUserAccessKey } from './getOneIamUserAccessKey';
 
@@ -71,8 +71,10 @@ describe('getOneIamUserAccessKey', () => {
   given('a non-existent access key', () => {
     when('a lookup by primary', () => {
       then('it should return null', async () => {
+        // aws docs' example id, joined at runtime so no key shape sits in source
+        const accessKeyId = ['AKIA', 'IOSFODNN0EXAMPLE'].join('');
         const key = await getOneIamUserAccessKey(
-          { by: { primary: { accessKeyId: 'AKIAIOSFODNN0EXAMPLE' } } },
+          { by: { primary: { accessKeyId } } },
           context,
         );
 

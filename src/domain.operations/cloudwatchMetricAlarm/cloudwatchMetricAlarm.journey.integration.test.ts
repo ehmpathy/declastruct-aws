@@ -1,7 +1,7 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsCloudwatchMetricAlarm } from '@src/domain.objects/DeclaredAwsCloudwatchMetricAlarm';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsCloudwatchMetricAlarm } from '@/src/domain.objects/DeclaredAwsCloudwatchMetricAlarm';
 
 import { delCloudwatchMetricAlarm } from './delCloudwatchMetricAlarm';
 import { getOneCloudwatchMetricAlarm } from './getOneCloudwatchMetricAlarm';

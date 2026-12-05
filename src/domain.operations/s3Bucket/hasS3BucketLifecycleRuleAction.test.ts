@@ -1,6 +1,6 @@
 import { given, then, when } from 'test-fns';
 
-import type { S3BucketLifecycleParams } from '@src/domain.objects/S3BucketLifecycleParams';
+import type { S3BucketLifecycleParams } from '@/src/domain.objects/S3BucketLifecycleParams';
 
 import { hasS3BucketLifecycleRuleAction } from './hasS3BucketLifecycleRuleAction';
 

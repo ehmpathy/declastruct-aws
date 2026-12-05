@@ -12,12 +12,12 @@ import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsVpcRouteTable } from '@src/domain.objects/DeclaredAwsVpcRouteTable';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
-import { getOneVpcExid } from '@src/domain.operations/vpc/getOneVpcExid';
-import { getOneVpcInternetGateway } from '@src/domain.operations/vpcInternetGateway/getOneVpcInternetGateway';
-import { getOneVpcSubnet } from '@src/domain.operations/vpcSubnet/getOneVpcSubnet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsVpcRouteTable } from '@/src/domain.objects/DeclaredAwsVpcRouteTable';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
+import { getOneVpcExid } from '@/src/domain.operations/vpc/getOneVpcExid';
+import { getOneVpcInternetGateway } from '@/src/domain.operations/vpcInternetGateway/getOneVpcInternetGateway';
+import { getOneVpcSubnet } from '@/src/domain.operations/vpcSubnet/getOneVpcSubnet';
 
 import { castIntoDeclaredAwsVpcRouteTable } from './castIntoDeclaredAwsVpcRouteTable';
 

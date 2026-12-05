@@ -1,7 +1,7 @@
 import { given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import type { DeclaredAwsIamRole } from '@src/domain.objects/DeclaredAwsIamRole';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import type { DeclaredAwsIamRole } from '@/src/domain.objects/DeclaredAwsIamRole';
 
 import { getIamRole } from './getIamRole';
 import { setIamRole } from './setIamRole';

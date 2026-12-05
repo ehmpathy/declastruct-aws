@@ -4,9 +4,9 @@ import { assure } from 'type-fns';
 import {
   DeclaredAwsSesEmailIdentity,
   isSesDkimStatus,
-} from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
-import { DeclaredAwsSesMailFrom } from '@src/domain.objects/DeclaredAwsSesMailFrom';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+} from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
+import { DeclaredAwsSesMailFrom } from '@/src/domain.objects/DeclaredAwsSesMailFrom';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 
 /**
  * .what = transforms a raw SES identity read into DeclaredAwsSesEmailIdentity

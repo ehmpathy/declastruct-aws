@@ -7,6 +7,7 @@ import {
   DeclaredAwsSesConfigurationSetEventDestination,
 } from './DeclaredAwsSesConfigurationSetEventDestination';
 import { DeclaredAwsSesEventSink } from './DeclaredAwsSesEventSink';
+import type { DeclaredAwsSnsTopic } from './DeclaredAwsSnsTopic';
 
 /**
  * .what = colocated proof of the constructor's eventTypes canonicalization invariant
@@ -25,7 +26,9 @@ describe('DeclaredAwsSesConfigurationSetEventDestination constructor canonicaliz
     enabled: true,
     sink: new DeclaredAwsSesEventSink({
       cloudwatch: null,
-      sns: RefByUnique.as({ name: 'ehmpathy-mail-events-topic' }),
+      sns: RefByUnique.as<typeof DeclaredAwsSnsTopic>({
+        name: 'ehmpathy-mail-events-topic',
+      }),
     }),
   };
 

@@ -7,12 +7,12 @@ import {
 import type { HasReadonly } from 'domain-objects';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsCostExplorerClient } from '@src/access/sdks/getAwsCostExplorerClient';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCostAnomalyMonitor } from '@src/domain.objects/DeclaredAwsCostAnomalyMonitor';
-import { delCostAnomalyMonitor } from '@src/domain.operations/costAnomalyMonitor/delCostAnomalyMonitor';
-import { setCostAnomalyMonitor } from '@src/domain.operations/costAnomalyMonitor/setCostAnomalyMonitor';
-import { delCostAnomalySubscription } from '@src/domain.operations/costAnomalySubscription/delCostAnomalySubscription';
+import { getAwsCostExplorerClient } from '@/src/access/sdks/getAwsCostExplorerClient';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCostAnomalyMonitor } from '@/src/domain.objects/DeclaredAwsCostAnomalyMonitor';
+import { delCostAnomalyMonitor } from '@/src/domain.operations/costAnomalyMonitor/delCostAnomalyMonitor';
+import { setCostAnomalyMonitor } from '@/src/domain.operations/costAnomalyMonitor/setCostAnomalyMonitor';
+import { delCostAnomalySubscription } from '@/src/domain.operations/costAnomalySubscription/delCostAnomalySubscription';
 
 /**
  * .what = the single shared dimensional cost-anomaly monitor for the test account

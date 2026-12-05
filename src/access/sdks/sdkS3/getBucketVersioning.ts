@@ -1,9 +1,8 @@
 import { GetBucketVersioningCommand, S3Client } from '@aws-sdk/client-s3';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-
-import { getAwsClientConfig } from '../getAwsClientConfig';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = reads a bucket's version-state status as the RAW aws string (or null when unset)

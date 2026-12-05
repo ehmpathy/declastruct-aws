@@ -7,7 +7,7 @@ import {
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { given, then, useBeforeAll } from 'test-fns';
 
-import { castIntoDeclaredAwsIamRole } from '@src/domain.operations/iamRole/castIntoDeclaredAwsIamRole';
+import { castIntoDeclaredAwsIamRole } from '@/src/domain.operations/iamRole/castIntoDeclaredAwsIamRole';
 
 import { getOneCampReachIdentityFromEnv } from './resources.reach';
 

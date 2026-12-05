@@ -2,9 +2,9 @@ import { asProcedure } from 'as-procedure';
 import type { RefByUnique } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { getConfigurationSetEventDestinations } from '@src/access/sdks/sdkSesv2/getConfigurationSetEventDestinations';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesConfigurationSetEventDestination } from '@src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
+import { getConfigurationSetEventDestinations } from '@/src/access/sdks/sdkSesv2/getConfigurationSetEventDestinations';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesConfigurationSetEventDestination } from '@/src/domain.objects/DeclaredAwsSesConfigurationSetEventDestination';
 
 import { castIntoDeclaredAwsSesConfigurationSetEventDestination } from './castIntoDeclaredAwsSesConfigurationSetEventDestination';
 import { getOneDestinationByName } from './getOneDestinationByName';

@@ -1,4 +1,4 @@
-import { DeclaredAwsS3BucketLifecycleTransition } from '@src/domain.objects/DeclaredAwsS3BucketLifecycleTransition';
+import { DeclaredAwsS3BucketLifecycleTransition } from '@/src/domain.objects/DeclaredAwsS3BucketLifecycleTransition';
 
 import { asBucketLifecycleTransitionParams } from './asBucketLifecycleTransitionParams';
 

@@ -7,9 +7,9 @@ import type { RefByUnique } from 'domain-objects';
 import { HelpfulError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsOrganizationPolicyEligibility } from '@src/domain.objects/DeclaredAwsOrganizationPolicyEligibility';
-import { getOrganizationRootId } from '@src/domain.operations/organization/getOrganizationRootId';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsOrganizationPolicyEligibility } from '@/src/domain.objects/DeclaredAwsOrganizationPolicyEligibility';
+import { getOrganizationRootId } from '@/src/domain.operations/organization/getOrganizationRootId';
 
 import { getOneOrganizationPolicyEligibility } from './getOneOrganizationPolicyEligibility';
 

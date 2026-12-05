@@ -1,6 +1,6 @@
 import { asHashSha256, type Hash } from 'hash-fns';
 
-import type { DeclaredAwsLambda } from '@src/domain.objects/DeclaredAwsLambda';
+import type { DeclaredAwsLambda } from '@/src/domain.objects/DeclaredAwsLambda';
 
 /**
  * .what = the config fields used to compute the sha256 hash

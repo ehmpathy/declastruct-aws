@@ -8,9 +8,9 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { ec2InstanceMetadataOptionsSecure } from '@src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
-import type { DeclaredAwsEc2LaunchTemplate } from '@src/domain.objects/DeclaredAwsEc2LaunchTemplate';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { ec2InstanceMetadataOptionsSecure } from '@/src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
+import type { DeclaredAwsEc2LaunchTemplate } from '@/src/domain.objects/DeclaredAwsEc2LaunchTemplate';
 
 import { getEc2ImageRootDeviceName } from './getEc2ImageRootDeviceName';
 import { getEc2LaunchTemplate } from './getEc2LaunchTemplate';

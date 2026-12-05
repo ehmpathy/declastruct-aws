@@ -4,15 +4,15 @@ import {
 } from '@aws-sdk/client-ec2';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import { getOneVpcExid } from '@src/domain.operations/vpc/getOneVpcExid';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import { getOneVpcExid } from '@/src/domain.operations/vpc/getOneVpcExid';
 
 import * as castModule from './castIntoDeclaredAwsVpcInternetGateway';
 import { getOneVpcInternetGateway } from './getOneVpcInternetGateway';
 
 jest.mock('@aws-sdk/client-ec2');
 jest.mock('./castIntoDeclaredAwsVpcInternetGateway');
-jest.mock('@src/domain.operations/vpc/getOneVpcExid');
+jest.mock('@/src/domain.operations/vpc/getOneVpcExid');
 
 const mockSend = jest.fn();
 (EC2Client as jest.Mock).mockImplementation(() => ({

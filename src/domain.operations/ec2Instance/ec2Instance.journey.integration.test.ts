@@ -5,10 +5,10 @@ import {
 } from '@aws-sdk/client-ec2';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
+import { getEc2LaunchTemplate } from '@/src/domain.operations/ec2LaunchTemplate/getEc2LaunchTemplate';
 
-import { getEc2LaunchTemplate } from '../ec2LaunchTemplate/getEc2LaunchTemplate';
 import { getEc2Instance } from './getEc2Instance';
 import { setEc2Instance } from './setEc2Instance';
 

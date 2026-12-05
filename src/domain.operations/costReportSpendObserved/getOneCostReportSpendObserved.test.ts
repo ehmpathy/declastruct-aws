@@ -2,8 +2,8 @@ import { GetCostAndUsageCommand } from '@aws-sdk/client-cost-explorer';
 import { asIsoTimeStamp } from 'iso-time';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as clientModule from '@src/access/sdks/getAwsCostExplorerClient';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as clientModule from '@/src/access/sdks/getAwsCostExplorerClient';
 
 import * as castModule from './castIntoDeclaredAwsCostReportSpendObserved';
 import { getOneCostReportSpendObserved } from './getOneCostReportSpendObserved';
@@ -13,7 +13,7 @@ import { getOneCostReportSpendObserved } from './getOneCostReportSpendObserved';
 jest.mock('with-simple-cache', () => ({
   withSimpleCacheAsync: (logic: unknown) => logic,
 }));
-jest.mock('@src/access/sdks/getAwsCostExplorerClient');
+jest.mock('@/src/access/sdks/getAwsCostExplorerClient');
 jest.mock('./castIntoDeclaredAwsCostReportSpendObserved');
 
 const mockSend = jest.fn();
@@ -27,8 +27,8 @@ const baseInput = {
   by: {
     unique: {
       range: {
-        since: asIsoTimeStamp('2026-07-01T00:00:00.000Z'),
-        until: asIsoTimeStamp('2026-08-01T00:00:00.000Z'),
+        since: asIsoTimeStamp(new Date('2026-07-01').toISOString()),
+        until: asIsoTimeStamp(new Date('2026-08-01').toISOString()),
       },
       granularity: 'MONTHLY' as const,
       groupBy: { dimension: 'SERVICE' },
@@ -87,8 +87,8 @@ describe('getOneCostReportSpendObserved', () => {
           unique: {
             ...baseInput.by.unique,
             range: {
-              since: asIsoTimeStamp('2026-08-01T00:00:00.000Z'),
-              until: asIsoTimeStamp('2026-07-01T00:00:00.000Z'),
+              since: asIsoTimeStamp(new Date('2026-08-01').toISOString()),
+              until: asIsoTimeStamp(new Date('2026-07-01').toISOString()),
             },
           },
         },

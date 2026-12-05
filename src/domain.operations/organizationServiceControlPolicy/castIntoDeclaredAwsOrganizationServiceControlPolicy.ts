@@ -3,9 +3,9 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsOrganizationServiceControlPolicy } from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
-import { castIntoDeclaredAwsIamPolicyDocument } from '@src/domain.operations/iamPolicyDocument/castIntoDeclaredAwsIamPolicyDocument';
+import { DeclaredAwsOrganizationServiceControlPolicy } from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
+import { castIntoDeclaredAwsIamPolicyDocument } from '@/src/domain.operations/iamPolicyDocument/castIntoDeclaredAwsIamPolicyDocument';
 
 /**
  * .what = casts aws sdk policy response into domain format

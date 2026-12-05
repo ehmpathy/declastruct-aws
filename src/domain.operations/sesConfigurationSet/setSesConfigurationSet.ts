@@ -4,9 +4,9 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { createConfigurationSet } from '@src/access/sdks/sdkSesv2/createConfigurationSet';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesConfigurationSet } from '@src/domain.objects/DeclaredAwsSesConfigurationSet';
+import { createConfigurationSet } from '@/src/access/sdks/sdkSesv2/createConfigurationSet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesConfigurationSet } from '@/src/domain.objects/DeclaredAwsSesConfigurationSet';
 
 import { getOneSesConfigurationSet } from './getOneSesConfigurationSet';
 import { reconcileSesConfigurationSetTags } from './reconcileSesConfigurationSetTags';

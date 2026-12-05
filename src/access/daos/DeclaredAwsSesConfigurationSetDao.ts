@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSesConfigurationSet } from '@src/domain.objects/DeclaredAwsSesConfigurationSet';
-import { delSesConfigurationSet } from '@src/domain.operations/sesConfigurationSet/delSesConfigurationSet';
-import { getOneSesConfigurationSet } from '@src/domain.operations/sesConfigurationSet/getOneSesConfigurationSet';
-import { setSesConfigurationSet } from '@src/domain.operations/sesConfigurationSet/setSesConfigurationSet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSesConfigurationSet } from '@/src/domain.objects/DeclaredAwsSesConfigurationSet';
+import { delSesConfigurationSet } from '@/src/domain.operations/sesConfigurationSet/delSesConfigurationSet';
+import { getOneSesConfigurationSet } from '@/src/domain.operations/sesConfigurationSet/getOneSesConfigurationSet';
+import { setSesConfigurationSet } from '@/src/domain.operations/sesConfigurationSet/setSesConfigurationSet';
 
 /**
  * .what = declastruct DAO for AWS SES Configuration Set resources

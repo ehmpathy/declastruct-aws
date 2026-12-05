@@ -3,11 +3,11 @@ import { isRefByUnique } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsBudgetAction } from '@src/domain.objects/DeclaredAwsBudgetAction';
-import { delBudgetAction } from '@src/domain.operations/budgetAction/delBudgetAction';
-import { getOneBudgetAction } from '@src/domain.operations/budgetAction/getOneBudgetAction';
-import { setBudgetAction } from '@src/domain.operations/budgetAction/setBudgetAction';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsBudgetAction } from '@/src/domain.objects/DeclaredAwsBudgetAction';
+import { delBudgetAction } from '@/src/domain.operations/budgetAction/delBudgetAction';
+import { getOneBudgetAction } from '@/src/domain.operations/budgetAction/getOneBudgetAction';
+import { setBudgetAction } from '@/src/domain.operations/budgetAction/setBudgetAction';
 
 /**
  * .what = declastruct DAO for AWS Budget Action (guard) resources
