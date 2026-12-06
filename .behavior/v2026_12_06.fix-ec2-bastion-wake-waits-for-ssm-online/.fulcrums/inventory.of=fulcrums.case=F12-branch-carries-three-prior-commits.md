@@ -10,4 +10,4 @@
 - where: `git log origin/main..HEAD`; the review lanes' `.reviews/peer/` givens
 - owner of the three commits: ehmpathy/declastruct-aws#148, where they are reviewed. every peer concern whose code sits in those commits is disputed here (`--as disputed --why` this entry); a concern in this wish's own files is conceded and fixed
 - drop rule: if the guard grant or the #148 merge lands first, the other disputes drop and 5.1 re-arrives on the narrowed scope
-- verdict: open — flagged for the commander in the ask list
+- verdict: resolved — ehmpathy/declastruct-aws#148 merged into main, and the branch was rebased onto `origin/main` with each prior commit dropped; the pr diff now has only this wish
