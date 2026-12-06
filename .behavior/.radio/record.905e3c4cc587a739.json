@@ -1,0 +1,19 @@
+{
+  "key": "905e3c4cc587a739",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "helpful-errors"
+  },
+  "exid": null,
+  "title": "metadata getter makes HelpfulError<T> invariant: a narrow-metadata subclass no longer fits a bare HelpfulError",
+  "description": "# 🌙 dream: helpful-errors metadata getter should keep subclasses assignable to the bare class\n\nkind: reseed · owner: ehmpathy/helpful-errors · caught 2026-12-05\n\n## .the cue that fired\n\ndeclastruct-aws upgrade, helpful-errors 1.5.3 → 1.7.5: 12× TS2322, `HelpfulError<{ bucket: string }>` not assignable to `HelpfulError`.\n\n## .the gap, precisely\n\n`get metadata(): HelpfulErrorMetadata extends TMetadata ? TMetadata | undefined : TMetadata` makes `TMetadata` invariant. a factory that returns `new BadRequestError(msg, { … })` under a bare `BadRequestError` return type no longer compiles. every consumer pays the fix site by site.\n\n## .the shape of the fix\n\nkeep the narrow getter for the instance's own type, but make the class assignable to its default: e.g. declare the getter's return through a covariant-only position, or overload so `HelpfulError<T>` extends `HelpfulError<HelpfulErrorMetadata>`. clamp with a type test: `const e: BadRequestError = new BadRequestError('x', { a: 1 });` compiles.\n\n## .why it is not done in this round\n\nanother repo. declastruct-aws repaired its own contracts (exact metadata types; `onTimeout: => Error`).",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": "findsert",
+  "heldSeq": 4,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "53"
+}

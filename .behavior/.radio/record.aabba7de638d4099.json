@@ -1,0 +1,19 @@
+{
+  "key": "aabba7de638d4099",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "declapract-typescript-ehmpathy"
+  },
+  "exid": null,
+  "title": "husky: the upgrade lands check.timestamps with no full-tree scan, so legacy fixture stamps surface one commit at a time",
+  "description": "# 🌙 dream: legacy fixture stamps meet the timestamp hook one commit at a time\n\nkind: reseed · owner: declapract-typescript-ehmpathy (husky practice) + this repo · caught v2026_12_05\n\n## .the cue that fired\n\nthe upgrade commit halted on fixture clock literals in test files that the biome alias autofix had touched. 14 files fixed in this route; the rest still carry stamps.\n\n## .the gap, precisely\n\n- the hook scans whole staged files, so any later edit to an untouched test file with a stamp halts that commit, far from the cause\n- the hook halts at its first hit, so a dev learns the full scope one retry at a time\n- the practice ships no scan of the whole tree at upgrade time\n\n## .the shape of the fix\n\n1. practice: the hook lists every hit, not only the first — already asked in declapract-typescript-ehmpathy#868; the fixture helper in #958\n2. practice (not yet reported): the upgrade route's detect stone runs a full-tree scan, so the residue lands as a known hazard\n3. this repo: one sweep commit that builds the rest of the fixture stamps from date-only strings, as C2 did\n\n## .why it is not done in this round\n\nthe sweep touches dozens of test files outside the upgrade's diff (fails CLEAN); the practice change belongs to another repo.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": "findsert",
+  "heldSeq": 5,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "979"
+}

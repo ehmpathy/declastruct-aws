@@ -9,4 +9,5 @@
 | S6-commit-push-pr-watch-until-green | commit with the stone message, push, pr `fix(practs):`, ci green; name stale required checks to the director | 3.3 |
 | S7-apply-protection-move-via-paved-verb | plan the github wish via `rhx provision.declastruct`; apply only a required-checks-only change; quote any credential refusal; pr does not wait | 3.3 |
 | S8-commit-route-with-pr-comment-then-stop | 3.4 approved; commit the route onto pr #148 now; one summary comment; then stop for the commander review | 3.4 |
+| S9-dispatch-reseeds-then-release | every reseed and 3.2 practice bug dispatched upstream, a url per thread; then release to prod, watched to npm; report the version | post-route |
 | S5-engines-node-twenty | `engines.node >=20`, named in the release notes | 3.1, release |
