@@ -3,7 +3,7 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsVpcSubnet } from '@src/domain.objects/DeclaredAwsVpcSubnet';
+import { DeclaredAwsVpcSubnet } from '@/src/domain.objects/DeclaredAwsVpcSubnet';
 
 /**
  * .what = casts an AWS SDK Subnet to a DeclaredAwsVpcSubnet

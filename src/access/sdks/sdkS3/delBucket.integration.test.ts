@@ -7,10 +7,10 @@ import { BadRequestError, getError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
-import { getAwsClientConfig } from '../getAwsClientConfig';
 import { createBucket } from './createBucket';
 import { delBucket } from './delBucket';
 import { headBucket } from './headBucket';

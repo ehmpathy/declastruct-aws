@@ -3,7 +3,7 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsVpcInternetGateway } from '@src/domain.objects/DeclaredAwsVpcInternetGateway';
+import { DeclaredAwsVpcInternetGateway } from '@/src/domain.objects/DeclaredAwsVpcInternetGateway';
 
 /**
  * .what = casts an AWS SDK InternetGateway to a DeclaredAwsVpcInternetGateway

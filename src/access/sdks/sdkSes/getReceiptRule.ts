@@ -6,9 +6,9 @@ import {
 } from '@aws-sdk/client-ses';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
-import { getAwsClientConfig } from '../getAwsClientConfig';
 import type {
   ReceiptActionResolved,
   ReceiptRuleResolved,

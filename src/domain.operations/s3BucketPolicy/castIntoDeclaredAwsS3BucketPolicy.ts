@@ -1,11 +1,11 @@
 import { RefByUnique } from 'domain-objects';
 
-import type { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
-import { DeclaredAwsS3BucketPolicy } from '@src/domain.objects/DeclaredAwsS3BucketPolicy';
+import type { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
+import { DeclaredAwsS3BucketPolicy } from '@/src/domain.objects/DeclaredAwsS3BucketPolicy';
 import {
   castIntoDeclaredAwsIamPolicyDocument,
   type SdkAwsPolicyDocumentRaw,
-} from '@src/domain.operations/iamRole/castIntoDeclaredAwsIamPolicyDocument';
+} from '@/src/domain.operations/iamRole/castIntoDeclaredAwsIamPolicyDocument';
 
 /**
  * .what = transforms a raw S3 bucket-policy json string into DeclaredAwsS3BucketPolicy

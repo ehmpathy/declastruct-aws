@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsOrganizationServiceControlPolicyAttachment } from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicyAttachment';
-import { delOrganizationServiceControlPolicyAttachment } from '@src/domain.operations/organizationServiceControlPolicyAttachment/delOrganizationServiceControlPolicyAttachment';
-import { getOneOrganizationServiceControlPolicyAttachment } from '@src/domain.operations/organizationServiceControlPolicyAttachment/getOneOrganizationServiceControlPolicyAttachment';
-import { setOrganizationServiceControlPolicyAttachment } from '@src/domain.operations/organizationServiceControlPolicyAttachment/setOrganizationServiceControlPolicyAttachment';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsOrganizationServiceControlPolicyAttachment } from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicyAttachment';
+import { delOrganizationServiceControlPolicyAttachment } from '@/src/domain.operations/organizationServiceControlPolicyAttachment/delOrganizationServiceControlPolicyAttachment';
+import { getOneOrganizationServiceControlPolicyAttachment } from '@/src/domain.operations/organizationServiceControlPolicyAttachment/getOneOrganizationServiceControlPolicyAttachment';
+import { setOrganizationServiceControlPolicyAttachment } from '@/src/domain.operations/organizationServiceControlPolicyAttachment/setOrganizationServiceControlPolicyAttachment';
 
 /**
  * .what = declastruct DAO for AWS Organization SCP Attachment resources

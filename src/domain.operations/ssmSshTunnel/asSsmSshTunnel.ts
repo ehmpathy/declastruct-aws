@@ -1,7 +1,7 @@
 import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsSsmSshTunnel } from '@src/domain.objects/DeclaredAwsSsmSshTunnel';
+import { DeclaredAwsSsmSshTunnel } from '@/src/domain.objects/DeclaredAwsSsmSshTunnel';
 
 /**
  * .what = casts session health data to DeclaredAwsSsmSshTunnel

@@ -1,7 +1,7 @@
 import { omitReadonly, serialize } from 'domain-objects';
 import { given, then, when } from 'test-fns';
 
-import { DeclaredAwsIamPolicyStatement } from '@src/domain.objects/DeclaredAwsIamPolicyStatement';
+import { DeclaredAwsIamPolicyStatement } from '@/src/domain.objects/DeclaredAwsIamPolicyStatement';
 
 import { castFromDeclaredAwsIamPolicyStatement } from './castFromDeclaredAwsIamPolicyStatement';
 import {
@@ -187,7 +187,9 @@ describe('castRoundTrip — iam policy statement', () => {
       action: '*',
       resource: '*',
       condition: {
-        DateLessThan: { 'aws:TokenIssueTime': '2026-01-01T00:00:00Z' },
+        DateLessThan: {
+          'aws:TokenIssueTime': new Date('2026-01-01').toISOString(),
+        },
       },
     });
 

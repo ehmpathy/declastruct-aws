@@ -3,9 +3,9 @@ import type { Ref, RefByPrimary, RefByUnique } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { delParameter } from '@src/access/sdks/sdkSsm/delParameter';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSsmParameterSecure } from '@src/domain.objects/DeclaredAwsSsmParameterSecure';
+import { delParameter } from '@/src/access/sdks/sdkSsm/delParameter';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSsmParameterSecure } from '@/src/domain.objects/DeclaredAwsSsmParameterSecure';
 
 import { getOneSsmParameterSecure } from './getOneSsmParameterSecure';
 

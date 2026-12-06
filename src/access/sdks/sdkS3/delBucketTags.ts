@@ -1,9 +1,8 @@
 import { DeleteBucketTaggingCommand, S3Client } from '@aws-sdk/client-s3';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-
-import { getAwsClientConfig } from '../getAwsClientConfig';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = drops the bucket's whole tag set

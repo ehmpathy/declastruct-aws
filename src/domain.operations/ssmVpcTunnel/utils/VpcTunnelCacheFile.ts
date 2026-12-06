@@ -1,6 +1,6 @@
 import type { RefByUnique } from 'domain-objects';
 
-import type { DeclaredAwsSsmVpcTunnel } from '@src/domain.objects/DeclaredAwsSsmVpcTunnel';
+import type { DeclaredAwsSsmVpcTunnel } from '@/src/domain.objects/DeclaredAwsSsmVpcTunnel';
 
 /**
  * .what = schema for tunnel cache file contents

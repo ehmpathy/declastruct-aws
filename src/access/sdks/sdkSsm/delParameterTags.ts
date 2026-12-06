@@ -1,7 +1,7 @@
 import { RemoveTagsFromResourceCommand, SSMClient } from '@aws-sdk/client-ssm';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = removes tags from a single SSM parameter by key (RemoveTagsFromResource)

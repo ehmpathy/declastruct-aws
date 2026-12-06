@@ -15,11 +15,11 @@ import path from 'path';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 import { promisify } from 'util';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
-import { DeclaredAwsEc2InstanceSession } from '@src/domain.objects/DeclaredAwsEc2InstanceSession';
-import { setEc2Instance } from '@src/domain.operations/ec2Instance/setEc2Instance';
-import { setEc2InstanceSession } from '@src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
+import { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
+import { setEc2Instance } from '@/src/domain.operations/ec2Instance/setEc2Instance';
+import { setEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
 
 import { getAwsClientConfig } from './getAwsClientConfig';
 import { sdkEc2InstanceConnect } from './sdkEc2InstanceConnect';

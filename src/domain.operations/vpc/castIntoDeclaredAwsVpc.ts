@@ -3,7 +3,7 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsVpc } from '@src/domain.objects/DeclaredAwsVpc';
+import { DeclaredAwsVpc } from '@/src/domain.objects/DeclaredAwsVpc';
 
 /**
  * .what = casts an AWS SDK Vpc to a DeclaredAwsVpc

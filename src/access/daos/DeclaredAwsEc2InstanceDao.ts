@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
-import { setEc2Instance } from '@src/domain.operations/ec2Instance/setEc2Instance';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
+import { setEc2Instance } from '@/src/domain.operations/ec2Instance/setEc2Instance';
 
 /**
  * .what = declastruct DAO for AWS EC2 instance resources

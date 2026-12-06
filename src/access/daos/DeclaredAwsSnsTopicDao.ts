@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
-import { delSnsTopic } from '@src/domain.operations/snsTopic/delSnsTopic';
-import { getOneSnsTopic } from '@src/domain.operations/snsTopic/getOneSnsTopic';
-import { setSnsTopic } from '@src/domain.operations/snsTopic/setSnsTopic';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
+import { delSnsTopic } from '@/src/domain.operations/snsTopic/delSnsTopic';
+import { getOneSnsTopic } from '@/src/domain.operations/snsTopic/getOneSnsTopic';
+import { setSnsTopic } from '@/src/domain.operations/snsTopic/setSnsTopic';
 
 /**
  * .what = declastruct DAO for AWS SNS Topic resources

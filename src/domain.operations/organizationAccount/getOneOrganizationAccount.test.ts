@@ -7,8 +7,8 @@ import {
 import { BadRequestError } from 'helpful-errors';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as getAwsOrganizationsClientModule from '@src/access/sdks/getAwsOrganizationsClient';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as getAwsOrganizationsClientModule from '@/src/access/sdks/getAwsOrganizationsClient';
 
 import { getOneOrganizationAccount } from './getOneOrganizationAccount';
 
@@ -26,7 +26,7 @@ const sampleAwsAccount = {
   Email: 'test@example.com',
   Status: 'ACTIVE',
   JoinedMethod: 'CREATED',
-  JoinedTimestamp: new Date('2024-01-15T10:30:00Z'),
+  JoinedTimestamp: new Date('2024-01-15'),
 };
 
 describe('getOneOrganizationAccount', () => {

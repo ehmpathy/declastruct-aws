@@ -6,8 +6,8 @@ import { given, then, when } from 'test-fns';
 import {
   ec2InstanceMetadataOptionsAwsImplicit,
   ec2InstanceMetadataOptionsSecure,
-} from '@src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
-import { DeclaredAwsEc2LaunchTemplate } from '@src/domain.objects/DeclaredAwsEc2LaunchTemplate';
+} from '@/src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
+import { DeclaredAwsEc2LaunchTemplate } from '@/src/domain.objects/DeclaredAwsEc2LaunchTemplate';
 
 import { castIntoDeclaredAwsEc2LaunchTemplate } from './castIntoDeclaredAwsEc2LaunchTemplate';
 

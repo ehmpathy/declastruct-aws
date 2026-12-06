@@ -1,6 +1,6 @@
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
+import type { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
 
 import { asSesEmailIdentityDnsRecords } from './asSesEmailIdentityDnsRecords';
 

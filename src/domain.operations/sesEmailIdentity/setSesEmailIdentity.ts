@@ -4,11 +4,11 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { createEmailIdentity } from '@src/access/sdks/sdkSesv2/createEmailIdentity';
-import { putEmailIdentityDkim } from '@src/access/sdks/sdkSesv2/putEmailIdentityDkim';
-import { putEmailIdentityMailFrom } from '@src/access/sdks/sdkSesv2/putEmailIdentityMailFrom';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
+import { createEmailIdentity } from '@/src/access/sdks/sdkSesv2/createEmailIdentity';
+import { putEmailIdentityDkim } from '@/src/access/sdks/sdkSesv2/putEmailIdentityDkim';
+import { putEmailIdentityMailFrom } from '@/src/access/sdks/sdkSesv2/putEmailIdentityMailFrom';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
 
 import { emitSesEmailIdentityDnsRecords } from './emitSesEmailIdentityDnsRecords';
 import { emitSesEmailIdentityInboxVerification } from './emitSesEmailIdentityInboxVerification';

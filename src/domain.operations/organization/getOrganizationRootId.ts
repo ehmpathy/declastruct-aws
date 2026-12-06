@@ -6,7 +6,7 @@ import { asProcedure } from 'as-procedure';
 import { HelpfulError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = retrieves the organization root ID

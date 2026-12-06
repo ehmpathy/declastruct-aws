@@ -12,7 +12,7 @@ import { BadRequestError } from 'helpful-errors';
 export const getBucketLifecycleForeignRuleError = (input: {
   name: string;
   foreignRuleIds: string[];
-}): BadRequestError =>
+}): BadRequestError<{ bucket: string; foreignRuleIds: string[] }> =>
   new BadRequestError(
     `bucket "${input.name}" already holds foreign lifecycle rule(s) [${input.foreignRuleIds.join(', ')}] that declastruct does not own. a whole-bucket replace-all would destroy them. fix by one of: remove the foreign rule(s) in the console, or reconcile them into the declared lifecycle`,
     { bucket: input.name, foreignRuleIds: input.foreignRuleIds },

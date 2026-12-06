@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
-import { delS3Bucket } from '@src/domain.operations/s3Bucket/delS3Bucket';
-import { getOneS3Bucket } from '@src/domain.operations/s3Bucket/getOneS3Bucket';
-import { setS3Bucket } from '@src/domain.operations/s3Bucket/setS3Bucket';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
+import { delS3Bucket } from '@/src/domain.operations/s3Bucket/delS3Bucket';
+import { getOneS3Bucket } from '@/src/domain.operations/s3Bucket/getOneS3Bucket';
+import { setS3Bucket } from '@/src/domain.operations/s3Bucket/setS3Bucket';
 
 /**
  * .what = declastruct DAO for AWS S3 Bucket resources

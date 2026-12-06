@@ -1,8 +1,8 @@
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { delResourceTags } from '@src/access/sdks/sdkSesv2/delResourceTags';
-import { setResourceTags } from '@src/access/sdks/sdkSesv2/setResourceTags';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import { delResourceTags } from '@/src/access/sdks/sdkSesv2/delResourceTags';
+import { setResourceTags } from '@/src/access/sdks/sdkSesv2/setResourceTags';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 import { getAllTagKeysToRemove } from './getAllTagKeysToRemove';
 

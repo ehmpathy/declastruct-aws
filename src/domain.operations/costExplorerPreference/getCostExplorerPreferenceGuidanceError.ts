@@ -57,7 +57,13 @@ export const getCostExplorerPreferenceGuidanceError = (input: {
    *         there is no live aws error to attach)
    */
   awsError?: Error;
-}): BadRequestError => {
+}): BadRequestError<{
+  provision: { resource: string; feature: string };
+  how: string[];
+  note: string;
+  links: { costExplorerPreferences: string };
+  awsError: string | null;
+}> => {
   // pick the feature's steps + note; fall back to the rightsize steps for an unmapped
   // feature so the guidance is never blank (the probe already gates unknown features)
   const guidance =

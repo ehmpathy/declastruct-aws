@@ -10,10 +10,10 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSsoInstance } from '@src/domain.objects/DeclaredAwsSsoInstance';
-import type { DeclaredAwsSsoUser } from '@src/domain.objects/DeclaredAwsSsoUser';
-import { getOneSsoInstance } from '@src/domain.operations/ssoInstance/getOneSsoInstance';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSsoInstance } from '@/src/domain.objects/DeclaredAwsSsoInstance';
+import type { DeclaredAwsSsoUser } from '@/src/domain.objects/DeclaredAwsSsoUser';
+import { getOneSsoInstance } from '@/src/domain.operations/ssoInstance/getOneSsoInstance';
 
 import { getOneSsoUser } from './getOneSsoUser';
 

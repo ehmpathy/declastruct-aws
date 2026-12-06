@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSsmParameterSecure } from '@src/domain.objects/DeclaredAwsSsmParameterSecure';
-import { delSsmParameterSecure } from '@src/domain.operations/ssmParameterSecure/delSsmParameterSecure';
-import { getOneSsmParameterSecure } from '@src/domain.operations/ssmParameterSecure/getOneSsmParameterSecure';
-import { setSsmParameterSecure } from '@src/domain.operations/ssmParameterSecure/setSsmParameterSecure';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSsmParameterSecure } from '@/src/domain.objects/DeclaredAwsSsmParameterSecure';
+import { delSsmParameterSecure } from '@/src/domain.operations/ssmParameterSecure/delSsmParameterSecure';
+import { getOneSsmParameterSecure } from '@/src/domain.operations/ssmParameterSecure/getOneSsmParameterSecure';
+import { setSsmParameterSecure } from '@/src/domain.operations/ssmParameterSecure/setSsmParameterSecure';
 
 /**
  * .what = declastruct DAO for secret AWS SSM Parameter resources (SecureString)

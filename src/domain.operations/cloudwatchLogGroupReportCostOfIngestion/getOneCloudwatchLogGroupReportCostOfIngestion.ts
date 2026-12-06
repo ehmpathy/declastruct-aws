@@ -8,10 +8,10 @@ import type { HasReadonly, RefByUnique } from 'domain-objects';
 import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsCloudwatchLogGroupReportCostOfIngestion } from '@src/domain.objects/DeclaredAwsCloudwatchLogGroupReportCostOfIngestion';
-import { getAllCloudwatchLogGroups } from '@src/domain.operations/cloudwatchLogGroup/getAllCloudwatchLogGroups';
-import { getOneCloudwatchLogGroup } from '@src/domain.operations/cloudwatchLogGroup/getOneCloudwatchLogGroup';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsCloudwatchLogGroupReportCostOfIngestion } from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroupReportCostOfIngestion';
+import { getAllCloudwatchLogGroups } from '@/src/domain.operations/cloudwatchLogGroup/getAllCloudwatchLogGroups';
+import { getOneCloudwatchLogGroup } from '@/src/domain.operations/cloudwatchLogGroup/getOneCloudwatchLogGroup';
 
 import { castIntoDeclaredAwsCloudwatchLogGroupReportCostOfIngestion } from './castIntoDeclaredAwsCloudwatchLogGroupReportCostOfIngestion';
 

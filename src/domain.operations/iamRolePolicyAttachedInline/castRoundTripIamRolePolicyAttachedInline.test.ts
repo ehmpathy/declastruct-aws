@@ -1,15 +1,15 @@
 import { omitReadonly, refByUnique, serialize } from 'domain-objects';
 import { given, then, when } from 'test-fns';
 
-import { DeclaredAwsIamPolicyDocument } from '@src/domain.objects/DeclaredAwsIamPolicyDocument';
-import { DeclaredAwsIamPolicyStatement } from '@src/domain.objects/DeclaredAwsIamPolicyStatement';
-import { DeclaredAwsIamRole } from '@src/domain.objects/DeclaredAwsIamRole';
-import { DeclaredAwsIamRolePolicyAttachedInline } from '@src/domain.objects/DeclaredAwsIamRolePolicyAttachedInline';
-import { castFromDeclaredAwsIamPolicyDocument } from '@src/domain.operations/iamRole/castFromDeclaredAwsIamPolicyDocument';
+import { DeclaredAwsIamPolicyDocument } from '@/src/domain.objects/DeclaredAwsIamPolicyDocument';
+import { DeclaredAwsIamPolicyStatement } from '@/src/domain.objects/DeclaredAwsIamPolicyStatement';
+import { DeclaredAwsIamRole } from '@/src/domain.objects/DeclaredAwsIamRole';
+import { DeclaredAwsIamRolePolicyAttachedInline } from '@/src/domain.objects/DeclaredAwsIamRolePolicyAttachedInline';
+import { castFromDeclaredAwsIamPolicyDocument } from '@/src/domain.operations/iamRole/castFromDeclaredAwsIamPolicyDocument';
 import {
   castIntoDeclaredAwsIamPolicyDocument,
   type SdkAwsPolicyDocumentRaw,
-} from '@src/domain.operations/iamRole/castIntoDeclaredAwsIamPolicyDocument';
+} from '@/src/domain.operations/iamRole/castIntoDeclaredAwsIamPolicyDocument';
 
 import { castIntoDeclaredAwsIamRolePolicyAttachedInline } from './castIntoDeclaredAwsIamRolePolicyAttachedInline';
 

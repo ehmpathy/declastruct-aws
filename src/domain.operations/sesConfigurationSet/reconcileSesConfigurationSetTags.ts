@@ -1,7 +1,7 @@
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { reconcileSesv2ResourceTags } from '@src/domain.operations/tags/reconcileSesv2ResourceTags';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { reconcileSesv2ResourceTags } from '@/src/domain.operations/tags/reconcileSesv2ResourceTags';
 
 import { asSesConfigurationSetArn } from './asSesConfigurationSetArn';
 

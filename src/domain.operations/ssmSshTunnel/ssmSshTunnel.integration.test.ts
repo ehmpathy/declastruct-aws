@@ -3,8 +3,8 @@ import * as fs from 'fs/promises';
 import * as path from 'path';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsSsmSshTunnel } from '@src/domain.objects/DeclaredAwsSsmSshTunnel';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsSsmSshTunnel } from '@/src/domain.objects/DeclaredAwsSsmSshTunnel';
 
 import { getOneSsmSshTunnel } from './getOneSsmSshTunnel';
 import { setSsmSshTunnel } from './setSsmSshTunnel';

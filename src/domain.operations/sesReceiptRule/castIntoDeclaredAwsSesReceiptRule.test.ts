@@ -1,4 +1,4 @@
-import type { ReceiptActionResolved } from '@src/access/sdks/sdkSes/ReceiptRuleResolved';
+import type { ReceiptActionResolved } from '@/src/access/sdks/sdkSes/ReceiptRuleResolved';
 
 import { castIntoDeclaredAwsSesReceiptRule } from './castIntoDeclaredAwsSesReceiptRule';
 

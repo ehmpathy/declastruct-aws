@@ -1,4 +1,4 @@
-import { DeclaredAwsIamPolicyDocument } from '@src/domain.objects/DeclaredAwsIamPolicyDocument';
+import { DeclaredAwsIamPolicyDocument } from '@/src/domain.objects/DeclaredAwsIamPolicyDocument';
 
 import {
   castIntoDeclaredAwsIamPolicyStatement,

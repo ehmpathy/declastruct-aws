@@ -7,7 +7,7 @@ import { sleep } from '@ehmpathy/uni-time';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = executes a shell command on an EC2 instance via SSM and polls for result

@@ -5,7 +5,7 @@ import {
 } from '@aws-sdk/client-ec2';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import * as castModule from './castIntoDeclaredAwsVpc';
 import { getOneVpc } from './getOneVpc';

@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCostAnomalyMonitor } from '@src/domain.objects/DeclaredAwsCostAnomalyMonitor';
-import { delCostAnomalyMonitor } from '@src/domain.operations/costAnomalyMonitor/delCostAnomalyMonitor';
-import { getOneCostAnomalyMonitor } from '@src/domain.operations/costAnomalyMonitor/getOneCostAnomalyMonitor';
-import { setCostAnomalyMonitor } from '@src/domain.operations/costAnomalyMonitor/setCostAnomalyMonitor';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCostAnomalyMonitor } from '@/src/domain.objects/DeclaredAwsCostAnomalyMonitor';
+import { delCostAnomalyMonitor } from '@/src/domain.operations/costAnomalyMonitor/delCostAnomalyMonitor';
+import { getOneCostAnomalyMonitor } from '@/src/domain.operations/costAnomalyMonitor/getOneCostAnomalyMonitor';
+import { setCostAnomalyMonitor } from '@/src/domain.operations/costAnomalyMonitor/setCostAnomalyMonitor';
 
 /**
  * .what = declastruct DAO for AWS Cost Anomaly Monitor resources

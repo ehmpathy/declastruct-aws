@@ -1,7 +1,7 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { sdkSsm } from '@src/access/sdks/sdkSsm';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { sdkSsm } from '@/src/access/sdks/sdkSsm';
 
 import { asEc2SshKeyAuthorizedSsmParameterName } from './asEc2SshKeyAuthorizedSsmParameterName';
 

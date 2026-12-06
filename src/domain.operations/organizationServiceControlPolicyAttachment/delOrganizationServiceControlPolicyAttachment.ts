@@ -6,9 +6,9 @@ import { asProcedure } from 'as-procedure';
 import { BadRequestError, HelpfulError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsOrganizationServiceControlPolicyAttachment } from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicyAttachment';
-import { getOneOrganizationServiceControlPolicy } from '@src/domain.operations/organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsOrganizationServiceControlPolicyAttachment } from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicyAttachment';
+import { getOneOrganizationServiceControlPolicy } from '@/src/domain.operations/organizationServiceControlPolicy/getOneOrganizationServiceControlPolicy';
 
 import { asTargetId } from './asTargetId';
 

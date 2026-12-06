@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSsoInstance } from '@src/domain.objects/DeclaredAwsSsoInstance';
-import { getOneSsoInstance } from '@src/domain.operations/ssoInstance/getOneSsoInstance';
-import { setSsoInstance } from '@src/domain.operations/ssoInstance/setSsoInstance';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSsoInstance } from '@/src/domain.objects/DeclaredAwsSsoInstance';
+import { getOneSsoInstance } from '@/src/domain.operations/ssoInstance/getOneSsoInstance';
+import { setSsoInstance } from '@/src/domain.operations/ssoInstance/setSsoInstance';
 
 /**
  * .what = declastruct DAO for AWS SSO Identity Center instance resources

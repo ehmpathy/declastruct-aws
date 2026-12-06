@@ -2,29 +2,29 @@ import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
-import { DeclaredAwsS3BucketAccess } from '@src/domain.objects/DeclaredAwsS3BucketAccess';
-import { DeclaredAwsS3BucketLifecycle } from '@src/domain.objects/DeclaredAwsS3BucketLifecycle';
-import { DeclaredAwsS3BucketLifecycleMultiparts } from '@src/domain.objects/DeclaredAwsS3BucketLifecycleMultiparts';
-import { DeclaredAwsS3BucketLifecycleObjects } from '@src/domain.objects/DeclaredAwsS3BucketLifecycleObjects';
+import { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
+import { DeclaredAwsS3BucketAccess } from '@/src/domain.objects/DeclaredAwsS3BucketAccess';
+import { DeclaredAwsS3BucketLifecycle } from '@/src/domain.objects/DeclaredAwsS3BucketLifecycle';
+import { DeclaredAwsS3BucketLifecycleMultiparts } from '@/src/domain.objects/DeclaredAwsS3BucketLifecycleMultiparts';
+import { DeclaredAwsS3BucketLifecycleObjects } from '@/src/domain.objects/DeclaredAwsS3BucketLifecycleObjects';
 import {
   DECLARED_AWS_S3_STORAGE_CLASSES,
   DeclaredAwsS3BucketLifecycleTransition,
   isDeclaredAwsS3StorageClass,
-} from '@src/domain.objects/DeclaredAwsS3BucketLifecycleTransition';
+} from '@/src/domain.objects/DeclaredAwsS3BucketLifecycleTransition';
 import {
   DeclaredAwsS3BucketLifecycleVersions,
   type VersionExpiry,
-} from '@src/domain.objects/DeclaredAwsS3BucketLifecycleVersions';
-import { DeclaredAwsS3BucketPublicAccess } from '@src/domain.objects/DeclaredAwsS3BucketPublicAccess';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+} from '@/src/domain.objects/DeclaredAwsS3BucketLifecycleVersions';
+import { DeclaredAwsS3BucketPublicAccess } from '@/src/domain.objects/DeclaredAwsS3BucketPublicAccess';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 import {
   AWS_S3_BUCKET_VERSION_STATUS_BY_HOUSE_WORD,
   asHouseS3BucketVersionStatus,
   isAwsS3BucketVersionStatus,
-} from '@src/domain.objects/isAwsS3BucketVersionStatus';
-import type { S3BucketLifecycleParams } from '@src/domain.objects/S3BucketLifecycleParams';
-import type { S3BucketPublicAccessBlockParams } from '@src/domain.objects/S3BucketPublicAccessBlockParams';
+} from '@/src/domain.objects/isAwsS3BucketVersionStatus';
+import type { S3BucketLifecycleParams } from '@/src/domain.objects/S3BucketLifecycleParams';
+import type { S3BucketPublicAccessBlockParams } from '@/src/domain.objects/S3BucketPublicAccessBlockParams';
 
 import { assureS3BucketModeledValue } from './getS3BucketUnmodeledValueError';
 

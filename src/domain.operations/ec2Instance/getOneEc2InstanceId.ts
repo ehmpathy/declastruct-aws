@@ -10,9 +10,9 @@ import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsClientConfig } from '@src/access/sdks/getAwsClientConfig';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 
 /**
  * .what = gets ONLY the live primary ref (id) of an EC2 instance (by exid or id)

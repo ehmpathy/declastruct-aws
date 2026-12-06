@@ -2,8 +2,8 @@ import { isUniDateTime } from '@ehmpathy/uni-time';
 import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsSsmParameterPlain } from '@src/domain.objects/DeclaredAwsSsmParameterPlain';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+import { DeclaredAwsSsmParameterPlain } from '@/src/domain.objects/DeclaredAwsSsmParameterPlain';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 
 /**
  * .what = transforms a raw SSM parameter (value + metadata + tags) into

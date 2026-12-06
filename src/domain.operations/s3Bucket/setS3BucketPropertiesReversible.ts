@@ -1,16 +1,16 @@
 import { HelpfulError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { createBucket } from '@src/access/sdks/sdkS3/createBucket';
-import { getBucketLifecycle } from '@src/access/sdks/sdkS3/getBucketLifecycle';
-import { putBucketLifecycle } from '@src/access/sdks/sdkS3/putBucketLifecycle';
-import { putBucketPublicAccessBlock } from '@src/access/sdks/sdkS3/putBucketPublicAccessBlock';
-import { asCanonicalS3BucketPublicAccess } from '@src/domain.objects/asCanonicalS3BucketPublicAccess';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
+import { createBucket } from '@/src/access/sdks/sdkS3/createBucket';
+import { getBucketLifecycle } from '@/src/access/sdks/sdkS3/getBucketLifecycle';
+import { putBucketLifecycle } from '@/src/access/sdks/sdkS3/putBucketLifecycle';
+import { putBucketPublicAccessBlock } from '@/src/access/sdks/sdkS3/putBucketPublicAccessBlock';
+import { asCanonicalS3BucketPublicAccess } from '@/src/domain.objects/asCanonicalS3BucketPublicAccess';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
+import { awaitStableReads } from '@/src/domain.operations/awaitStableReads';
 
 import { asS3BucketLifecycleRuleToWrite } from './asS3BucketLifecycleRuleToWrite';
-import { awaitStableReads } from './awaitStableReads';
 import { doesS3BucketLifecycleReadMatchDesired } from './doesS3BucketLifecycleReadMatchDesired';
 import { reconcileS3BucketTags } from './reconcileS3BucketTags';
 import { retractS3BucketLifecycle } from './retractS3BucketLifecycle';

@@ -3,9 +3,9 @@ import * as os from 'os';
 import * as path from 'path';
 import { given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import type { DeclaredAwsLambda } from '@src/domain.objects/DeclaredAwsLambda';
-import { setIamRole } from '@src/domain.operations/iamRole/setIamRole';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import type { DeclaredAwsLambda } from '@/src/domain.objects/DeclaredAwsLambda';
+import { setIamRole } from '@/src/domain.operations/iamRole/setIamRole';
 
 import { genDeclaredAwsLambdaCode } from './genDeclaredAwsLambdaCode';
 import { getOneLambda } from './getOneLambda';

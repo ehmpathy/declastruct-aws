@@ -8,8 +8,8 @@ import type { HasReadonly } from 'domain-objects';
 import { HelpfulError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpc } from '@src/domain.objects/DeclaredAwsVpc';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpc } from '@/src/domain.objects/DeclaredAwsVpc';
 
 import { castIntoDeclaredAwsVpc } from './castIntoDeclaredAwsVpc';
 

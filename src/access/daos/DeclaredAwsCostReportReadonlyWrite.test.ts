@@ -3,10 +3,10 @@ import { asIsoTimeStamp } from 'iso-time';
 import { genLogMethods, LogLevel } from 'sdk-logs';
 import { given, then } from 'test-fns';
 
-import { DeclaredAwsCostReportRecommendationsToPurchasePlan } from '@src/domain.objects/DeclaredAwsCostReportRecommendationsToPurchasePlan';
-import { DeclaredAwsCostReportRecommendationsToRightsize } from '@src/domain.objects/DeclaredAwsCostReportRecommendationsToRightsize';
-import { DeclaredAwsCostReportSpendForecast } from '@src/domain.objects/DeclaredAwsCostReportSpendForecast';
-import { DeclaredAwsCostReportSpendObserved } from '@src/domain.objects/DeclaredAwsCostReportSpendObserved';
+import { DeclaredAwsCostReportRecommendationsToPurchasePlan } from '@/src/domain.objects/DeclaredAwsCostReportRecommendationsToPurchasePlan';
+import { DeclaredAwsCostReportRecommendationsToRightsize } from '@/src/domain.objects/DeclaredAwsCostReportRecommendationsToRightsize';
+import { DeclaredAwsCostReportSpendForecast } from '@/src/domain.objects/DeclaredAwsCostReportSpendForecast';
+import { DeclaredAwsCostReportSpendObserved } from '@/src/domain.objects/DeclaredAwsCostReportSpendObserved';
 
 import { DeclaredAwsCostReportRecommendationsToPurchasePlanDao } from './DeclaredAwsCostReportRecommendationsToPurchasePlanDao';
 import { DeclaredAwsCostReportRecommendationsToRightsizeDao } from './DeclaredAwsCostReportRecommendationsToRightsizeDao';
@@ -35,8 +35,8 @@ describe('cost-report read-only DAOs reject writes', () => {
   given('[case1] a findsert on the observed-spend report DAO', () => {
     const report = DeclaredAwsCostReportSpendObserved.as({
       range: {
-        since: asIsoTimeStamp('2026-06-01T00:00:00.000Z'),
-        until: asIsoTimeStamp('2026-07-01T00:00:00.000Z'),
+        since: asIsoTimeStamp(new Date('2026-06-01').toISOString()),
+        until: asIsoTimeStamp(new Date('2026-07-01').toISOString()),
       },
       granularity: 'MONTHLY',
       groupBy: { dimension: 'SERVICE' },
@@ -60,8 +60,8 @@ describe('cost-report read-only DAOs reject writes', () => {
   given('[case2] a findsert on the forecast report DAO', () => {
     const report = DeclaredAwsCostReportSpendForecast.as({
       range: {
-        since: asIsoTimeStamp('2026-07-15T00:00:00.000Z'),
-        until: asIsoTimeStamp('2026-08-01T00:00:00.000Z'),
+        since: asIsoTimeStamp(new Date('2026-07-15').toISOString()),
+        until: asIsoTimeStamp(new Date('2026-08-01').toISOString()),
       },
       granularity: 'MONTHLY',
       metric: 'UnblendedCost',

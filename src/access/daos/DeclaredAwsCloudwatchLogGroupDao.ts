@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCloudwatchLogGroup } from '@src/domain.objects/DeclaredAwsCloudwatchLogGroup';
-import { getOneCloudwatchLogGroup } from '@src/domain.operations/cloudwatchLogGroup/getOneCloudwatchLogGroup';
-import { setCloudwatchLogGroup } from '@src/domain.operations/cloudwatchLogGroup/setCloudwatchLogGroup';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCloudwatchLogGroup } from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroup';
+import { getOneCloudwatchLogGroup } from '@/src/domain.operations/cloudwatchLogGroup/getOneCloudwatchLogGroup';
+import { setCloudwatchLogGroup } from '@/src/domain.operations/cloudwatchLogGroup/setCloudwatchLogGroup';
 
 /**
  * .what = declastruct DAO for AWS CloudWatch Log Group resources

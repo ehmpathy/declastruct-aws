@@ -6,9 +6,9 @@ import {
 import { getError, UnexpectedCodePathError } from 'helpful-errors';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import type { DeclaredAwsEc2InstanceMetadataOptions } from '@src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
-import { DeclaredAwsEc2LaunchTemplate } from '@src/domain.objects/DeclaredAwsEc2LaunchTemplate';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import type { DeclaredAwsEc2InstanceMetadataOptions } from '@/src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
+import { DeclaredAwsEc2LaunchTemplate } from '@/src/domain.objects/DeclaredAwsEc2LaunchTemplate';
 
 import { getEc2LaunchTemplate } from './getEc2LaunchTemplate';
 import { setEc2LaunchTemplate } from './setEc2LaunchTemplate';

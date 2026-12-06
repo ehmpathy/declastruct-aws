@@ -17,16 +17,16 @@ import * as path from 'path';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 import { promisify } from 'util';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
-import { DeclaredAwsEc2InstanceSession } from '@src/domain.objects/DeclaredAwsEc2InstanceSession';
-import { DeclaredAwsEc2SshKeyAuthorized } from '@src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
-import { DeclaredAwsSsmSshTunnel } from '@src/domain.objects/DeclaredAwsSsmSshTunnel';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
-import { setEc2Instance } from '@src/domain.operations/ec2Instance/setEc2Instance';
-import { setEc2InstanceSession } from '@src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
-import { setEc2SshKeyAuthorized } from '@src/domain.operations/ec2SshKeyAuthorized/setEc2SshKeyAuthorized';
-import { execSsmCommand } from '@src/domain.operations/ssmCommand/execSsmCommand';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
+import { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
+import { DeclaredAwsEc2SshKeyAuthorized } from '@/src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
+import { DeclaredAwsSsmSshTunnel } from '@/src/domain.objects/DeclaredAwsSsmSshTunnel';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
+import { setEc2Instance } from '@/src/domain.operations/ec2Instance/setEc2Instance';
+import { setEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
+import { setEc2SshKeyAuthorized } from '@/src/domain.operations/ec2SshKeyAuthorized/setEc2SshKeyAuthorized';
+import { execSsmCommand } from '@/src/domain.operations/ssmCommand/execSsmCommand';
 
 import { getOneSsmSshTunnel } from './getOneSsmSshTunnel';
 import { setSsmSshTunnel } from './setSsmSshTunnel';

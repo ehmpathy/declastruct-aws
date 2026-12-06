@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsVpcSubnet } from '@src/domain.objects/DeclaredAwsVpcSubnet';
-import { delVpcSubnet } from '@src/domain.operations/vpcSubnet/delVpcSubnet';
-import { getOneVpcSubnet } from '@src/domain.operations/vpcSubnet/getOneVpcSubnet';
-import { setVpcSubnet } from '@src/domain.operations/vpcSubnet/setVpcSubnet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsVpcSubnet } from '@/src/domain.objects/DeclaredAwsVpcSubnet';
+import { delVpcSubnet } from '@/src/domain.operations/vpcSubnet/delVpcSubnet';
+import { getOneVpcSubnet } from '@/src/domain.operations/vpcSubnet/getOneVpcSubnet';
+import { setVpcSubnet } from '@/src/domain.operations/vpcSubnet/setVpcSubnet';
 
 /**
  * .what = declastruct DAO for AWS VPC subnet resources

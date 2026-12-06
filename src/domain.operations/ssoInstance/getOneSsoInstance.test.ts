@@ -4,7 +4,7 @@ import {
 } from '@aws-sdk/client-sso-admin';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import { getOneSsoInstance } from './getOneSsoInstance';
 
@@ -34,7 +34,7 @@ describe('getOneSsoInstance', () => {
               Name: 'Test Instance',
               Status: 'ACTIVE',
               StatusReason: null,
-              CreatedDate: new Date('2024-01-01T00:00:00Z'),
+              CreatedDate: new Date('2024-01-01'),
             },
           ],
         });
@@ -60,7 +60,7 @@ describe('getOneSsoInstance', () => {
               OwnerAccountId: '123456789012',
               Status: 'ACTIVE',
               StatusReason: null,
-              CreatedDate: new Date('2024-01-01T00:00:00Z'),
+              CreatedDate: new Date('2024-01-01'),
             },
           ],
         });
@@ -85,7 +85,7 @@ describe('getOneSsoInstance', () => {
               OwnerAccountId: '123456789012',
               Status: 'ACTIVE',
               StatusReason: null,
-              CreatedDate: new Date('2024-01-01T00:00:00Z'),
+              CreatedDate: new Date('2024-01-01'),
             },
           ],
         });
@@ -148,7 +148,7 @@ describe('getOneSsoInstance', () => {
               OwnerAccountId: '123456789012',
               Status: 'ACTIVE',
               StatusReason: null,
-              CreatedDate: new Date('2024-01-01T00:00:00Z'),
+              CreatedDate: new Date('2024-01-01'),
             },
           ],
         });

@@ -1,7 +1,7 @@
 import type { LaunchTemplateInstanceMetadataOptions } from '@aws-sdk/client-ec2';
 import { given, then, when } from 'test-fns';
 
-import { ec2InstanceMetadataOptionsAwsImplicit } from '@src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
+import { ec2InstanceMetadataOptionsAwsImplicit } from '@/src/domain.objects/DeclaredAwsEc2InstanceMetadataOptions';
 
 import { asDeclaredAwsEc2InstanceMetadataOptions } from './asDeclaredAwsEc2InstanceMetadataOptions';
 

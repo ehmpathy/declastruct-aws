@@ -1,7 +1,7 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsSesConfigurationSet } from '@src/domain.objects/DeclaredAwsSesConfigurationSet';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsSesConfigurationSet } from '@/src/domain.objects/DeclaredAwsSesConfigurationSet';
 
 import { delSesConfigurationSet } from './delSesConfigurationSet';
 import { getOneSesConfigurationSet } from './getOneSesConfigurationSet';

@@ -8,12 +8,12 @@ import type {
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { describeOneParameter } from '@src/access/sdks/sdkSsm/describeOneParameter';
-import { getOneParameter } from '@src/access/sdks/sdkSsm/getOneParameter';
-import { listOneParameterTags } from '@src/access/sdks/sdkSsm/listOneParameterTags';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSsmParameterPlain } from '@src/domain.objects/DeclaredAwsSsmParameterPlain';
-import { assertSsmParameterType } from '@src/domain.operations/ssmParameter/assertSsmParameterType';
+import { describeOneParameter } from '@/src/access/sdks/sdkSsm/describeOneParameter';
+import { getOneParameter } from '@/src/access/sdks/sdkSsm/getOneParameter';
+import { listOneParameterTags } from '@/src/access/sdks/sdkSsm/listOneParameterTags';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSsmParameterPlain } from '@/src/domain.objects/DeclaredAwsSsmParameterPlain';
+import { assertSsmParameterType } from '@/src/domain.operations/ssmParameter/assertSsmParameterType';
 
 import { asSsmParameterIdentifier } from './asSsmParameterIdentifier';
 import { castIntoDeclaredAwsSsmParameterPlain } from './castIntoDeclaredAwsSsmParameterPlain';

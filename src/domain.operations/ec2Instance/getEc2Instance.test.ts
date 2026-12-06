@@ -9,8 +9,8 @@ import {
 import { mockClient } from 'aws-sdk-client-mock';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import type { DeclaredAwsEc2Instance } from '@src/domain.objects/DeclaredAwsEc2Instance';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import type { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 
 import { getEc2Instance } from './getEc2Instance';
 

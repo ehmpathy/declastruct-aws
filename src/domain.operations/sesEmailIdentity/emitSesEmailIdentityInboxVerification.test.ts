@@ -1,6 +1,6 @@
 import { genLogMethods } from 'sdk-logs';
 
-import { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
+import { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
 
 import { emitSesEmailIdentityInboxVerification } from './emitSesEmailIdentityInboxVerification';
 

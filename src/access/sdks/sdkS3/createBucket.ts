@@ -5,9 +5,8 @@ import {
 } from '@aws-sdk/client-s3';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-
-import { getAwsClientConfig } from '../getAwsClientConfig';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = creates an S3 bucket in the given region (or adopts it if already ours)

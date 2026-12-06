@@ -1,16 +1,16 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsIamPolicyDocument } from '@src/domain.objects/DeclaredAwsIamPolicyDocument';
-import { DeclaredAwsIamPolicyStatement } from '@src/domain.objects/DeclaredAwsIamPolicyStatement';
-import { DeclaredAwsOrganizationServiceControlPolicy } from '@src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
-import { getOneOrganization } from '@src/domain.operations/organization/getOneOrganization';
-import { getOrganizationRootId } from '@src/domain.operations/organization/getOrganizationRootId';
-import { getAllOrganizationAccounts } from '@src/domain.operations/organizationAccount/getAllOrganizationAccounts';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsIamPolicyDocument } from '@/src/domain.objects/DeclaredAwsIamPolicyDocument';
+import { DeclaredAwsIamPolicyStatement } from '@/src/domain.objects/DeclaredAwsIamPolicyStatement';
+import { DeclaredAwsOrganizationServiceControlPolicy } from '@/src/domain.objects/DeclaredAwsOrganizationServiceControlPolicy';
+import { getOneOrganization } from '@/src/domain.operations/organization/getOneOrganization';
+import { getOrganizationRootId } from '@/src/domain.operations/organization/getOrganizationRootId';
+import { getAllOrganizationAccounts } from '@/src/domain.operations/organizationAccount/getAllOrganizationAccounts';
+import { delOrganizationServiceControlPolicyAttachment } from '@/src/domain.operations/organizationServiceControlPolicyAttachment/delOrganizationServiceControlPolicyAttachment';
+import { getOneOrganizationServiceControlPolicyAttachment } from '@/src/domain.operations/organizationServiceControlPolicyAttachment/getOneOrganizationServiceControlPolicyAttachment';
+import { setOrganizationServiceControlPolicyAttachment } from '@/src/domain.operations/organizationServiceControlPolicyAttachment/setOrganizationServiceControlPolicyAttachment';
 
-import { delOrganizationServiceControlPolicyAttachment } from '../organizationServiceControlPolicyAttachment/delOrganizationServiceControlPolicyAttachment';
-import { getOneOrganizationServiceControlPolicyAttachment } from '../organizationServiceControlPolicyAttachment/getOneOrganizationServiceControlPolicyAttachment';
-import { setOrganizationServiceControlPolicyAttachment } from '../organizationServiceControlPolicyAttachment/setOrganizationServiceControlPolicyAttachment';
 import { delOrganizationServiceControlPolicy } from './delOrganizationServiceControlPolicy';
 import { getOneOrganizationServiceControlPolicy } from './getOneOrganizationServiceControlPolicy';
 import { setOrganizationServiceControlPolicy } from './setOrganizationServiceControlPolicy';

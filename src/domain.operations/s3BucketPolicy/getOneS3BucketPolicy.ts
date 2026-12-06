@@ -2,9 +2,9 @@ import { asProcedure } from 'as-procedure';
 import type { RefByUnique } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { getBucketPolicy } from '@src/access/sdks/sdkS3/getBucketPolicy';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsS3BucketPolicy } from '@src/domain.objects/DeclaredAwsS3BucketPolicy';
+import { getBucketPolicy } from '@/src/access/sdks/sdkS3/getBucketPolicy';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsS3BucketPolicy } from '@/src/domain.objects/DeclaredAwsS3BucketPolicy';
 
 import { castIntoDeclaredAwsS3BucketPolicy } from './castIntoDeclaredAwsS3BucketPolicy';
 

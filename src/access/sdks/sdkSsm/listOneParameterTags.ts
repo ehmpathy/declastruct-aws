@@ -1,7 +1,7 @@
 import { ListTagsForResourceCommand, SSMClient } from '@aws-sdk/client-ssm';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = lists the tags on a single SSM parameter by name (metadata only, NO value)

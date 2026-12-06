@@ -1,4 +1,4 @@
-import type { S3BucketLifecycleParams } from '@src/domain.objects/S3BucketLifecycleParams';
+import type { S3BucketLifecycleParams } from '@/src/domain.objects/S3BucketLifecycleParams';
 
 /**
  * .what = whether the lifecycle params carry >=1 rule action worth a PUT

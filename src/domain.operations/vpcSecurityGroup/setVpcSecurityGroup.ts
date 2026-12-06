@@ -13,10 +13,10 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsVpcSecurityGroup } from '@src/domain.objects/DeclaredAwsVpcSecurityGroup';
-import { getOneVpcId } from '@src/domain.operations/vpc/getOneVpcId';
-import { tolerateExtantConflict } from '@src/infra/idempotency/tolerateExtantConflict';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsVpcSecurityGroup } from '@/src/domain.objects/DeclaredAwsVpcSecurityGroup';
+import { getOneVpcId } from '@/src/domain.operations/vpc/getOneVpcId';
+import { tolerateExtantConflict } from '@/src/infra/idempotency/tolerateExtantConflict';
 
 import { asAwsIpPermission } from './asAwsIpPermission';
 import { getOneVpcSecurityGroup } from './getOneVpcSecurityGroup';

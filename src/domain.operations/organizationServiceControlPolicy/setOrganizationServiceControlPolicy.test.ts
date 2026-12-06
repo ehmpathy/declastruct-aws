@@ -7,9 +7,9 @@ import {
 } from '@aws-sdk/client-organizations';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import { DeclaredAwsIamPolicyDocument } from '@src/domain.objects/DeclaredAwsIamPolicyDocument';
-import { DeclaredAwsIamPolicyStatement } from '@src/domain.objects/DeclaredAwsIamPolicyStatement';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import { DeclaredAwsIamPolicyDocument } from '@/src/domain.objects/DeclaredAwsIamPolicyDocument';
+import { DeclaredAwsIamPolicyStatement } from '@/src/domain.objects/DeclaredAwsIamPolicyStatement';
 
 import * as castModule from './castIntoDeclaredAwsOrganizationServiceControlPolicy';
 import * as getOneModule from './getOneOrganizationServiceControlPolicy';

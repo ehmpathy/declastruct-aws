@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSesReceiptRuleSet } from '@src/domain.objects/DeclaredAwsSesReceiptRuleSet';
-import { delSesReceiptRuleSet } from '@src/domain.operations/sesReceiptRuleSet/delSesReceiptRuleSet';
-import { getOneSesReceiptRuleSet } from '@src/domain.operations/sesReceiptRuleSet/getOneSesReceiptRuleSet';
-import { setSesReceiptRuleSet } from '@src/domain.operations/sesReceiptRuleSet/setSesReceiptRuleSet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSesReceiptRuleSet } from '@/src/domain.objects/DeclaredAwsSesReceiptRuleSet';
+import { delSesReceiptRuleSet } from '@/src/domain.operations/sesReceiptRuleSet/delSesReceiptRuleSet';
+import { getOneSesReceiptRuleSet } from '@/src/domain.operations/sesReceiptRuleSet/getOneSesReceiptRuleSet';
+import { setSesReceiptRuleSet } from '@/src/domain.operations/sesReceiptRuleSet/setSesReceiptRuleSet';
 
 /**
  * .what = declastruct DAO for AWS SES Receipt Rule Set resources

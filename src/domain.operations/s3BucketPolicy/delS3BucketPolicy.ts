@@ -3,9 +3,9 @@ import { isRefByUnique, type Ref } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { delBucketPolicy } from '@src/access/sdks/sdkS3/delBucketPolicy';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsS3BucketPolicy } from '@src/domain.objects/DeclaredAwsS3BucketPolicy';
+import { delBucketPolicy } from '@/src/access/sdks/sdkS3/delBucketPolicy';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsS3BucketPolicy } from '@/src/domain.objects/DeclaredAwsS3BucketPolicy';
 
 /**
  * .what = deletes an S3 bucket's resource policy by unique ref (bucket)

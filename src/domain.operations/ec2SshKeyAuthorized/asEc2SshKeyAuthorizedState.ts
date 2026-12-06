@@ -1,4 +1,4 @@
-import type { DeclaredAwsEc2SshKeyAuthorized } from '@src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
+import type { DeclaredAwsEc2SshKeyAuthorized } from '@/src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
 
 /**
  * .what = derives authorization state from SSH key record

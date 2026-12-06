@@ -1,0 +1,19 @@
+{
+  "key": "564210cbfa5bfa2a",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "declapract-typescript-ehmpathy"
+  },
+  "exid": null,
+  "title": "typescript-any: src-alias-kept rewrites only src/ and blackbox/, so tsconfig roots like provision/ keep @src/ imports",
+  "description": "# 🌙 dream: the alias rewrite reaches every typescript root, not only src/ and blackbox/\n\n- kind: reseed\n- owner: ehmpathy/declapract-typescript-ehmpathy\n- caught: 2026-12-05\n\n## .the cue that fired\n\ndeclastruct-aws upgrade, D1: `provision/aws.auth/account=demo/resources.reach.integration.test.ts` kept `import … from '@src/…'` after the `@src/*` → `@/*` move, and `test:types` failed with TS2307.\n\n## .the gap, precisely\n\n`src/practices/typescript-any/bad-practices/src-alias-kept/` fixes `src/**/*.ts` and `blackbox/**/*.ts` (and `tsconfig.json`). a repo whose tsconfig includes other roots (here `provision/`) keeps the old alias there. no open issue names it; kin: #772 (alias rewrite on the acceptance → blackbox move), #705 (old-import-paths rewrite scope).\n\n## .the shape of the fix\n\nderive the fixer's globs from the repo's `tsconfig.json` `include`, or add a catch-all `**/*.ts` fixer that skips `node_modules`, `dist`, and `.agent/`. clamp: a fixture repo with a `provision/x.ts` that imports `@src/…`; apply; assert `@/src/…`.\n\n## .why it is not done in this round\n\nthe fix lives in another repo; this route repaired the one file here (D1).",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": "findsert",
+  "heldSeq": 2,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "977"
+}

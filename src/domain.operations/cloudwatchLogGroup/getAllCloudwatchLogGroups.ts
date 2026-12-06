@@ -7,8 +7,8 @@ import type { HasReadonly } from 'domain-objects';
 import { HelpfulError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsCloudwatchLogGroup } from '@src/domain.objects/DeclaredAwsCloudwatchLogGroup';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsCloudwatchLogGroup } from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroup';
 
 import { castIntoDeclaredAwsCloudwatchLogGroup } from './castIntoDeclaredAwsCloudwatchLogGroup';
 

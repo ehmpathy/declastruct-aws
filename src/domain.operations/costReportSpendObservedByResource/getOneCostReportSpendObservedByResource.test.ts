@@ -2,8 +2,8 @@ import { GetCostAndUsageWithResourcesCommand } from '@aws-sdk/client-cost-explor
 import { asIsoTimeStamp } from 'iso-time';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as clientModule from '@src/access/sdks/getAwsCostExplorerClient';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as clientModule from '@/src/access/sdks/getAwsCostExplorerClient';
 
 import { getOneCostReportSpendObservedByResource } from './getOneCostReportSpendObservedByResource';
 
@@ -11,7 +11,7 @@ import { getOneCostReportSpendObservedByResource } from './getOneCostReportSpend
 jest.mock('with-simple-cache', () => ({
   withSimpleCacheAsync: (logic: unknown) => logic,
 }));
-jest.mock('@src/access/sdks/getAwsCostExplorerClient');
+jest.mock('@/src/access/sdks/getAwsCostExplorerClient');
 
 const mockSend = jest.fn();
 (clientModule.getAwsCostExplorerClient as jest.Mock).mockReturnValue({
@@ -138,8 +138,8 @@ describe('getOneCostReportSpendObservedByResource', () => {
           unique: {
             ...baseInput.by.unique,
             range: {
-              since: asIsoTimeStamp('2020-01-01T00:00:00.000Z'),
-              until: asIsoTimeStamp('2020-01-10T00:00:00.000Z'),
+              since: asIsoTimeStamp(new Date('2020-01-01').toISOString()),
+              until: asIsoTimeStamp(new Date('2020-01-10').toISOString()),
             },
           },
         },

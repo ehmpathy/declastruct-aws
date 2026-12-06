@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`castIntoDeclaredAwsSesConfigurationSetEventDestination a cloudwatch dimension source outside the modeled union fails loud (assure) 1`] = `
-"assure.rejection: input does not satisfy type.check 'isSesCloudwatchDimensionSource'
+"AssureIsOfTypeRejectionError: assure.rejection: input does not satisfy type.check 'isSesCloudwatchDimensionSource'
 
 {
   "check": "isSesCloudwatchDimensionSource",
@@ -10,7 +10,7 @@ exports[`castIntoDeclaredAwsSesConfigurationSetEventDestination a cloudwatch dim
 `;
 
 exports[`castIntoDeclaredAwsSesConfigurationSetEventDestination an event type outside the modeled union fails loud (assure) 1`] = `
-"assure.rejection: input does not satisfy type.check 'isSesEventType'
+"AssureIsOfTypeRejectionError: assure.rejection: input does not satisfy type.check 'isSesEventType'
 
 {
   "check": "isSesEventType",

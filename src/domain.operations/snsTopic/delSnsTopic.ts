@@ -3,9 +3,9 @@ import type { Ref, RefByPrimary, RefByUnique } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { delTopic } from '@src/access/sdks/sdkSns/delTopic';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
+import { delTopic } from '@/src/access/sdks/sdkSns/delTopic';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
 
 import { asSnsTopicRef } from './asSnsTopicRef';
 

@@ -11,7 +11,7 @@ import { BadRequestError } from 'helpful-errors';
 export const getBucketNotEmptyError = (input: {
   name: string;
   awsMessage: string;
-}): BadRequestError =>
+}): BadRequestError<{ bucket: string; awsMessage: string }> =>
   new BadRequestError(
     `BucketNotEmpty: bucket "${input.name}" still holds contents. aws counts object VERSIONS and DELETE MARKERS as contents, so on a bucket whose versions are (or were) enabled, \`aws s3 rm --recursive\` does not empty it — each delete writes a marker, and each marker is itself a version. a versions status of 'suspended' does NOT undo this. fix: remove every version and marker, which needs \`s3:DeleteObjectVersion\` (use admin credentials): \`aws s3api list-object-versions --bucket ${input.name}\`, then \`aws s3api delete-object --bucket ${input.name} --key <key> --version-id <versionId>\` for each. note: a bucket name is GLOBAL — until this is cleared, the name is unusable everywhere`,
     { bucket: input.name, awsMessage: input.awsMessage },

@@ -10,11 +10,11 @@ import {
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsBudgetLimit } from '@src/domain.objects/DeclaredAwsBudgetLimit';
-import type { DeclaredAwsCostAnomalyMonitor } from '@src/domain.objects/DeclaredAwsCostAnomalyMonitor';
-import { DeclaredAwsCostAnomalySubscriber } from '@src/domain.objects/DeclaredAwsCostAnomalySubscriber';
-import { DeclaredAwsCostAnomalySubscription } from '@src/domain.objects/DeclaredAwsCostAnomalySubscription';
-import { DeclaredAwsTags } from '@src/domain.objects/DeclaredAwsTags';
+import { DeclaredAwsBudgetLimit } from '@/src/domain.objects/DeclaredAwsBudgetLimit';
+import type { DeclaredAwsCostAnomalyMonitor } from '@/src/domain.objects/DeclaredAwsCostAnomalyMonitor';
+import { DeclaredAwsCostAnomalySubscriber } from '@/src/domain.objects/DeclaredAwsCostAnomalySubscriber';
+import { DeclaredAwsCostAnomalySubscription } from '@/src/domain.objects/DeclaredAwsCostAnomalySubscription';
+import { DeclaredAwsTags } from '@/src/domain.objects/DeclaredAwsTags';
 
 /**
  * .what = maps an AWS AnomalySubscription into a DeclaredAwsCostAnomalySubscription

@@ -4,7 +4,7 @@ import {
 } from '@aws-sdk/client-ec2-instance-connect';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
  * .what = pushes an SSH public key to an EC2 instance for temporary authorization

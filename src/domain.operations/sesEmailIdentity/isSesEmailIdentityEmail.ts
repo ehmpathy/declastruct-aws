@@ -1,4 +1,4 @@
-import type { DeclaredAwsSesEmailIdentity } from '@src/domain.objects/DeclaredAwsSesEmailIdentity';
+import type { DeclaredAwsSesEmailIdentity } from '@/src/domain.objects/DeclaredAwsSesEmailIdentity';
 
 /**
  * .what = discriminates whether an SES identity value is an email address (vs a bare domain)

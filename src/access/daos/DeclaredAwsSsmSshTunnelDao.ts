@@ -1,10 +1,10 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSsmSshTunnel } from '@src/domain.objects/DeclaredAwsSsmSshTunnel';
-import { getOneSsmSshTunnel } from '@src/domain.operations/ssmSshTunnel/getOneSsmSshTunnel';
-import { setSsmSshTunnel } from '@src/domain.operations/ssmSshTunnel/setSsmSshTunnel';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSsmSshTunnel } from '@/src/domain.objects/DeclaredAwsSsmSshTunnel';
+import { getOneSsmSshTunnel } from '@/src/domain.operations/ssmSshTunnel/getOneSsmSshTunnel';
+import { setSsmSshTunnel } from '@/src/domain.operations/ssmSshTunnel/setSsmSshTunnel';
 
 /**
  * .what = declastruct DAO for AWS SSM SSH tunnel resources

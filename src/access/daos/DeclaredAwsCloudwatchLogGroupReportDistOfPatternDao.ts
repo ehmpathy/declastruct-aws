@@ -2,9 +2,9 @@ import { genDeclastructDao } from 'declastruct';
 import { BadRequestError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsCloudwatchLogGroupReportDistOfPattern } from '@src/domain.objects/DeclaredAwsCloudwatchLogGroupReportDistOfPattern';
-import { getOneCloudwatchLogGroupReportDistOfPattern } from '@src/domain.operations/cloudwatchLogGroupReportDistOfPattern/getOneCloudwatchLogGroupReportDistOfPattern';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsCloudwatchLogGroupReportDistOfPattern } from '@/src/domain.objects/DeclaredAwsCloudwatchLogGroupReportDistOfPattern';
+import { getOneCloudwatchLogGroupReportDistOfPattern } from '@/src/domain.operations/cloudwatchLogGroupReportDistOfPattern/getOneCloudwatchLogGroupReportDistOfPattern';
 
 /**
  * .what = declastruct DAO for log group pattern distribution reports

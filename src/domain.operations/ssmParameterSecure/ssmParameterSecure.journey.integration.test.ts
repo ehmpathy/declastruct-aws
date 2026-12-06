@@ -2,11 +2,11 @@ import { GetParameterCommand, SSMClient } from '@aws-sdk/client-ssm';
 import { BadRequestError } from 'helpful-errors';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { delParameter } from '@src/access/sdks/sdkSsm/delParameter';
-import { listOneParameterTags } from '@src/access/sdks/sdkSsm/listOneParameterTags';
-import { setParameter } from '@src/access/sdks/sdkSsm/setParameter';
-import { DeclaredAwsSsmParameterSecure } from '@src/domain.objects/DeclaredAwsSsmParameterSecure';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { delParameter } from '@/src/access/sdks/sdkSsm/delParameter';
+import { listOneParameterTags } from '@/src/access/sdks/sdkSsm/listOneParameterTags';
+import { setParameter } from '@/src/access/sdks/sdkSsm/setParameter';
+import { DeclaredAwsSsmParameterSecure } from '@/src/domain.objects/DeclaredAwsSsmParameterSecure';
 
 import { delSsmParameterSecure } from './delSsmParameterSecure';
 import { getOneSsmParameterSecure } from './getOneSsmParameterSecure';

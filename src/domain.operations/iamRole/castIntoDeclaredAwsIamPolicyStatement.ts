@@ -1,8 +1,8 @@
 import { BadRequestError } from 'helpful-errors';
 
-import { DeclaredAwsIamPolicyStatement } from '@src/domain.objects/DeclaredAwsIamPolicyStatement';
-import { DeclaredAwsIamPrincipalScope } from '@src/domain.objects/DeclaredAwsIamPrincipalScope';
-import { DeclaredAwsIamStatementScope } from '@src/domain.objects/DeclaredAwsIamStatementScope';
+import { DeclaredAwsIamPolicyStatement } from '@/src/domain.objects/DeclaredAwsIamPolicyStatement';
+import { DeclaredAwsIamPrincipalScope } from '@/src/domain.objects/DeclaredAwsIamPrincipalScope';
+import { DeclaredAwsIamStatementScope } from '@/src/domain.objects/DeclaredAwsIamStatementScope';
 
 import type { SdkAwsPolicyPrincipal } from './castFromDeclaredAwsIamPrincipal';
 import { castIntoDeclaredAwsIamPrincipal } from './castIntoDeclaredAwsIamPrincipal';

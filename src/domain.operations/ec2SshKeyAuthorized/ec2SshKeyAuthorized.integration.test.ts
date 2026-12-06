@@ -7,14 +7,14 @@ import type { ContextLogTrail } from 'sdk-logs';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 import { promisify } from 'util';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { sdkSsm } from '@src/access/sdks/sdkSsm';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsEc2InstanceSession } from '@src/domain.objects/DeclaredAwsEc2InstanceSession';
-import { DeclaredAwsEc2SshKeyAuthorized } from '@src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
-import { getEc2Instance } from '@src/domain.operations/ec2Instance/getEc2Instance';
-import { setEc2InstanceSession } from '@src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
-import { execSsmCommand } from '@src/domain.operations/ssmCommand/execSsmCommand';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { sdkSsm } from '@/src/access/sdks/sdkSsm';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
+import { DeclaredAwsEc2SshKeyAuthorized } from '@/src/domain.objects/DeclaredAwsEc2SshKeyAuthorized';
+import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
+import { setEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
+import { execSsmCommand } from '@/src/domain.operations/ssmCommand/execSsmCommand';
 
 import { asEc2SshKeyAuthorizedSsmParameterName } from './asEc2SshKeyAuthorizedSsmParameterName';
 import { getOneEc2SshKeyAuthorized } from './getOneEc2SshKeyAuthorized';

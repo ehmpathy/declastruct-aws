@@ -1,9 +1,9 @@
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { delParameterTags } from '@src/access/sdks/sdkSsm/delParameterTags';
-import { setParameterTags } from '@src/access/sdks/sdkSsm/setParameterTags';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { getAllTagKeysToRemove } from '@src/domain.operations/tags/getAllTagKeysToRemove';
+import { delParameterTags } from '@/src/access/sdks/sdkSsm/delParameterTags';
+import { setParameterTags } from '@/src/access/sdks/sdkSsm/setParameterTags';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { getAllTagKeysToRemove } from '@/src/domain.operations/tags/getAllTagKeysToRemove';
 
 /**
  * .what = reconciles a single SSM parameter's tags to the desired set (drop absent, add desired)

@@ -1,7 +1,7 @@
 import * as crypto from 'crypto';
 import { type RefByUnique, serialize } from 'domain-objects';
 
-import type { DeclaredAwsSsmVpcTunnel } from '@src/domain.objects/DeclaredAwsSsmVpcTunnel';
+import type { DeclaredAwsSsmVpcTunnel } from '@/src/domain.objects/DeclaredAwsSsmVpcTunnel';
 
 /**
  * .what = generates a deterministic hash for a tunnel configuration

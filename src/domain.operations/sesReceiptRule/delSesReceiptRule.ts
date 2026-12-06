@@ -3,9 +3,9 @@ import { isRefByUnique, type Ref } from 'domain-objects';
 import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import { delReceiptRule } from '@src/access/sdks/sdkSes/delReceiptRule';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsSesReceiptRule } from '@src/domain.objects/DeclaredAwsSesReceiptRule';
+import { delReceiptRule } from '@/src/access/sdks/sdkSes/delReceiptRule';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsSesReceiptRule } from '@/src/domain.objects/DeclaredAwsSesReceiptRule';
 
 /**
  * .what = deletes an SES receipt rule by unique ref (ruleSet + name)

@@ -1,18 +1,18 @@
 import { RefByUnique } from 'domain-objects';
 
-import type { DeclaredAwsS3Bucket } from '@src/domain.objects/DeclaredAwsS3Bucket';
-import { DeclaredAwsSesReceiptAction } from '@src/domain.objects/DeclaredAwsSesReceiptAction';
-import { DeclaredAwsSesReceiptActionAddHeader } from '@src/domain.objects/DeclaredAwsSesReceiptActionAddHeader';
-import { DeclaredAwsSesReceiptActionBounce } from '@src/domain.objects/DeclaredAwsSesReceiptActionBounce';
-import { DeclaredAwsSesReceiptActionConnect } from '@src/domain.objects/DeclaredAwsSesReceiptActionConnect';
-import { DeclaredAwsSesReceiptActionLambda } from '@src/domain.objects/DeclaredAwsSesReceiptActionLambda';
-import { DeclaredAwsSesReceiptActionS3 } from '@src/domain.objects/DeclaredAwsSesReceiptActionS3';
-import { DeclaredAwsSesReceiptActionSns } from '@src/domain.objects/DeclaredAwsSesReceiptActionSns';
-import { DeclaredAwsSesReceiptActionStop } from '@src/domain.objects/DeclaredAwsSesReceiptActionStop';
-import { DeclaredAwsSesReceiptActionWorkmail } from '@src/domain.objects/DeclaredAwsSesReceiptActionWorkmail';
-import { DeclaredAwsSesReceiptRule } from '@src/domain.objects/DeclaredAwsSesReceiptRule';
-import type { DeclaredAwsSesReceiptRuleSet } from '@src/domain.objects/DeclaredAwsSesReceiptRuleSet';
-import type { DeclaredAwsSnsTopic } from '@src/domain.objects/DeclaredAwsSnsTopic';
+import type { DeclaredAwsS3Bucket } from '@/src/domain.objects/DeclaredAwsS3Bucket';
+import { DeclaredAwsSesReceiptAction } from '@/src/domain.objects/DeclaredAwsSesReceiptAction';
+import { DeclaredAwsSesReceiptActionAddHeader } from '@/src/domain.objects/DeclaredAwsSesReceiptActionAddHeader';
+import { DeclaredAwsSesReceiptActionBounce } from '@/src/domain.objects/DeclaredAwsSesReceiptActionBounce';
+import { DeclaredAwsSesReceiptActionConnect } from '@/src/domain.objects/DeclaredAwsSesReceiptActionConnect';
+import { DeclaredAwsSesReceiptActionLambda } from '@/src/domain.objects/DeclaredAwsSesReceiptActionLambda';
+import { DeclaredAwsSesReceiptActionS3 } from '@/src/domain.objects/DeclaredAwsSesReceiptActionS3';
+import { DeclaredAwsSesReceiptActionSns } from '@/src/domain.objects/DeclaredAwsSesReceiptActionSns';
+import { DeclaredAwsSesReceiptActionStop } from '@/src/domain.objects/DeclaredAwsSesReceiptActionStop';
+import { DeclaredAwsSesReceiptActionWorkmail } from '@/src/domain.objects/DeclaredAwsSesReceiptActionWorkmail';
+import { DeclaredAwsSesReceiptRule } from '@/src/domain.objects/DeclaredAwsSesReceiptRule';
+import type { DeclaredAwsSesReceiptRuleSet } from '@/src/domain.objects/DeclaredAwsSesReceiptRuleSet';
+import type { DeclaredAwsSnsTopic } from '@/src/domain.objects/DeclaredAwsSnsTopic';
 
 import { asReceiptRuleResolved } from './asReceiptRuleResolved';
 

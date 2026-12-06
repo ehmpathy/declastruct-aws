@@ -1,7 +1,7 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
-import { DeclaredAwsBudget } from '@src/domain.objects/DeclaredAwsBudget';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { DeclaredAwsBudget } from '@/src/domain.objects/DeclaredAwsBudget';
 
 import { delBudget } from './delBudget';
 import { getOneBudget } from './getOneBudget';

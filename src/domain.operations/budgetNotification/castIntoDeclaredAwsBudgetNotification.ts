@@ -7,10 +7,10 @@ import {
 import { UnexpectedCodePathError } from 'helpful-errors';
 import { assure } from 'type-fns';
 
-import type { DeclaredAwsBudget } from '@src/domain.objects/DeclaredAwsBudget';
-import { DeclaredAwsBudgetNotification } from '@src/domain.objects/DeclaredAwsBudgetNotification';
-import { DeclaredAwsBudgetSubscriber } from '@src/domain.objects/DeclaredAwsBudgetSubscriber';
-import { DeclaredAwsBudgetThreshold } from '@src/domain.objects/DeclaredAwsBudgetThreshold';
+import type { DeclaredAwsBudget } from '@/src/domain.objects/DeclaredAwsBudget';
+import { DeclaredAwsBudgetNotification } from '@/src/domain.objects/DeclaredAwsBudgetNotification';
+import { DeclaredAwsBudgetSubscriber } from '@/src/domain.objects/DeclaredAwsBudgetSubscriber';
+import { DeclaredAwsBudgetThreshold } from '@/src/domain.objects/DeclaredAwsBudgetThreshold';
 
 /**
  * .what = maps an AWS Notification (+ its subscribers) into a DeclaredAwsBudgetNotification

@@ -3,11 +3,11 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { createReceiptRuleSet } from '@src/access/sdks/sdkSes/createReceiptRuleSet';
-import { getActiveReceiptRuleSet } from '@src/access/sdks/sdkSes/getActiveReceiptRuleSet';
-import { setActiveReceiptRuleSet } from '@src/access/sdks/sdkSes/setActiveReceiptRuleSet';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesReceiptRuleSet } from '@src/domain.objects/DeclaredAwsSesReceiptRuleSet';
+import { createReceiptRuleSet } from '@/src/access/sdks/sdkSes/createReceiptRuleSet';
+import { getActiveReceiptRuleSet } from '@/src/access/sdks/sdkSes/getActiveReceiptRuleSet';
+import { setActiveReceiptRuleSet } from '@/src/access/sdks/sdkSes/setActiveReceiptRuleSet';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesReceiptRuleSet } from '@/src/domain.objects/DeclaredAwsSesReceiptRuleSet';
 
 import { assertSesInboundRegion } from './assertSesInboundRegion';
 import { getOneSesReceiptRuleSet } from './getOneSesReceiptRuleSet';

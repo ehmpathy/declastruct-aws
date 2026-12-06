@@ -1,6 +1,6 @@
-import { assertS3BucketLifecycleActionful } from '@src/domain.objects/assertS3BucketLifecycleActionful';
-import type { DeclaredAwsS3BucketLifecycle } from '@src/domain.objects/DeclaredAwsS3BucketLifecycle';
-import type { S3BucketLifecycleParams } from '@src/domain.objects/S3BucketLifecycleParams';
+import { assertS3BucketLifecycleActionful } from '@/src/domain.objects/assertS3BucketLifecycleActionful';
+import type { DeclaredAwsS3BucketLifecycle } from '@/src/domain.objects/DeclaredAwsS3BucketLifecycle';
+import type { S3BucketLifecycleParams } from '@/src/domain.objects/S3BucketLifecycleParams';
 
 import { asS3BucketLifecycleParams } from './asS3BucketLifecycleParams';
 import { hasS3BucketLifecycleRuleAction } from './hasS3BucketLifecycleRuleAction';

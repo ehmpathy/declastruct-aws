@@ -1,7 +1,8 @@
 import { BadRequestError } from 'helpful-errors';
 import { given, then } from 'test-fns';
 
-import { COST_METRIC_NAMES } from '../costReport/COST_METRIC_NAMES';
+import { COST_METRIC_NAMES } from '@/src/domain.operations/costReport/COST_METRIC_NAMES';
+
 import { asAwsForecastMetric } from './asAwsForecastMetric';
 
 describe('asAwsForecastMetric', () => {

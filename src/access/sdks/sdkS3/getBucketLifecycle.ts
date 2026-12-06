@@ -4,10 +4,10 @@ import {
 } from '@aws-sdk/client-s3';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { S3BucketLifecycleParams } from '@src/domain.objects/S3BucketLifecycleParams';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { S3BucketLifecycleParams } from '@/src/domain.objects/S3BucketLifecycleParams';
 
-import { getAwsClientConfig } from '../getAwsClientConfig';
 import { getBucketLifecycleOwnership } from './getBucketLifecycleOwnership';
 
 /**

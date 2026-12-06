@@ -7,8 +7,8 @@ import * as fs from 'fs/promises';
 import type { Hash } from 'hash-fns';
 import * as path from 'path';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import type { DeclaredAwsLambda } from '@src/domain.objects/DeclaredAwsLambda';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import type { DeclaredAwsLambda } from '@/src/domain.objects/DeclaredAwsLambda';
 
 import * as castModule from './castIntoDeclaredAwsLambda';
 import * as getLambdaModule from './getOneLambda';

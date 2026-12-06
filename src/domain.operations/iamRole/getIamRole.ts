@@ -12,8 +12,8 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsIamRole } from '@src/domain.objects/DeclaredAwsIamRole';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsIamRole } from '@/src/domain.objects/DeclaredAwsIamRole';
 
 import { castIntoDeclaredAwsIamRole } from './castIntoDeclaredAwsIamRole';
 

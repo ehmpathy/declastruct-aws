@@ -4,8 +4,8 @@ import * as os from 'os';
 import * as path from 'path';
 import { getError, given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import { DeclaredAwsSsmVpcTunnel } from '@src/domain.objects/DeclaredAwsSsmVpcTunnel';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import { DeclaredAwsSsmVpcTunnel } from '@/src/domain.objects/DeclaredAwsSsmVpcTunnel';
 
 import { getOneSsmVpcTunnel } from './getOneSsmVpcTunnel';
 import { getVpcTunnelHash } from './utils/getVpcTunnelHash';

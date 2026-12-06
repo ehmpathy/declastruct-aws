@@ -7,8 +7,8 @@ import type { RefByUnique } from 'domain-objects';
 import { HelpfulError } from 'helpful-errors';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsOrganizationPolicyEligibility } from '@src/domain.objects/DeclaredAwsOrganizationPolicyEligibility';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsOrganizationPolicyEligibility } from '@/src/domain.objects/DeclaredAwsOrganizationPolicyEligibility';
 
 /**
  * .what = checks if a policy type is enabled in the organization

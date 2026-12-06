@@ -1,9 +1,9 @@
 import { BadRequestError } from 'helpful-errors';
 
-import { assertS3BucketLifecycleDaysInBounds } from '@src/domain.objects/assertS3BucketLifecycleDaysInBounds';
-import { assertS3BucketVersionKeepCountInBounds } from '@src/domain.objects/assertS3BucketVersionKeepCountInBounds';
-import type { DeclaredAwsS3BucketLifecycle } from '@src/domain.objects/DeclaredAwsS3BucketLifecycle';
-import type { S3BucketLifecycleParams } from '@src/domain.objects/S3BucketLifecycleParams';
+import { assertS3BucketLifecycleDaysInBounds } from '@/src/domain.objects/assertS3BucketLifecycleDaysInBounds';
+import { assertS3BucketVersionKeepCountInBounds } from '@/src/domain.objects/assertS3BucketVersionKeepCountInBounds';
+import type { DeclaredAwsS3BucketLifecycle } from '@/src/domain.objects/DeclaredAwsS3BucketLifecycle';
+import type { S3BucketLifecycleParams } from '@/src/domain.objects/S3BucketLifecycleParams';
 
 import { asBucketLifecycleTransitionParams } from './asBucketLifecycleTransitionParams';
 

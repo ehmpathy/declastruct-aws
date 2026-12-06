@@ -12,9 +12,9 @@ import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsVpcSecurityGroup } from '@src/domain.objects/DeclaredAwsVpcSecurityGroup';
-import { getOneVpcExid } from '@src/domain.operations/vpc/getOneVpcExid';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsVpcSecurityGroup } from '@/src/domain.objects/DeclaredAwsVpcSecurityGroup';
+import { getOneVpcExid } from '@/src/domain.operations/vpc/getOneVpcExid';
 
 import { castIntoDeclaredAwsVpcSecurityGroup } from './castIntoDeclaredAwsVpcSecurityGroup';
 

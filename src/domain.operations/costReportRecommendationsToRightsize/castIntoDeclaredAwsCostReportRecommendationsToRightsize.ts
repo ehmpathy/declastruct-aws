@@ -2,13 +2,13 @@ import type { GetRightsizingRecommendationCommandOutput as SdkAwsGetRightsizingR
 import { type HasReadonly, hasReadonly } from 'domain-objects';
 import { assure } from 'type-fns';
 
-import { DeclaredAwsCostAmount } from '@src/domain.objects/DeclaredAwsCostAmount';
-import type { DeclaredAwsCostReportFilter } from '@src/domain.objects/DeclaredAwsCostReportFilter';
+import { DeclaredAwsCostAmount } from '@/src/domain.objects/DeclaredAwsCostAmount';
+import type { DeclaredAwsCostReportFilter } from '@/src/domain.objects/DeclaredAwsCostReportFilter';
 import {
   DeclaredAwsCostReportRecommendationsToRightsize,
   DeclaredAwsCostReportRecommendationsToRightsizeItem,
   DeclaredAwsCostReportRecommendationsToRightsizeSummary,
-} from '@src/domain.objects/DeclaredAwsCostReportRecommendationsToRightsize';
+} from '@/src/domain.objects/DeclaredAwsCostReportRecommendationsToRightsize';
 
 import { asRightsizeSavingsAmount } from './asRightsizeSavingsAmount';
 

@@ -1,11 +1,11 @@
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
-import { getSampleAwsApiContext } from '@src/.test/getSampleAwsApiContext';
+import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
 import {
   genTestAnomalyMonitorShared,
   getTestAnomalyMonitorShared,
   TEST_ANOMALY_MONITOR_NAME_SHARED,
-} from '@src/.test/getTestAnomalyMonitorShared';
+} from '@/src/.test/getTestAnomalyMonitorShared';
 
 import { delCostAnomalyMonitor } from './delCostAnomalyMonitor';
 import { getOneCostAnomalyMonitor } from './getOneCostAnomalyMonitor';

@@ -1,4 +1,4 @@
-import type { DeclaredAwsSesCloudwatchDimension } from '@src/domain.objects/DeclaredAwsSesCloudwatchDimension';
+import type { DeclaredAwsSesCloudwatchDimension } from '@/src/domain.objects/DeclaredAwsSesCloudwatchDimension';
 
 /**
  * .what = casts the declared cloudwatch dimensions into the event-destination param shape

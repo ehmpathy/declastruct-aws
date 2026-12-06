@@ -7,7 +7,7 @@ import {
 import type { UniDateTime } from '@ehmpathy/uni-time';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
 
 import * as castModule from './castIntoDeclaredAwsCloudwatchLogGroupReportDistOfPattern';
 import { getOneCloudwatchLogGroupReportDistOfPattern } from './getOneCloudwatchLogGroupReportDistOfPattern';
@@ -32,8 +32,10 @@ describe('getOneCloudwatchLogGroupReportDistOfPattern', () => {
       unique: {
         logGroups: [{ name: '/aws/lambda/test-function' }],
         range: {
-          since: '2024-11-01T00:00:00.000Z' as UniDateTime,
-          until: '2024-11-30T23:59:59.000Z' as UniDateTime,
+          since: new Date('2024-11-01').toISOString() as UniDateTime,
+          until: new Date(
+            Date.parse('2024-12-01') - 1000,
+          ).toISOString() as UniDateTime, // last second of november
         },
         pattern: '@message',
         filter: null,

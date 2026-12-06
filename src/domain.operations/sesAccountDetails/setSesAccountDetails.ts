@@ -3,9 +3,9 @@ import type { HasReadonly } from 'domain-objects';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { putAccountDetails } from '@src/access/sdks/sdkSesv2/putAccountDetails';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsSesAccountDetails } from '@src/domain.objects/DeclaredAwsSesAccountDetails';
+import { putAccountDetails } from '@/src/access/sdks/sdkSesv2/putAccountDetails';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsSesAccountDetails } from '@/src/domain.objects/DeclaredAwsSesAccountDetails';
 
 import { castIntoDeclaredAwsSesAccountDetails } from './castIntoDeclaredAwsSesAccountDetails';
 import { getOneSesAccountDetails } from './getOneSesAccountDetails';

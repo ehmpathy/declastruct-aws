@@ -10,9 +10,9 @@ import { HelpfulError, UnexpectedCodePathError } from 'helpful-errors';
 import type { PickOne } from 'type-fns';
 import type { VisualogicContext } from 'visualogic';
 
-import { getAwsBudgetsClient } from '@src/access/sdks/getAwsBudgetsClient';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsBudgetAction } from '@src/domain.objects/DeclaredAwsBudgetAction';
+import { getAwsBudgetsClient } from '@/src/access/sdks/getAwsBudgetsClient';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsBudgetAction } from '@/src/domain.objects/DeclaredAwsBudgetAction';
 
 import { castIntoDeclaredAwsBudgetAction } from './castIntoDeclaredAwsBudgetAction';
 

@@ -7,14 +7,14 @@ import { asProcedure } from 'as-procedure';
 import type { HasReadonly, RefByUnique } from 'domain-objects';
 import type { VisualogicContext } from 'visualogic';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsLambda } from '@src/domain.objects/DeclaredAwsLambda';
-import type { DeclaredAwsLambdaAlias } from '@src/domain.objects/DeclaredAwsLambdaAlias';
-import type { DeclaredAwsLambdaVersion } from '@src/domain.objects/DeclaredAwsLambdaVersion';
-import { getOneLambda } from '@src/domain.operations/lambda/getOneLambda';
-import { asHashFromBase64 } from '@src/domain.operations/lambda/utils/asHashFromBase64';
-import { parseRoleArnIntoRef } from '@src/domain.operations/lambda/utils/parseRoleArnIntoRef';
-import { calcAwsLambdaConfigHash } from '@src/domain.operations/lambdaVersion/utils/calcAwsLambdaConfigHash';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsLambda } from '@/src/domain.objects/DeclaredAwsLambda';
+import type { DeclaredAwsLambdaAlias } from '@/src/domain.objects/DeclaredAwsLambdaAlias';
+import type { DeclaredAwsLambdaVersion } from '@/src/domain.objects/DeclaredAwsLambdaVersion';
+import { getOneLambda } from '@/src/domain.operations/lambda/getOneLambda';
+import { asHashFromBase64 } from '@/src/domain.operations/lambda/utils/asHashFromBase64';
+import { parseRoleArnIntoRef } from '@/src/domain.operations/lambda/utils/parseRoleArnIntoRef';
+import { calcAwsLambdaConfigHash } from '@/src/domain.operations/lambdaVersion/utils/calcAwsLambdaConfigHash';
 
 import { castIntoDeclaredAwsLambdaAlias } from './castIntoDeclaredAwsLambdaAlias';
 

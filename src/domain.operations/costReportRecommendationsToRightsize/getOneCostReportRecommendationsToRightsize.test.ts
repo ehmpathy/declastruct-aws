@@ -1,8 +1,8 @@
 import { GetRightsizingRecommendationCommand } from '@aws-sdk/client-cost-explorer';
 import { given, then } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import * as clientModule from '@src/access/sdks/getAwsCostExplorerClient';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import * as clientModule from '@/src/access/sdks/getAwsCostExplorerClient';
 
 import * as castModule from './castIntoDeclaredAwsCostReportRecommendationsToRightsize';
 import { getOneCostReportRecommendationsToRightsize } from './getOneCostReportRecommendationsToRightsize';
@@ -11,7 +11,7 @@ import { getOneCostReportRecommendationsToRightsize } from './getOneCostReportRe
 jest.mock('with-simple-cache', () => ({
   withSimpleCacheAsync: (logic: unknown) => logic,
 }));
-jest.mock('@src/access/sdks/getAwsCostExplorerClient');
+jest.mock('@/src/access/sdks/getAwsCostExplorerClient');
 jest.mock('./castIntoDeclaredAwsCostReportRecommendationsToRightsize');
 
 const mockSend = jest.fn();

@@ -10,8 +10,8 @@ import { mockClient } from 'aws-sdk-client-mock';
 import { getError } from 'helpful-errors';
 import { given, then, when } from 'test-fns';
 
-import { getMockedAwsApiContext } from '@src/.test/getMockedAwsApiContext';
-import { DeclaredAwsEc2LaunchTemplate } from '@src/domain.objects/DeclaredAwsEc2LaunchTemplate';
+import { getMockedAwsApiContext } from '@/src/.test/getMockedAwsApiContext';
+import { DeclaredAwsEc2LaunchTemplate } from '@/src/domain.objects/DeclaredAwsEc2LaunchTemplate';
 
 import { setEc2LaunchTemplate } from './setEc2LaunchTemplate';
 

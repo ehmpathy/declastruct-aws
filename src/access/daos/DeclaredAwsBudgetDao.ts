@@ -1,11 +1,11 @@
 import { genDeclastructDao } from 'declastruct';
 import type { ContextLogTrail } from 'sdk-logs';
 
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import { DeclaredAwsBudget } from '@src/domain.objects/DeclaredAwsBudget';
-import { delBudget } from '@src/domain.operations/budget/delBudget';
-import { getOneBudget } from '@src/domain.operations/budget/getOneBudget';
-import { setBudget } from '@src/domain.operations/budget/setBudget';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import { DeclaredAwsBudget } from '@/src/domain.objects/DeclaredAwsBudget';
+import { delBudget } from '@/src/domain.operations/budget/delBudget';
+import { getOneBudget } from '@/src/domain.operations/budget/getOneBudget';
+import { setBudget } from '@/src/domain.operations/budget/setBudget';
 
 /**
  * .what = declastruct DAO for AWS Budget resources

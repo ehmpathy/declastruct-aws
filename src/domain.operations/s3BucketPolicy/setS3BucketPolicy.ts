@@ -3,10 +3,10 @@ import { UnexpectedCodePathError } from 'helpful-errors';
 import type { ContextLogTrail } from 'sdk-logs';
 import type { PickOne } from 'type-fns';
 
-import { putBucketPolicy } from '@src/access/sdks/sdkS3/putBucketPolicy';
-import type { ContextAwsApi } from '@src/domain.objects/ContextAwsApi';
-import type { DeclaredAwsS3BucketPolicy } from '@src/domain.objects/DeclaredAwsS3BucketPolicy';
-import { castFromDeclaredAwsIamPolicyDocument } from '@src/domain.operations/iamRole/castFromDeclaredAwsIamPolicyDocument';
+import { putBucketPolicy } from '@/src/access/sdks/sdkS3/putBucketPolicy';
+import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
+import type { DeclaredAwsS3BucketPolicy } from '@/src/domain.objects/DeclaredAwsS3BucketPolicy';
+import { castFromDeclaredAwsIamPolicyDocument } from '@/src/domain.operations/iamRole/castFromDeclaredAwsIamPolicyDocument';
 
 import { getOneS3BucketPolicy } from './getOneS3BucketPolicy';
 
