@@ -1,5 +1,16 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`setSsmVpcTunnel given: a bastion whose ec2 session already reads active (mid-boot) when: [t1] a tunnel is opened then: it still asks the set for an active session, since the set owns the ssm wait 1`] = `
+{
+  "session": {
+    "instance": {
+      "exid": "test-bastion",
+    },
+    "status": "active",
+  },
+}
+`;
+
 exports[`setSsmVpcTunnel given: a tunnel with CLOSED status desired when: cache file exists with dead process then: status should be CLOSED 1`] = `
 DeclaredAwsSsmVpcTunnel {
   "account": "123456789012",

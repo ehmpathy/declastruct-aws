@@ -14,7 +14,9 @@ import type { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2
 import type { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
 import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
 
+import { awaitSsmSessionReady } from './awaitSsmSessionReady';
 import { getEc2InstanceSession } from './getEc2InstanceSession';
+import { isEc2InstanceSessionSettled } from './isEc2InstanceSessionSettled';
 
 /**
  * .what = sets an EC2 instance session (lifecycle state)
@@ -53,17 +55,38 @@ export const setEc2InstanceSession = async (
     context,
   );
 
-  // skip if already in desired status (idempotent)
-  if (sessionCurrent?.status === input.session.status) return input.session;
+  // skip if already settled in the desired status (idempotent); active never settles, since it still waits for ssm
+  if (
+    isEc2InstanceSessionSettled({
+      current: sessionCurrent,
+      desired: input.session,
+    })
+  )
+    return input.session;
 
   // transition instance to desired status
   await (async () => {
-    // start instance if desired status is active
-    if (input.session.status === 'active') {
+    // start instance if desired status is active and ec2 does not read it active
+    // note: ec2 reads a mid-boot box as active, which skips the start but never the ssm wait below
+    if (
+      input.session.status === 'active' &&
+      sessionCurrent?.status !== 'active'
+    ) {
+      context.log.info('wake instance, wait until it runs', {
+        instanceId: instance.id,
+      });
       await ec2.send(new StartInstancesCommand({ InstanceIds: [instance.id] }));
       await waitUntilInstanceRunning(
         { client: ec2, maxWaitTime: 300 },
         { InstanceIds: [instance.id] },
+      );
+    }
+
+    // wait until a session can land if desired status is active
+    if (input.session.status === 'active') {
+      await awaitSsmSessionReady(
+        { instance: { id: instance.id }, timeoutSeconds: 300 },
+        context,
       );
       return;
     }

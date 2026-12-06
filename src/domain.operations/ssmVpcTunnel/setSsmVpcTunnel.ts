@@ -9,7 +9,6 @@ import type { ContextLogTrail } from 'sdk-logs';
 import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 import { DeclaredAwsSsmVpcTunnel } from '@/src/domain.objects/DeclaredAwsSsmVpcTunnel';
 import { getEc2Instance } from '@/src/domain.operations/ec2Instance/getEc2Instance';
-import { getEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSession/getEc2InstanceSession';
 import { setEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSession/setEc2InstanceSession';
 import { getRdsCluster } from '@/src/domain.operations/rdsCluster/getRdsCluster';
 
@@ -114,16 +113,12 @@ export const setSsmVpcTunnel = async (
     }
   }
 
-  // start bastion if not active (uses session per 3-layer vision)
-  const bastionSession = await getEc2InstanceSession(
-    { by: { instance: input.via.bastion } },
+  // wake the bastion and wait until its ssm session can land
+  // note: always set, since ec2 reads a mid-boot box as active and a pre-read would skip the wait
+  await setEc2InstanceSession(
+    { session: { instance: input.via.bastion, status: 'active' } },
     context,
   );
-  if (bastionSession?.status !== 'active')
-    await setEc2InstanceSession(
-      { session: { instance: input.via.bastion, status: 'active' } },
-      context,
-    );
 
   // create log file stream for tunnel output
   const logStream = createWriteStream(logPath, { flags: 'a' });

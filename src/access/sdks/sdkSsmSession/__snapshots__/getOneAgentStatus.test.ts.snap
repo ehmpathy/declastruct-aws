@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`getOneAgentStatus given: an instance that ssm has never listed when: [t1] its agent status is read then: it returns the absent status 1`] = `
+{
+  "instanceId": "i-0abc123",
+  "status": "absent",
+}
+`;
+
+exports[`getOneAgentStatus given: an instance whose agent link was lost when: [t1] its agent status is read then: it returns the ConnectionLost status 1`] = `
+{
+  "instanceId": "i-0abc123",
+  "status": "ConnectionLost",
+}
+`;
+
+exports[`getOneAgentStatus given: an instance whose agent reads Inactive when: [t1] its agent status is read then: it returns the Inactive status 1`] = `
+{
+  "instanceId": "i-0abc123",
+  "status": "Inactive",
+}
+`;
+
+exports[`getOneAgentStatus given: an instance whose agent reads Online when: [t1] its agent status is read then: it returns the Online status 1`] = `
+{
+  "instanceId": "i-0abc123",
+  "status": "Online",
+}
+`;

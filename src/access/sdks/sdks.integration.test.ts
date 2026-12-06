@@ -3,11 +3,7 @@ import {
   EC2Client,
   TerminateInstancesCommand,
 } from '@aws-sdk/client-ec2';
-import {
-  DescribeSessionsCommand,
-  SSMClient,
-  TerminateSessionCommand,
-} from '@aws-sdk/client-ssm';
+import { SSMClient } from '@aws-sdk/client-ssm';
 import { execFile } from 'child_process';
 import { promises as fs } from 'fs';
 import os from 'os';
@@ -16,6 +12,7 @@ import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 import { promisify } from 'util';
 
 import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { terminateSsmSessions } from '@/src/.test/terminateSsmSessions';
 import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 import { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
 import { setEc2Instance } from '@/src/domain.operations/ec2Instance/setEc2Instance';
@@ -27,30 +24,6 @@ import { sdkSsm } from './sdkSsm';
 import { sdkSsmSession } from './sdkSsmSession';
 
 const execFileAsync = promisify(execFile);
-
-/**
- * .what = terminate active SSM sessions whose target instance matches a predicate
- * .why = a terminated EC2 instance never cleanly disconnects the SSM session it held, so the
- *   control plane leaves that session `Active` forever. prune by target so parallel runs never
- *   kill each other's live sessions (rule.require.ssm-session-cleanup-both-ends)
- */
-const terminateSsmSessions = async (input: {
-  ssm: SSMClient;
-  shouldTerminate: (target: string) => boolean;
-}): Promise<void> => {
-  const response = await input.ssm.send(
-    new DescribeSessionsCommand({ State: 'Active' }),
-  );
-  const doomed = (response.Sessions ?? []).filter(
-    (session) => !!session.Target && input.shouldTerminate(session.Target),
-  );
-  for (const session of doomed) {
-    if (!session.SessionId) continue;
-    await input.ssm.send(
-      new TerminateSessionCommand({ SessionId: session.SessionId }),
-    );
-  }
-};
 
 /**
  * .what = integration tests for low-level SDK wrappers
@@ -378,6 +351,31 @@ describe('sdks.integration', () => {
           context,
         );
         expect(result.status).toBe('notconnected');
+      });
+    });
+
+    when('[t3] getOneAgentStatus checks the agent of a live instance', () => {
+      then('returns Online', async () => {
+        const { context, instance } = scene;
+        const result = await sdkSsmSession.getOneAgentStatus(
+          { instanceId: instance.id },
+          context,
+        );
+        expect(result.instanceId).toEqual(instance.id);
+        expect(result.status).toBe('Online');
+      });
+    });
+
+    when('[t4] getOneAgentStatus for nonexistent instance', () => {
+      then('returns absent', async () => {
+        const { context } = scene;
+        // a well-formed id that ssm never lists: the filtered read returns an empty list,
+        // which the sdk reads as absent, apart from a lost link
+        const result = await sdkSsmSession.getOneAgentStatus(
+          { instanceId: 'i-0123456789abcdef0' },
+          context,
+        );
+        expect(result.status).toBe('absent');
       });
     });
   });

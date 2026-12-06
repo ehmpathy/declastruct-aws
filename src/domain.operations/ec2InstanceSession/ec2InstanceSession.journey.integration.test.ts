@@ -3,14 +3,14 @@ import {
   EC2Client,
   TerminateInstancesCommand,
 } from '@aws-sdk/client-ec2';
-import {
-  DescribeInstanceInformationCommand,
-  SSMClient,
-} from '@aws-sdk/client-ssm';
+import { SSMClient, TerminateSessionCommand } from '@aws-sdk/client-ssm';
 import { BadRequestError } from 'helpful-errors';
 import { genTestUuid, given, then, useBeforeAll, when } from 'test-fns';
 
 import { getSampleAwsApiContext } from '@/src/.test/getSampleAwsApiContext';
+import { terminateSsmSessions } from '@/src/.test/terminateSsmSessions';
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
+import { sdkSsmSession } from '@/src/access/sdks/sdkSsmSession';
 import { DeclaredAwsEc2Instance } from '@/src/domain.objects/DeclaredAwsEc2Instance';
 import { DeclaredAwsEc2InstanceSession } from '@/src/domain.objects/DeclaredAwsEc2InstanceSession';
 import { setEc2Instance } from '@/src/domain.operations/ec2Instance/setEc2Instance';
@@ -18,43 +18,6 @@ import { execSsmCommand } from '@/src/domain.operations/ssmCommand/execSsmComman
 
 import { getEc2InstanceSession } from './getEc2InstanceSession';
 import { setEc2InstanceSession } from './setEc2InstanceSession';
-
-/**
- * .what = polls DescribeInstanceInformation until the agent PingStatus is 'Online' (bounded)
- * .why = after a hibernation resume, the instance reaches the 'active' EC2 state well BEFORE its
- *   SSM agent re-registers for Run Command. PingStatus 'Online' — NOT the Session Manager
- *   connection status (GetConnectionStatus), which can read a stale 'connected' from before the
- *   hibernation — is the documented precondition for SendCommand. a command sent before the
- *   agent is Online throws InvalidInstanceId ('not in a valid state'). gate on the true signal
- *   so the send succeeds on its first attempt rather than burn the send-retry budget
- * .note = raw SSMClient in test arrange (a precondition wait, not the subject under test) — the
- *   same latitude the both-ends cleanup rule grants raw SDK in teardown
- */
-const waitForSsmOnline = async (input: {
-  instanceId: string;
-  region: string;
-  maxWaitMs: number;
-  pollMs: number;
-}): Promise<void> => {
-  const ssm = new SSMClient({ region: input.region });
-  const deadline = Date.now() + input.maxWaitMs;
-  while (Date.now() < deadline) {
-    const info = await ssm.send(
-      new DescribeInstanceInformationCommand({
-        Filters: [{ Key: 'InstanceIds', Values: [input.instanceId] }],
-      }),
-    );
-    const online = (info.InstanceInformationList ?? []).some(
-      (one) =>
-        one.InstanceId === input.instanceId && one.PingStatus === 'Online',
-    );
-    if (online) return;
-    await new Promise((wake) => setTimeout(wake, input.pollMs));
-  }
-  throw new Error(
-    `ssm agent did not report Online within ${input.maxWaitMs}ms after resume`,
-  );
-};
 
 /**
  * .what = journey test for EC2 instance session lifecycle
@@ -66,6 +29,9 @@ const waitForSsmOnline = async (input: {
  *   - state transitions take time (waiters have 300s timeout)
  */
 describe('ec2InstanceSession.journey', () => {
+  // no retry: the first-session check is a race against a cold box, and a retry would run against the box the first attempt woke, which hides a wrong premise as green
+  jest.retryTimes(0);
+
   // track instance IDs for cleanup
   const instanceIds: string[] = [];
 
@@ -97,12 +63,28 @@ describe('ec2InstanceSession.journey', () => {
         new TerminateInstancesCommand({ InstanceIds: orphanIds as string[] }),
       );
     }
+
+    // prune orphan SSM sessions whose target is a terminated orphan (both-ends rule)
+    const orphanIdSet = new Set(orphanIds as string[]);
+    await terminateSsmSessions({
+      ssm: new SSMClient(
+        getAwsClientConfig({ region: context.aws.credentials.region }),
+      ),
+      shouldTerminate: (target) => orphanIdSet.has(target),
+    });
   });
 
-  // cleanup AFTER: terminate instances created in this run
+  // cleanup AFTER: end this run's SSM sessions BEFORE its instances, then terminate the instances
   afterAll(async () => {
     if (instanceIds.length === 0) return;
     const context = await getSampleAwsApiContext();
+    const ourInstances = new Set(instanceIds);
+    await terminateSsmSessions({
+      ssm: new SSMClient(
+        getAwsClientConfig({ region: context.aws.credentials.region }),
+      ),
+      shouldTerminate: (target) => ourInstances.has(target),
+    });
     const ec2 = new EC2Client({ region: context.aws.credentials.region });
     await ec2.send(new TerminateInstancesCommand({ InstanceIds: instanceIds }));
   });
@@ -213,6 +195,29 @@ describe('ec2InstanceSession.journey', () => {
         );
         expect(sessionVerify?.status).toBe('active');
       });
+
+      then('the first ssm session lands with no retry', async () => {
+        const { context, instance } = scene;
+
+        // a session started on the first try, with no wait of its own: the wake already waited.
+        // note: without the wait, StartSession throws TargetNotConnected here
+        const ssmSession = await sdkSsmSession.setSession(
+          {
+            instanceId: instance.id,
+            reason: 'declastruct journey: first session after wake',
+          },
+          context,
+        );
+
+        // cleanup first: end the probe session, on a client with a bounded request timeout, so a failed assert cannot orphan it
+        await new SSMClient(
+          getAwsClientConfig({ region: context.aws.credentials.region }),
+        ).send(
+          new TerminateSessionCommand({ SessionId: ssmSession.sessionId }),
+        );
+
+        expect(ssmSession.sessionId).toBeTruthy();
+      });
     });
 
     when('[t3] setEc2InstanceSession to same status', () => {
@@ -226,7 +231,7 @@ describe('ec2InstanceSession.journey', () => {
         );
         expect(sessionBefore).not.toBeNull();
 
-        // set to same status — should be fast (no AWS call)
+        // set to the same status — no wake and no waiter for a status change; an active box still reads ssm once
         const startTime = Date.now();
         const session = await setEc2InstanceSession(
           {
@@ -243,9 +248,12 @@ describe('ec2InstanceSession.journey', () => {
         // the idempotent path must NOT invoke a state-transition waiter — a real waiter
         // (start/stop/hibernate) polls for 30-300s, so the bound must sit SAFELY BELOW that
         // 30s waiter floor to distinguish "no waiter" from "waiter ran". the timed no-op makes
-        // one describe call: ~1-2s normal, ~10s worst-case (an 8s connect-timeout + one adaptive
-        // retry, per getAwsClientConfig). 15s clears that pathological latency with margin yet
-        // stays at half the waiter floor, so a fast waiter (25-29s) can no longer sneak past.
+        // a few describe calls (the set and the get each read the instance), plus the two ssm reads
+        // in sequence when the status is active (a ready box passes both on the first poll, with no
+        // sleep): ~1-3s normal, ~10s worst-case per
+        // read (an 8s connect-timeout + one adaptive retry, per getAwsClientConfig). a pathological
+        // stall on both reads can pass 15s; that flake reads as slow reads, never as a waiter ran.
+        // 15s stays at half the waiter floor, so a fast waiter (25-29s) can no longer sneak past.
         expect(elapsedMs).toBeLessThan(15000);
       });
     });
@@ -457,15 +465,23 @@ describe('ec2InstanceSession.journey', () => {
           context,
         );
 
-        // wait for the SSM agent to re-register after the resume — the instance is 'active'
-        // before its agent reports Online, so a command sent too early throws InvalidInstanceId.
-        // poll the real precondition (agent PingStatus 'Online') up to 5 min
-        await waitForSsmOnline({
-          instanceId: instance.id,
-          region: context.aws.credentials.region,
-          maxWaitMs: 300000,
-          pollMs: 10000,
-        });
+        // note: no test-side wait. setEc2InstanceSession returns only once the SSM agent is Online
+        // and Session Manager reads the box connected, so the first command lands on its first try
+
+        // a session starts on the first try after resume: the arbiter for a stale connected beside a fresh Online
+        const resumeSession = await sdkSsmSession.setSession(
+          {
+            instanceId: instance.id,
+            reason: 'declastruct journey: first session after resume',
+          },
+          context,
+        );
+        await new SSMClient(
+          getAwsClientConfig({ region: context.aws.credentials.region }),
+        ).send(
+          new TerminateSessionCommand({ SessionId: resumeSession.sessionId }),
+        );
+        expect(resumeSession.sessionId).toBeTruthy();
 
         // execute SSM command to verify SSM agent reachability
         // note: requires ssm:SendCommand permission (demo-agent lacks)

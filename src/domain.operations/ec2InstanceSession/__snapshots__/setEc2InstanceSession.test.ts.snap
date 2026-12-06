@@ -1,0 +1,123 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`setEc2InstanceSession given: a box with no agent registered when: [t1] set active then: past the bound it points at the instance profile 1`] = `
+"💥 MalfunctionError: ssm session did not become ready within the wait
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "agentStatusLast": "absent",
+  "sessionStatusLast": "notconnected",
+  "waitSeconds": 300,
+  "hint": "check the instance profile grants AmazonSSMManagedInstanceCore, and the subnet routes to the ssm endpoints"
+}"
+`;
+
+exports[`setEc2InstanceSession given: a caller that lacks ssm:DescribeInstanceInformation when: [t1] set active then: it fails at once as a ConstraintError that names the action 1`] = `
+"✋ ConstraintError: caller lacks ssm:DescribeInstanceInformation, needed to wait for the instance's ssm session
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "action": "ssm:DescribeInstanceInformation",
+  "hint": "grant ssm:DescribeInstanceInformation to the caller's role; see the declastruct-aws readme, ## iam"
+}"
+`;
+
+exports[`setEc2InstanceSession given: a caller that lacks ssm:GetConnectionStatus only when: [t1] set active then: it fails at once as a ConstraintError that names that action 1`] = `
+"✋ ConstraintError: caller lacks ssm:GetConnectionStatus, needed to wait for the instance's ssm session
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "action": "ssm:GetConnectionStatus",
+  "hint": "grant ssm:GetConnectionStatus to the caller's role; see the declastruct-aws readme, ## iam"
+}"
+`;
+
+exports[`setEc2InstanceSession given: a read that throttles on every poll when: [t1] set active then: the bound still ends the wait with a MalfunctionError that reads throttled 1`] = `
+"💥 MalfunctionError: ssm session did not become ready within the wait
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "agentStatusLast": "throttled",
+  "sessionStatusLast": "connected",
+  "waitSeconds": 300,
+  "hint": "ssm throttled the agent read, so the agent status is unknown: retry, or check the account api rate"
+}"
+`;
+
+exports[`setEc2InstanceSession given: a session read that throttles on every poll when: [t1] set active then: the bound ends the wait with a hint that names the session read 1`] = `
+"💥 MalfunctionError: ssm session did not become ready within the wait
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "agentStatusLast": "Online",
+  "sessionStatusLast": "throttled",
+  "waitSeconds": 300,
+  "hint": "ssm throttled the session read, so the session status is unknown: retry, or check the account api rate"
+}"
+`;
+
+exports[`setEc2InstanceSession given: an agent that never reaches Online when: [t1] set active then: past the bound it throws a MalfunctionError that names the box 1`] = `
+"💥 MalfunctionError: ssm session did not become ready within the wait
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "agentStatusLast": "ConnectionLost",
+  "sessionStatusLast": "notconnected",
+  "waitSeconds": 300,
+  "hint": "check the instance profile grants AmazonSSMManagedInstanceCore, and the subnet routes to the ssm endpoints"
+}"
+`;
+
+exports[`setEc2InstanceSession given: an agent that reads Inactive for the whole bound when: [t1] set active then: the bound ends the wait with a MalfunctionError that names Inactive 1`] = `
+"💥 MalfunctionError: ssm session did not become ready within the wait
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "agentStatusLast": "Inactive",
+  "sessionStatusLast": "notconnected",
+  "waitSeconds": 300,
+  "hint": "check the instance profile grants AmazonSSMManagedInstanceCore, and the subnet routes to the ssm endpoints"
+}"
+`;
+
+exports[`setEc2InstanceSession given: an agent that reads Online while its session never connects when: [t1] set active then: past the bound it points at the session path 1`] = `
+"💥 MalfunctionError: ssm session did not become ready within the wait
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "agentStatusLast": "Online",
+  "sessionStatusLast": "notconnected",
+  "waitSeconds": 300,
+  "hint": "the agent is registered, so check the session path: the subnet must route to the ssmmessages endpoint"
+}"
+`;
+
+exports[`setEc2InstanceSession given: both reads throttle on every poll when: [t1] set active then: the bound ends the wait with a hint that names both reads 1`] = `
+"💥 MalfunctionError: ssm session did not become ready within the wait
+
+{
+  "instance": {
+    "id": "i-0abc123"
+  },
+  "agentStatusLast": "throttled",
+  "sessionStatusLast": "throttled",
+  "waitSeconds": 300,
+  "hint": "ssm throttled both reads, so neither status is known: retry, or check the account api rate"
+}"
+`;

@@ -92,6 +92,8 @@ export const getResources = async (): Promise<DomainEntity<any>[]> => {
 };
 ```
 
+the tunnel wakes the bastion and waits until its ssm session can land, so the first tunnel after a wake needs no retry. the wait is bounded at 300s; past it, a `MalfunctionError` names the instance, the last agent and session statuses, and the wait. the caller's role needs two ssm grants for it: see [iam](#iam).
+
 
 ## example.3 = open an ssh tunnel to an ec2 instance
 
@@ -209,6 +211,8 @@ to hibernate the instance, change `status: 'hibernated'` and re-apply:
 npx declastruct plan --wish resources.ts --into plan.json
 npx declastruct apply --plan plan.json
 ```
+
+a session set to `active` returns once the box's ssm agent reads Online and Session Manager reads it connected, and throws past 300s of polls (each read keeps the sdk client's own request bound). this applies to direct setter callers and the tunnel; a declastruct plan of a mid-boot box reads `active` from ec2 and keeps it, so apply never calls the setter. every `active` set assumes the box has the profile below and a route to ssm. so a box you wake this way needs an instance profile with `AmazonSSMManagedInstanceCore`: set `iamInstanceProfile` on the template to one that grants it, in place of the `null` above. see `## iam`.
 
 > **upgrade note — the secure metadata default plans a change on prior boxes.** an
 > already-deployed launch template that predates this secure default reads back as
@@ -404,7 +408,7 @@ const asLookback = (input: { days: number }) => {
     new Date().getUTCFullYear(),
     new Date().getUTCMonth(),
     new Date().getUTCDate(),
-  ); // 00:00 today = end of the last full day (exclusive)
+  ); // start of today = end of the last full day (exclusive)
   const sinceMs = untilMs - input.days * 24 * 60 * 60 * 1000;
   return {
     since: asIsoTimeStamp(new Date(sinceMs).toISOString()),
@@ -596,3 +600,22 @@ this pattern enables:
 > versions are enabled, a delete inserts a *delete marker* rather than a true erase, so the bucket
 > cannot be emptied by object deletes alone — and `'suspended'` does not undo that. s3 bucket names
 > are a **global** namespace, so a stuck bucket burns its name account-wide.
+
+
+## iam
+
+a session wake and a vpc tunnel (example.2) need, on the caller's role:
+
+| action | for |
+|---|---|
+| `ec2:DescribeInstances` | read the box and its session |
+| `ec2:StartInstances` | wake a stopped or hibernated box |
+| `ec2:StopInstances` | stop or hibernate a box |
+| `ssm:DescribeInstanceInformation` | wait until the box's ssm agent reads Online |
+| `ssm:GetConnectionStatus` | wait until Session Manager reads the box connected, so the first session lands |
+| `ssm:StartSession` | open the tunnel |
+| `rds:DescribeDBClusters` | read the cluster the tunnel opens to |
+
+the instance profile of any box you set `active` (the bastion, or the box in example.4) needs `AmazonSSMManagedInstanceCore`, so its agent can register.
+
+an ssh tunnel (example.3) also needs `ec2-instance-connect:SendSSHPublicKey` to authorize the key.
