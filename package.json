@@ -3,7 +3,7 @@
   "author": "ehmpathy",
   "description": "declarative control of Aws constructs via declastruct",
   "private": false,
-  "version": "1.13.1",
+  "version": "1.13.2",
   "repository": "ehmpathy/declastruct-aws",
   "homepage": "https://github.com/ehmpathy/declastruct-aws",
   "keywords": [
