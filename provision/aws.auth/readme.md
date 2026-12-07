@@ -31,9 +31,10 @@ resources provisioned in the management (root) account.
 
 ```bash
 use.ehmpathy.root --owner admin
+rhx aws.auth.root.env --mode apply
 source provision/aws.auth/account=.root/.env
-npx declastruct plan --wish provision/aws.auth/account=.root/resources.ts --into provision/aws.auth/account=.root/.temp/plan.json
-npx declastruct apply --plan provision/aws.auth/account=.root/.temp/plan.json
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode plan
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode apply
 ```
 
 **after:** manually send sso user invitations to new users
@@ -57,15 +58,26 @@ resources provisioned in the demo account (requires demo account credentials).
 2. 🔴 **`.env` is filled and sourced** — `resources.reach.ts` reads its trust principal from
    `GROVE_REACH_CAMP_ACCOUNT_ID` + `GROVE_REACH_CAMP_ROLE_NAME`, absent from source because this
    repo is public and the collaborator's is not. **it gates every demo apply, grove-related or
-   not** — see `account=demo/readme.reach.md`
+   not**. `rhx aws.auth.demo.env --mode apply` writes it off the live role — see
+   `account=demo/readme.reach.md`
 
 **setup:**
 ```bash
 use.ehmpathy.demo --owner admin
+rhx aws.auth.demo.env --mode apply
 source provision/aws.auth/account=demo/.env
-npx declastruct plan --wish provision/aws.auth/account=demo/resources.ts --into provision/aws.auth/account=demo/.temp/plan.json
-npx declastruct apply --plan provision/aws.auth/account=demo/.temp/plan.json
+rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode plan
+rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode apply
 ```
+
+## how every apply runs
+
+two kinds of command, and no third (`rule.require.env-skills-then-ghlitch-declastruct`):
+
+1. an `.env` skill writes each `.env` from live aws: `rhx aws.auth.root.env`, `rhx aws.auth.demo.env`
+2. ghlitch runs declastruct: `rhx provision.declastruct ... --auth via-ambient`, plan then apply
+
+no value is typed by hand, and no repo skill wraps the apply.
 
 ## update demo permissions
 
@@ -80,15 +92,17 @@ to update permissions, apply to both provisions:
 ```bash
 # 1. update SSO permission set in root account
 use.ehmpathy.root --owner admin
+rhx aws.auth.root.env --mode apply
 source provision/aws.auth/account=.root/.env
-npx declastruct plan --wish provision/aws.auth/account=.root/resources.ts --into provision/aws.auth/account=.root/.temp/plan.json
-npx declastruct apply --plan provision/aws.auth/account=.root/.temp/plan.json
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode plan
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode apply
 
 # 2. update every demo-account consumer
 use.ehmpathy.demo --owner admin
+rhx aws.auth.demo.env --mode apply
 source provision/aws.auth/account=demo/.env
-npx declastruct plan --wish provision/aws.auth/account=demo/resources.ts --into provision/aws.auth/account=demo/.temp/plan.json
-npx declastruct apply --plan provision/aws.auth/account=demo/.temp/plan.json
+rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode plan
+rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode apply
 ```
 
 ⚠️ **read step 2's plan for an `UPDATE` per demo consumer, never just one** — the demo provision

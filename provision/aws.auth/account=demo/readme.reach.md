@@ -23,11 +23,12 @@ resolve `<demo-account-id>` with `aws sts get-caller-identity`.
 ## the caller identity — what we supply at apply time
 
 their account id and grove role name are **absent from source**: this repo is public and theirs is
-not, so a constant here would publish another org's identity. they arrive from the environment:
+not, so a constant here would publish another org's identity. they arrive from the environment,
+and a skill writes them off the live role's trust principal:
 
 ```sh
-cp -n provision/aws.auth/account=demo/.env.example provision/aws.auth/account=demo/.env
-# fill both values from the collaborator's private tree
+use.ehmpathy.demo --owner admin
+rhx aws.auth.demo.env --mode apply     # read-only against aws; never overwrites other values
 source provision/aws.auth/account=demo/.env
 ```
 
@@ -42,22 +43,14 @@ against a public git history, never secrecy.
 ⚠️ **the applier's shell decides who may assume this role.** the resolved principal arn shows in
 the plan diff, and that read is its only review. an absent var fails loud at plan time.
 
-### no `.env`, and you need one now
+### why it gates every demo apply
 
-this gates **every** apply of `account=demo`, the reach-unrelated ones included — the oidc
-CI-repair among them (`howto.reapply-demo-oidc-role`). read the pair off the live role:
+the throw gates **every** apply of `account=demo`, the reach-unrelated ones included — the oidc
+CI-repair among them (`howto.reapply-demo-oidc-role`). `rhx aws.auth.demo.env` reads the pair with
+the `iam:GetRole` the admin session already carries; the absent-var error names the skill.
 
-```sh
-aws iam get-role --role-name ehmpathy-demo-for-grove \
-  --query 'Role.AssumeRolePolicyDocument.Statement[0].Principal.AWS' --output text
-# → arn:aws:iam::<GROVE_REACH_CAMP_ACCOUNT_ID>:role/<GROVE_REACH_CAMP_ROLE_NAME>
-```
-
-the admin creds this apply already needs carry that `iam:GetRole`. the absent-var error names this
-command too.
-
-⚠️ before the reach's **first** apply the role does not exist, so `get-role` returns `NoSuchEntity`
-— ask whoever applied it.
+⚠️ before the reach's **first** apply the role does not exist, so the skill refuses with
+`NoSuchEntity` — ask whoever applied it for the pair, per `.env.example`.
 
 🔴 **do not invent a placeholder.** a made-up pair plans a `CREATE` with a principal that cannot
 exist — an applied role that reads live and denies every assume, which is cause 3 below, and cause

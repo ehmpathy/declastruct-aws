@@ -16,3 +16,4 @@
 | F12-branch-carries-three-prior-commits | the branch has three commits beyond main that are not this wish (a 673-file bump among them); owned by #148; history left untouched, flagged to the commander | clean | open, flagged | 70% |
 | F13-three-in-wish-points-kept-as-is | three peer points in this wish's slice are kept with a reason: an empty placeholder blocker, the unset-status read, the live-only sdk snapshot | clean | open, council rules | 75% |
 | F15-verification-points-kept-in-this-wish | 5.3 peer points in this wish's own files kept with a reason: the live journey run, sdk-client mocks in unit tests, live-only journey details | clean | open, council rules | 70% |
+| F16-root-apply-env-is-prod | the root auth apply runs `rhx provision.declastruct --env prod --auth via-ambient`, so ghlitch's prod-write gate covers the org account; demo runs `--env test` | clean | best-guessed, flagged | 75% |

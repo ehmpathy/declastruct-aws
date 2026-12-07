@@ -13,38 +13,34 @@ provisions auth resources in the demo account.
 1. demo account must exist (provision `account=.root` first)
 2. store aws profile in keyrack (see `../readme.md` keyrack section)
 3. 🔴 **`.env` filled and sourced** — `resources.reach.ts` reads its trust principal from two env
-   vars, and the throw gates **every** apply here, reach-related or not. see `readme.reach.md`
+   vars, and the throw gates **every** apply here, reach-related or not. `rhx aws.auth.demo.env`
+   writes it off the live role. see `readme.reach.md`
 
 ## apply
 
-⚠️ **one shell session, all four steps.** `resources.ts` does not call `keyrack.source()` — it
-reads the ambient creds step 1 exports and the vars step 2 exports.
+⚠️ **one shell session, all steps.** `resources.ts` does not call `keyrack.source()` — it reads the
+admin session step 1 opens (`--auth via-ambient`) and the vars step 3 exports.
 
 ```bash
-# authenticate
+# 1. authenticate
 use.ehmpathy.demo --owner admin
 
-# supply the reach's caller identity
+# 2. write the reach's caller identity into .env, off the live role (read-only; never overwrites)
+rhx aws.auth.demo.env --mode apply
+
+# 3. supply it
 source provision/aws.auth/account=demo/.env
 
-# plan
-npx declastruct plan \
-  --wish provision/aws.auth/account=demo/resources.ts \
-  --into provision/aws.auth/account=demo/.temp/plan.json
-
-# apply
-npx declastruct apply \
-  --plan provision/aws.auth/account=demo/.temp/plan.json
+# 4. plan, then apply, via ghlitch
+rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode plan
+rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode apply
 ```
 
-a read-only plan is one call: `rhx aws.auth.demo.plan`. it never applies, and writes its own
-`.temp/plan.readonly.json`, which the apply above never reads. it reads the reach pair from
-`.env`, else the shell, else off the live role, and closes with a tally of the plan. a plan from
-the live role cannot catch a wrong pair, and says so on screen; the applier's own plan, from the
-applier's `.env`, owns that check.
+a read-only plan for a reviewer is one call: `rhx aws.auth.demo.plan`. it never applies, and writes
+its own `.temp/plan.readonly.json`, which the apply above never reads.
 
 ⚠️ apply re-plans and refuses a plan file that differs from its fresh plan ("plan drifted"). so
-apply only a plan made in the same shell, with the same creds and `.env`: the four steps above.
+apply only a plan made in the same shell, with the same creds and `.env`: the steps above.
 
 ### what to check in the plan
 

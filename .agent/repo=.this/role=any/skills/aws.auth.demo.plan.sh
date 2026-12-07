@@ -328,4 +328,4 @@ fi
 if [[ "$SOURCE" == "live role $REACH_ROLE" ]]; then
   echo "   ├─ ⚠️ principal NOT checked; the applier's own plan, from the applier's .env, owns that check"
 fi
-echo "   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)"
+echo "   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)"

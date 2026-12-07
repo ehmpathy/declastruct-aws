@@ -22,19 +22,16 @@ declare resources in `provision/aws.auth/account=.root/resources.*.ts`:
 # authenticate as root admin
 use.ehmpathy.root --owner admin
 
-# create .env from example if it doesn't exist (one-time setup per worktree)
-cp -n provision/aws.auth/account=.root/.env.example provision/aws.auth/account=.root/.env
-# then edit .env with your values
-
-# source environment variables
+# write .env off live aws (read-only; never overwrites other values), then source it
+rhx aws.auth.root.env --mode apply
 source provision/aws.auth/account=.root/.env
 
-# plan
-npx declastruct plan --wish provision/aws.auth/account=.root/resources.ts --into provision/aws.auth/account=.root/.temp/plan.json
-
-# apply
-npx declastruct apply --plan provision/aws.auth/account=.root/.temp/plan.json
+# plan, then apply, via ghlitch
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode plan
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode apply
 ```
+
+the pattern is fixed: `rule.require.env-skills-then-ghlitch-declastruct`.
 
 this serves as real-world verification that the resource types work correctly.
 
