@@ -23,5 +23,6 @@
 | F21-declastruct-diff-skips-a-dead-plugin-with-a-live-session | a declastruct apply may skip the close of a dead plugin that left a live session | dirty | open — disputed to a peer reviewer | 60% |
 | F22-close-claim-and-ssh-leak-ride-the-dream | a claim by rename for the close, and the leak of the ssh tunnel, ride the dream | dirty | open — disputed to a peer reviewer | 70% |
 | F23-unit-tests-keep-tmpdir-spawn-and-mockclient | the close's unit tests keep real tmpdir files, real spawned pids, and mockClient | clean | open — disputed to a peer reviewer | 65% |
+| F24-an-empty-reviewer-concern-is-no-point | a reviewer concern with no body is no point to answer | clean | open — disputed to a peer reviewer | 70% |
 | F20-edge-cells-and-deadline-ride-the-dream | the terminate deadline, the first-write guard, and five edge-cell tests ride the dream | clean | open — disputed to a peer reviewer | 75% |
 | F19-close-grain-stays-at-two-operations | the close stays at one orchestrator, one failed-open wrapper, and a short classifier ladder | clean | open — disputed to a peer reviewer | 70% |
