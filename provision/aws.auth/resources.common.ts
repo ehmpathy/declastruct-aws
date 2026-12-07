@@ -284,6 +284,9 @@ export const demoPermissionsPolicy: DeclaredAwsIamPolicyBundle =
           resource: '*',
         }),
         // SSM Sessions: for SSH/VPC tunnel connections
+        //   note: DescribeInstanceInformation + GetConnectionStatus gate the wait in
+        //   setEc2InstanceSession — a wake returns once the ssm agent is Online and
+        //   Session Manager reads the box connected. re-apply to every consumer.
         new DeclaredAwsIamPolicyStatement({
           effect: 'Allow',
           action: [
@@ -291,6 +294,8 @@ export const demoPermissionsPolicy: DeclaredAwsIamPolicyBundle =
             'ssm:TerminateSession',
             'ssm:ResumeSession',
             'ssm:DescribeSessions',
+            'ssm:DescribeInstanceInformation',
+            'ssm:GetConnectionStatus',
           ],
           resource: '*',
         }),

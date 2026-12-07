@@ -16,31 +16,16 @@ import { demoPermissionsPolicy } from '../resources.common';
  *        included — so it can fire mid-CI-outage on an operator who has no `.env` and
  *        no route into the collaborator's private tree. an error that only says
  *        *"source a file you do not have"* strands them
- * .why = ⇒ so it also names the READ-BACK. both values live in the applied trust
- *        policy, and the demo admin creds this apply already needs carry the
- *        `iam:GetRole` that reads them. neither is a secret — the var is disclosure
- *        control against a PUBLIC git history, never secrecy against our own account
+ * .why = ⇒ so it names the skill that writes the `.env` off the live role. both
+ *        values live in the applied trust policy, and the demo admin session this
+ *        apply already needs carries the `iam:GetRole` that reads them. neither is a
+ *        secret — the var is disclosure control against a PUBLIC git history
  * .note = one constant, two throws. the hint drifts in one place or in none
- * .note = 🔴 the two flags below each carry load, and a tidy-up that drops either
- *        one re-breaks the operator this hint exists to rescue:
- *        - `--output text` — without it the cli prints JSON, so the read-back yields
- *          `"arn:aws:iam::…"` WITH quotes. an operator pastes that into `.env`, the
- *          quotes ride into the trust principal, and the reach then fails at RUNTIME
- *          with an `AccessDenied` no apply can see (a self-inflicted 4th source of it)
- *        - the quotes around `--query` — `[0]` is a shell glob, so an unquoted value
- *          is at the mercy of the operator's `nullglob`/`failglob` settings
- *        ⇒ the readme block under *"no `.env`, and you need one NOW"* is where those
- *        two flags are explained, and it must stay in step with this string
- * .note = 🟡 "in step" is TOKEN-identical, never BYTE-identical — the readme wraps the
- *        same command across two lines with a `\` continuation, so the bytes differ
- *        by a backslash and a newline. what must match is the token set:
- *        `aws iam get-role --role-name ehmpathy-demo-for-grove`, the quoted
- *        `--query`, and `--output text`
- * .note = a third twin: the read-back in `.agent/repo=.this/role=any/skills/aws.auth.demo.plan.sh`.
- *        the same token set holds there too
+ * .note = no hand read-back: an operator never copies an arn into `.env`
+ *        (`rule.require.env-skills-then-ghlitch-declastruct`)
  */
 const CAMP_REACH_ENV_HINT =
-  "source provision/aws.auth/account=demo/.env — see provision/aws.auth/account=demo/.env.example. no .env? read both values off the live role: aws iam get-role --role-name ehmpathy-demo-for-grove --query 'Role.AssumeRolePolicyDocument.Statement[0].Principal.AWS' --output text";
+  'source provision/aws.auth/account=demo/.env — no .env? write it off the live role: rhx aws.auth.demo.env --mode apply';
 
 /**
  * .what = the role-name placeholder `.env.example` ships, verbatim

@@ -31,15 +31,13 @@ rhx aws.auth.root.env --mode apply
 # source env vars (required for SSO user emails)
 source provision/aws.auth/account=.root/.env
 
-# plan
-npx declastruct plan \
-  --wish provision/aws.auth/account=.root/resources.ts \
-  --into provision/aws.auth/account=.root/.temp/plan.json
-
-# apply
-npx declastruct apply \
-  --plan provision/aws.auth/account=.root/.temp/plan.json
+# plan, then apply, via ghlitch
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode plan
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode apply
 ```
+
+`--auth via-ambient` uses the admin session `use.ehmpathy.root` opened. `--env prod` puts the org
+account behind ghlitch's prod-write gate; no root wish reads `STAGE`.
 
 `rhx aws.auth.root.env` reads the admin user (the one sso user beside `demo-agent`; pass `--admin`
 if more exist) and the demo email (the `demo-agent` user and the `ehmpathy-demo` account must agree,

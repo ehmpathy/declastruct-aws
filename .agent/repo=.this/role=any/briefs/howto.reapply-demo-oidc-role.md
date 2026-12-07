@@ -57,17 +57,15 @@ either, the plan **hard-throws and names the var** — mid-outage, on a command 
 # 1. authenticate as demo-account admin (interactive SSO — human only)
 use.ehmpathy.demo --owner admin
 
-# 2. supply the reach's caller identity (see below when you do not have it)
+# 2. supply the reach's caller identity: the skill writes .env off the live role
+rhx aws.auth.demo.env --mode apply
 source provision/aws.auth/account=demo/.env
 
-# 3. plan — confirm TWO UPDATE rows, one per demo role's inline policy
-npx declastruct plan \
-  --wish provision/aws.auth/account=demo/resources.ts \
-  --into provision/aws.auth/account=demo/.temp/plan.json
+# 3. plan — confirm TWO UPDATE entries, one per demo role's inline policy
+rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode plan
 
 # 4. apply
-npx declastruct apply \
-  --plan provision/aws.auth/account=demo/.temp/plan.json
+rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode apply
 ```
 
 read the plan: expect an `UPDATE` on **each** demo consumer of the bundle — the OIDC role
@@ -76,20 +74,15 @@ document. ⚠️ **ONE `UPDATE` where two are owed means the apply was partial.*
 `KEEP` means both roles were already current — look elsewhere.
 
 `provision/aws.auth/account=demo/resources.ts` does NOT call `keyrack.source()` (unlike
-the infra wishes) — it reads the ambient creds that step 1 exports, and the reach's
-principal from the vars step 2 exports. so steps 1-4 must share one shell session.
+the infra wishes) — it reads the admin session step 1 opens (`--auth via-ambient`), and the
+reach's principal from the vars step 2 exports. so steps 1-4 must share one shell session.
 
 ### ⚠️ no `.env`, mid-outage?
 
-`.env` is gitignored, so a fresh clone has none, and the values come from a **private** collaborator
-tree. that is a real wall at 2am — and there is a read-back that gets you through it, since neither
-value is a secret and step 1's creds already carry the `iam:GetRole` it needs.
-
-⇒ **`provision/aws.auth/account=demo/readme.md` → *no `.env`, and you need one NOW*.** it holds the
-command, the one window it does not cover, and why a placeholder is worse than the wall.
-
-✅ **and the throw itself names that command**, so an operator who trips step 3 needs no lookup at
-all — this pointer serves the one who reads ahead.
+`.env` is gitignored, so a fresh clone has none. step 2 covers it: `rhx aws.auth.demo.env` reads
+both values off the live role with the `iam:GetRole` step 1's session already carries, and the
+absent-var throw names that skill. the one window it misses is before the reach's first apply,
+when the role does not exist yet — `provision/aws.auth/account=demo/readme.reach.md` covers it.
 
 ## .after the apply
 

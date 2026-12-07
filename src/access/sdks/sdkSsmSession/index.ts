@@ -1,3 +1,4 @@
+import { getOneAgentStatus } from './getOneAgentStatus';
 import { getOneSessionHealth } from './getOneSessionHealth';
 import { setSession } from './setSession';
 
@@ -6,6 +7,7 @@ import { setSession } from './setSession';
  * .why = provides raw i/o communicator operations for SSM sessions
  */
 export const sdkSsmSession = {
+  getOneAgentStatus,
   getOneSessionHealth,
   setSession,
 };

@@ -47,17 +47,13 @@ provision/aws.auth/resources.common.ts
    # authenticate as root admin
    use.ehmpathy.root --owner admin
 
-   # source env vars
+   # write .env off live aws, then source it
+   rhx aws.auth.root.env --mode apply
    source provision/aws.auth/account=.root/.env
 
-   # plan
-   npx declastruct plan \
-     --wish provision/aws.auth/account=.root/resources.ts \
-     --into provision/aws.auth/account=.root/.temp/plan.json
-
-   # apply
-   npx declastruct apply \
-     --plan provision/aws.auth/account=.root/.temp/plan.json
+   # plan, then apply, via ghlitch
+   rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode plan
+   rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode apply
    ```
 
 4. re-run the failed tests

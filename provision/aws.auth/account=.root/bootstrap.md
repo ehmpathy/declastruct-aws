@@ -103,10 +103,10 @@ findsert_alias
 once bootstrap is complete, you can provision the admin resources:
 
 ```bash
-use.ehmpathy.root.admin
-source provision/aws.auth/account=.root/.env
-npx declastruct plan  --wish provision/aws.auth/account=.root/resources.ts --into provision/aws.auth/account=.root/.temp/plan.json
-npx declastruct apply --plan provision/aws.auth/account=.root/.temp/plan.json
+use.ehmpathy.root --owner admin
+source provision/aws.auth/account=.root/.env    # the first apply fills it from .env.example; after that, rhx aws.auth.root.env --mode apply
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode plan
+rhx provision.declastruct --wish provision/aws.auth/account=.root/resources.ts --plan provision/aws.auth/account=.root/.temp/plan.json --env prod --auth via-ambient --mode apply
 ```
 
 all resources should show as **KEEP** if already provisioned correctly.

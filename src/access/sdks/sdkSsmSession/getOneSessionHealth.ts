@@ -1,6 +1,7 @@
 import { GetConnectionStatusCommand, SSMClient } from '@aws-sdk/client-ssm';
 import type { ContextLogTrail } from 'sdk-logs';
 
+import { getAwsClientConfig } from '@/src/access/sdks/getAwsClientConfig';
 import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 /**
@@ -16,8 +17,10 @@ export const getOneSessionHealth = async (
   instanceId: string;
   status: 'connected' | 'notconnected';
 }> => {
-  // create ssm client
-  const ssm = new SSMClient({ region: context.aws.credentials.region });
+  // create ssm client, with a bound request timeout so a stalled socket aborts rather than hangs the wait
+  const ssm = new SSMClient(
+    getAwsClientConfig({ region: context.aws.credentials.region }),
+  );
 
   // get connection status
   const response = await ssm.send(

@@ -354,26 +354,15 @@ describe('getOneCampReachIdentityFromEnv', () => {
             'source provision/aws.auth/account=demo/.env',
           );
 
-          // ⚠️ the second half of the fix, and the one that matters at 2am.
+          // ⚠️ the second half of the fix, and the one that matters mid-outage.
           // this throw gates every demo apply, so it fires on operators who
           // have no `.env` and no route into the collaborator's private tree.
-          // a hint that only names a file they lack strands them; the
-          // read-back is the way through, and it must not be dropped
-          expect(error.message).toContain('aws iam get-role');
-
-          // 🔴 and the read-back must be COPY-PASTEABLE, which the assert above
-          // cannot check — `aws iam get-role` is present in a degraded variant
-          // of the command too. both flags below repair a real 2am failure:
-          //   - absent `--output text`, the cli prints JSON, so the operator
-          //     reads `"arn:aws:iam::…"` WITH quotes, pastes them into `.env`,
-          //     and the quotes ride into the trust principal — which then fails
-          //     at RUNTIME with an `AccessDenied` no apply can surface
-          //   - unquoted, `[0]` is a shell glob at the mercy of `nullglob`
-          // ⇒ these pin the hint byte-for-byte against `readme.md`'s block
-          expect(error.message).toContain('--output text');
-          expect(error.message).toContain(
-            "--query 'Role.AssumeRolePolicyDocument.Statement[0].Principal.AWS'",
-          );
+          // a hint that only names a file they lack strands them; the skill
+          // that writes the `.env` off the live role is the way through, and
+          // it must not be dropped. no hand read-back: an arn copied by hand
+          // carries a quote or a typo into the trust principal
+          expect(error.message).toContain('rhx aws.auth.demo.env --mode apply');
+          expect(error.message).not.toContain('aws iam get-role');
         },
       );
     });
