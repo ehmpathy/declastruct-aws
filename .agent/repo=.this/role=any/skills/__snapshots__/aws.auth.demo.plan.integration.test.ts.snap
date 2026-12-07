@@ -159,7 +159,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 
 🐚 before any apply
    ├─ ⚠️ principal NOT checked; the applier's own plan, from the applier's .env, owns that check
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -187,7 +187,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -215,7 +215,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -243,7 +243,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -271,7 +271,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -299,7 +299,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -327,7 +327,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -355,7 +355,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -383,7 +383,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -413,7 +413,7 @@ exports[`aws.auth.demo.plan given: [case4] a caller whose creds and reach identi
 
 🐚 before any apply
    ├─ ⚠️ principal NOT checked; the applier's own plan, from the applier's .env, owns that check
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 "
 `;
 
@@ -438,7 +438,7 @@ exports[`aws.auth.demo.plan given: [case5] a plan of each shape the tally must r
 
 🐚 before any apply
    ├─ ⚠️ 3 rows are not KEEP; confirm each is an intended change, else STOP
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 ",
   },
   {
@@ -461,7 +461,7 @@ exports[`aws.auth.demo.plan given: [case5] a plan of each shape the tally must r
 🐚 before any apply
    ├─ ⚠️ 3 rows are not KEEP; confirm each is an intended change, else STOP
    ├─ ⚠️ principal NOT checked; the applier's own plan, from the applier's .env, owns that check
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 ",
   },
   {
@@ -483,7 +483,7 @@ exports[`aws.auth.demo.plan given: [case5] a plan of each shape the tally must r
 
 🐚 before any apply
    ├─ ⚠️ a trust principal moves; a wrong .env pair is the likeliest cause, so STOP and check it
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 ",
   },
   {
@@ -495,7 +495,7 @@ exports[`aws.auth.demo.plan given: [case5] a plan of each shape the tally must r
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 ",
   },
   {
@@ -506,7 +506,7 @@ exports[`aws.auth.demo.plan given: [case5] a plan of each shape the tally must r
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 ",
   },
   {
@@ -517,7 +517,7 @@ exports[`aws.auth.demo.plan given: [case5] a plan of each shape the tally must r
 🐢 plan written. read it before any apply; this skill never applies
 
 🐚 before any apply
-   └─ to apply: the applier's own shell, per account=demo/readme.md (admin creds + .env, plan, apply)
+   └─ to apply: the applier's own shell, per account=demo/readme.md (rhx aws.auth.demo.env, then rhx provision.declastruct)
 ",
   },
 ]
