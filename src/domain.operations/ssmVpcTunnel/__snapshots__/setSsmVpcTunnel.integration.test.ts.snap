@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`setSsmVpcTunnel.integration given: real aws credentials when: setSsmVpcTunnel is called with CLOSED status then: it should return the tunnel in CLOSED state 1`] = `
+exports[`setSsmVpcTunnel.integration given: real aws credentials when: setSsmVpcTunnel is called with CLOSED status then: it should return the tunnel in CLOSED status 1`] = `
 DeclaredAwsSsmVpcTunnel {
   "account": "805192865516",
   "from": DeclaredAwsSsmVpcTunnelFrom {

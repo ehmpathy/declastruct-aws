@@ -94,6 +94,8 @@ export const getResources = async (): Promise<DomainEntity<any>[]> => {
 
 the tunnel wakes the bastion and waits until its ssm session can land, so the first tunnel after a wake needs no retry. the wait is bounded at 300s; past it, a `MalfunctionError` names the instance, the last agent and session statuses, and the wait. the caller's role needs two ssm grants for it: see [iam](#iam).
 
+a `CLOSED` status ends the tunnel's ssm session on aws (`ssm:TerminateSession` on the id the open captured), then stops the local plugin. the caller's role needs `ssm:TerminateSession`, on `arn:aws:ssm:<region>:<account>:session/${aws:userid}-*`. a session that ssm already ended counts as closed. an `OPEN` over a stale tunnel (a cache a prior open left) closes that tunnel's session first, so it needs the same grant.
+
 
 ## example.3 = open an ssh tunnel to an ec2 instance
 

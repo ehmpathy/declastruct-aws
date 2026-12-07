@@ -11,6 +11,53 @@ exports[`setSsmVpcTunnel given: a bastion whose ec2 session already reads active
 }
 `;
 
+exports[`setSsmVpcTunnel given: a tunnel cache that names its ssm session (ehmpathy/declastruct-aws#149) when: [t2] the close runs and the caller lacks ssm:TerminateSession then: it throws a ConstraintError that names the grant, and keeps the cache 1`] = `
+"✋ ConstraintError: the caller may not terminate ssm session "human-0f4e7a9c2b1d83e56". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cachePath>, and its plugin runs as pid <pid>; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout
+
+{
+  "sessionId": "human-0f4e7a9c2b1d83e56",
+  "action": "ssm:TerminateSession",
+  "resource": "arn:aws:ssm:us-east-1:123456789012:session/human-0f4e7a9c2b1d83e56"
+}"
+`;
+
+exports[`setSsmVpcTunnel given: a tunnel cache that names its ssm session (ehmpathy/declastruct-aws#149) when: [t3] the close runs and ssm rejects the id as malformed then: it throws a MalfunctionError and keeps the cache 1`] = `
+"💥 MalfunctionError: ssm rejected the cached session id "human-0f4e7a9c2b1d83e56" as malformed (ValidationException). fix: stop the plugin, then remove the cache file, since a re-run reads the same id; the vpc tunnel cache is kept at <cachePath>, and its plugin runs as pid <pid>; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout
+
+{
+  "sessionId": "human-0f4e7a9c2b1d83e56",
+  "resource": "arn:aws:ssm:us-east-1:123456789012:session/human-0f4e7a9c2b1d83e56"
+}"
+`;
+
+exports[`setSsmVpcTunnel given: a tunnel cache that names its ssm session (ehmpathy/declastruct-aws#149) when: [t4] the close runs on a cache from a prior version, with no session id then: it makes no aws call, stops the plugin, returns CLOSED, and drops the cache 1`] = `
+{
+  "message": "vpc tunnel cache has no ssm session id, so the close stopped only the local plugin; a session from it may live on until its idle timeout",
+  "metadata": {
+    "cachePath": "<cachePath>",
+    "pid": "<pid>",
+  },
+}
+`;
+
+exports[`setSsmVpcTunnel given: a tunnel cache that names its ssm session (ehmpathy/declastruct-aws#149) when: [t5] the close runs and aws answers with a fault then: it throws a MalfunctionError that says to re-run, and keeps the cache 1`] = `
+"💥 MalfunctionError: ssm could not terminate session "human-0f4e7a9c2b1d83e56" (InternalFailure). fix: re-run; the vpc tunnel cache is kept at <cachePath>, and its plugin runs as pid <pid>; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout
+
+{
+  "sessionId": "human-0f4e7a9c2b1d83e56",
+  "resource": "arn:aws:ssm:us-east-1:123456789012:session/human-0f4e7a9c2b1d83e56"
+}"
+`;
+
+exports[`setSsmVpcTunnel given: a tunnel cache that names its ssm session (ehmpathy/declastruct-aws#149) when: [t6] the close runs and the caller has no usable credentials then: it throws a ConstraintError that says to supply credentials, and keeps the cache 1`] = `
+"✋ ConstraintError: the caller has no usable aws credentials to terminate ssm session "human-0f4e7a9c2b1d83e56" (CredentialsProviderError). fix: supply aws credentials that carry ssm:TerminateSession, then re-run; the vpc tunnel cache is kept at <cachePath>, and its plugin runs as pid <pid>; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout
+
+{
+  "sessionId": "human-0f4e7a9c2b1d83e56",
+  "resource": "arn:aws:ssm:us-east-1:123456789012:session/human-0f4e7a9c2b1d83e56"
+}"
+`;
+
 exports[`setSsmVpcTunnel given: a tunnel with CLOSED status desired when: cache file exists with dead process then: status should be CLOSED 1`] = `
 DeclaredAwsSsmVpcTunnel {
   "account": "123456789012",

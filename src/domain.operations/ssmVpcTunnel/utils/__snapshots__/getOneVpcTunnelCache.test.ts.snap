@@ -1,0 +1,91 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is a number then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the json is not an object"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is a pid of 0 then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the pid is not an integer above 1"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is a pid of 1 then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the pid is not an integer above 1"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is a pid that is a string then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the pid is not an integer above 1"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is a session id that is a number then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the ssmSessionId is not a string or null"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is a string then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the json is not an object"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is an array then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the json is not an object"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is an empty object then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the pid is not an integer above 1"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is json but no object, or an object with a bad field when: [t4] the body is null then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "the json is not an object"
+}"
+`;
+
+exports[`getOneVpcTunnelCache given: a cache file that is not json when: [t3] the cache is read then: it throws a MalfunctionError that names the fix 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
+
+{
+  "cachePath": "<cachePath>",
+  "problem": "Unexpected token 'o', \\"not valid json {{{\\" is not valid JSON"
+}"
+`;
