@@ -13,14 +13,18 @@ import { setEc2InstanceSession } from '@/src/domain.operations/ec2InstanceSessio
 import { getRdsCluster } from '@/src/domain.operations/rdsCluster/getRdsCluster';
 
 import { castIntoDeclaredAwsSsmVpcTunnel } from './castIntoDeclaredAwsSsmVpcTunnel';
+import { delSsmVpcTunnelProcess } from './delSsmVpcTunnelProcess';
+import { delSsmVpcTunnelProcessAfterFailedOpen } from './delSsmVpcTunnelProcessAfterFailedOpen';
 import { asSsmStartSessionArgs } from './utils/asSsmStartSessionArgs';
 import { asTunnelLogEntry } from './utils/asTunnelLogEntry';
+import { getOneSsmPluginReadiness } from './utils/getOneSsmPluginReadiness';
+import { getOneVpcTunnelCache } from './utils/getOneVpcTunnelCache';
 import { getVpcTunnelHash } from './utils/getVpcTunnelHash';
-import { isFilePresent } from './utils/isFilePresent';
 import { isPortInUse } from './utils/isPortInUse';
 import { isProcessAlive } from './utils/isProcessAlive';
 import { isVpcTunnelHealthy } from './utils/isVpcTunnelHealthy';
 import { killProcessOnPort } from './utils/killProcessOnPort';
+import { setVpcTunnelCache } from './utils/setVpcTunnelCache';
 import type { VpcTunnelCacheFile } from './utils/VpcTunnelCacheFile';
 
 /**
@@ -42,18 +46,11 @@ export const setSsmVpcTunnel = async (
 
   // close tunnel if desired status is CLOSED
   if (input.status === 'CLOSED') {
-    // check if cache file exists and kill process if alive
-    const cacheFilePresent = await isFilePresent({ path: cachePath });
-    if (cacheFilePresent) {
-      const cacheContent = await fs.readFile(cachePath, 'utf-8');
-      const cache: VpcTunnelCacheFile = JSON.parse(cacheContent);
-      if (isProcessAlive({ pid: cache.pid }))
-        process.kill(cache.pid, 'SIGTERM');
-    }
-
-    // cleanup cache and log files
-    await fs.rm(cachePath, { force: true });
-    await fs.rm(logPath, { force: true });
+    // end the ssm session on aws, stop the local plugin, drop the cache and log
+    await delSsmVpcTunnelProcess(
+      { cachePath, logPath, logFile: 'REMOVE', ssmSessionId: null },
+      context,
+    );
 
     return castIntoDeclaredAwsSsmVpcTunnel({
       unique: input,
@@ -78,40 +75,33 @@ export const setSsmVpcTunnel = async (
       cluster,
     });
 
-  // check if port is already in use
+  // check if port is already in use, and if a prior open left a cache
   const portInUse = await isPortInUse({ port: input.from.port });
+  const cache = await getOneVpcTunnelCache({ cachePath });
 
-  // handle port in use scenario
-  if (portInUse) {
-    const cacheFilePresent = await isFilePresent({ path: cachePath });
+  // port used by unknown process; kill it to reclaim
+  if (portInUse && !cache) killProcessOnPort({ port: input.from.port });
 
-    // port used by unknown process; kill it to reclaim
-    if (!cacheFilePresent) {
-      killProcessOnPort({ port: input.from.port });
-    }
+  // return early if the extant tunnel is ours, alive, and healthy (idempotent)
+  if (
+    portInUse &&
+    cache &&
+    isProcessAlive({ pid: cache.pid }) &&
+    (await isVpcTunnelHealthy({ port: input.from.port }))
+  )
+    return castIntoDeclaredAwsSsmVpcTunnel({
+      unique: input,
+      status: 'OPEN',
+      pid: cache.pid,
+    });
 
-    // check if existing tunnel is ours and healthy
-    if (cacheFilePresent) {
-      const cacheContent = await fs.readFile(cachePath, 'utf-8');
-      const cache: VpcTunnelCacheFile = JSON.parse(cacheContent);
-
-      // return early if existing tunnel is alive and healthy (idempotent)
-      if (
-        isProcessAlive({ pid: cache.pid }) &&
-        (await isVpcTunnelHealthy({ port: input.from.port }))
-      )
-        return castIntoDeclaredAwsSsmVpcTunnel({
-          unique: input,
-          status: 'OPEN',
-          pid: cache.pid,
-        });
-
-      // cleanup stale tunnel
-      if (isProcessAlive({ pid: cache.pid }))
-        process.kill(cache.pid, 'SIGTERM');
-      await fs.rm(cachePath, { force: true });
-    }
-  }
+  // close the stale tunnel, its ssm session included, whether the port is free or taken
+  // .note = a plugin that died leaves its session live and the port free, so the cache alone says a close is owed
+  if (cache)
+    await delSsmVpcTunnelProcess(
+      { cachePath, logPath, logFile: 'KEEP', ssmSessionId: null },
+      context,
+    );
 
   // wake the bastion and wait until its ssm session can land
   // note: always set, since ec2 reads a mid-boot box as active and a pre-read would skip the wait
@@ -159,58 +149,27 @@ export const setSsmVpcTunnel = async (
   );
 
   // persist cache file immediately so recovery is possible if process exits mid-startup
+  const tunnelPid = tunnelProcess.pid;
   const cacheData: VpcTunnelCacheFile = {
-    pid: tunnelProcess.pid,
+    pid: tunnelPid,
+    ssmSessionId: null,
     tunnel: tunnelRef,
   };
-  await fs.writeFile(cachePath, JSON.stringify(cacheData, null, 2));
+  await setVpcTunnelCache({ cachePath, cache: cacheData });
 
-  // wait for tunnel to be ready
-  await new Promise<void>((resolve, reject) => {
-    const timeout = setTimeout(
-      () =>
-        reject(
-          new UnexpectedCodePathError('tunnel startup timeout', {
-            input,
-            logPath,
-          }),
-        ),
-      300_000, // takes up to 2.5min every once in a while; that's a known "feature" w/ aws here
-    );
-
-    tunnelProcess.stdout?.on('data', (data: Buffer) => {
-      if (data.toString().includes('Waiting for connections')) {
-        clearTimeout(timeout);
-        resolve();
-      }
-    });
-
-    tunnelProcess.stderr?.on('data', (data: Buffer) => {
-      context.log?.debug?.('tunnel stderr', { data: data.toString() });
-    });
-
-    tunnelProcess.on('error', (err) => {
-      clearTimeout(timeout);
-      reject(
-        new UnexpectedCodePathError(`tunnel error: ${err.message}`, {
-          input,
-          logPath,
+  // wait for tunnel to be ready; persist its ssm session id as soon as the plugin prints it
+  const readiness = await getOneSsmPluginReadiness(
+    {
+      plugin: tunnelProcess,
+      timeoutMs: 300_000, // takes up to 2.5min every once in a while; that's a known "feature" w/ aws here
+      onSsmSessionId: async ({ ssmSessionId }) =>
+        setVpcTunnelCache({
+          cachePath,
+          cache: { ...cacheData, ssmSessionId },
         }),
-      );
-    });
-
-    tunnelProcess.on('exit', (code) => {
-      if (code !== 0) {
-        clearTimeout(timeout);
-        reject(
-          new UnexpectedCodePathError(`tunnel exited with code ${code}`, {
-            input,
-            logPath,
-          }),
-        );
-      }
-    });
-  });
+    },
+    context,
+  );
 
   // detach streams and remove listeners so parent process can exit while tunnel continues
   tunnelProcess.stdout?.unpipe(logStream);
@@ -225,20 +184,43 @@ export const setSsmVpcTunnel = async (
   (tunnelProcess.stderr as any)?.unref?.();
   tunnelProcess.unref();
 
+  // close the session of an open that never got ready, then fail with the open's error
+  if (readiness.status === 'FAILED') {
+    const { ssmSessionTerminate } = await delSsmVpcTunnelProcessAfterFailedOpen(
+      { cachePath, logPath, ssmSessionId: readiness.ssmSessionId },
+      context,
+    );
+    UnexpectedCodePathError.throw(readiness.reason, {
+      input,
+      logPath,
+      ssmSessionTerminate,
+    });
+  }
+
+  // say it at open if the plugin printed no session id, since a close can then stop only the local plugin
+  if (!readiness.ssmSessionId)
+    context.log.warn(
+      'vpc tunnel is ready, but no ssm session id was read from the plugin output, so a close will stop only the local plugin; a plugin upgrade may have changed its banner',
+      { logPath },
+    );
+
   // verify tunnel is healthy (can reach database)
   const healthy = await isVpcTunnelHealthy({ port: input.from.port });
   if (!healthy) {
-    tunnelProcess.kill('SIGTERM');
-    await fs.rm(cachePath, { force: true });
+    const { ssmSessionTerminate } = await delSsmVpcTunnelProcessAfterFailedOpen(
+      { cachePath, logPath, ssmSessionId: readiness.ssmSessionId },
+      context,
+    );
     UnexpectedCodePathError.throw('tunnel started but database not reachable', {
       input,
       logPath,
+      ssmSessionTerminate,
     });
   }
 
   return castIntoDeclaredAwsSsmVpcTunnel({
     unique: input,
     status: 'OPEN',
-    pid: tunnelProcess.pid,
+    pid: tunnelPid,
   });
 };

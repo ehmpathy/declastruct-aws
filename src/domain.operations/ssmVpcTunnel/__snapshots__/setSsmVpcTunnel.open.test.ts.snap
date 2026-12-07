@@ -1,0 +1,231 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`setSsmVpcTunnel OPEN path given: a cache file that is no valid cache, and a free port when: [t10] the tunnel is opened then: it throws the error that names the fix, and spawns no plugin 1`] = `
+"💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cacheDir>/075372a54d6c2f6e.json, then re-run
+
+{
+  "cachePath": "<cacheDir>/075372a54d6c2f6e.json",
+  "problem": "Unexpected end of JSON input"
+}"
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: a plugin that is ready but printed no session id when: [t11] the tunnel is opened then: it warns at open that a close will stop only the plugin 1`] = `
+{
+  "message": "vpc tunnel is ready, but no ssm session id was read from the plugin output, so a close will stop only the local plugin; a plugin upgrade may have changed its banner",
+  "metadata": {
+    "logPath": "<logPath>",
+  },
+}
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: a stale tunnel whose session the caller may not end when: [t8] the tunnel is opened again then: it throws before it spawns, and keeps the cache for the fix 1`] = `
+"✋ ConstraintError: the caller may not terminate ssm session "human-old0000000000000". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cacheDir>/075372a54d6c2f6e.json, and its plugin runs as pid 999999999; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout
+
+{
+  "sessionId": "human-old0000000000000",
+  "action": "ssm:TerminateSession",
+  "resource": "arn:aws:ssm:us-east-1:123456789012:session/human-old0000000000000"
+}"
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: a stale tunnel: the port is taken and its cache names a session when: [t3] the tunnel is opened again then: it ends the old session before it spawns, and caches the new id 1`] = `
+DeclaredAwsSsmVpcTunnel {
+  "account": "123456789012",
+  "from": DeclaredAwsSsmVpcTunnelFrom {
+    "host": "localhost",
+    "port": 19879,
+  },
+  "into": DeclaredAwsSsmVpcTunnelInto {
+    "cluster": RefByUnique {
+      "name": "test-db",
+    },
+  },
+  "pid": 999999999,
+  "region": "us-east-1",
+  "status": "OPEN",
+  "via": DeclaredAwsSsmVpcTunnelVia {
+    "bastion": RefByUnique {
+      "exid": "test-bastion",
+    },
+    "mechanism": "aws.ssm",
+  },
+}
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: an open whose plugin printed its session id, then failed when: [t0] the plugin exits before it gets ready then: it ends the printed session, drops the cache, and throws the open error 1`] = `
+"UnexpectedCodePathError: tunnel exited with code 255
+
+{
+  "input": {
+    "account": "123456789012",
+    "region": "us-east-1",
+    "via": {
+      "mechanism": "aws.ssm",
+      "bastion": {
+        "exid": "test-bastion"
+      }
+    },
+    "into": {
+      "cluster": {
+        "name": "test-db"
+      }
+    },
+    "from": {
+      "host": "localhost",
+      "port": 19879
+    },
+    "status": "OPEN"
+  },
+  "logPath": "<cacheDir>/075372a54d6c2f6e.log",
+  "ssmSessionTerminate": null
+}"
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: an open whose plugin printed its session id, then failed when: [t1] the plugin is ready, but the database is not reachable then: it ends the session, drops the cache, and throws the unreachable error 1`] = `
+"UnexpectedCodePathError: tunnel started but database not reachable
+
+{
+  "input": {
+    "account": "123456789012",
+    "region": "us-east-1",
+    "via": {
+      "mechanism": "aws.ssm",
+      "bastion": {
+        "exid": "test-bastion"
+      }
+    },
+    "into": {
+      "cluster": {
+        "name": "test-db"
+      }
+    },
+    "from": {
+      "host": "localhost",
+      "port": 19879
+    },
+    "status": "OPEN"
+  },
+  "logPath": "<cacheDir>/075372a54d6c2f6e.log",
+  "ssmSessionTerminate": null
+}"
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: an open whose plugin printed its session id, then failed when: [t2] the cache write of the id failed, so the cache reads null then: it still ends the session by the id the open read 1`] = `
+"UnexpectedCodePathError: tunnel could not persist its ssm session id: disk full
+
+{
+  "input": {
+    "account": "123456789012",
+    "region": "us-east-1",
+    "via": {
+      "mechanism": "aws.ssm",
+      "bastion": {
+        "exid": "test-bastion"
+      }
+    },
+    "into": {
+      "cluster": {
+        "name": "test-db"
+      }
+    },
+    "from": {
+      "host": "localhost",
+      "port": 19879
+    },
+    "status": "OPEN"
+  },
+  "logPath": "<cacheDir>/075372a54d6c2f6e.log",
+  "ssmSessionTerminate": null
+}"
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: an open whose plugin printed its session id, then failed when: [t4] the plugin never gets ready within the bound then: it ends the printed session and throws the timeout error 1`] = `
+"UnexpectedCodePathError: tunnel startup timeout
+
+{
+  "input": {
+    "account": "123456789012",
+    "region": "us-east-1",
+    "via": {
+      "mechanism": "aws.ssm",
+      "bastion": {
+        "exid": "test-bastion"
+      }
+    },
+    "into": {
+      "cluster": {
+        "name": "test-db"
+      }
+    },
+    "from": {
+      "host": "localhost",
+      "port": 19879
+    },
+    "status": "OPEN"
+  },
+  "logPath": "<cacheDir>/075372a54d6c2f6e.log",
+  "ssmSessionTerminate": null
+}"
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: an open whose plugin printed its session id, then failed when: [t5] the aws cli is not on the path, so the plugin could not spawn then: it ends no session, since none began, and throws the spawn error 1`] = `
+"UnexpectedCodePathError: tunnel error: spawn aws ENOENT
+
+{
+  "input": {
+    "account": "123456789012",
+    "region": "us-east-1",
+    "via": {
+      "mechanism": "aws.ssm",
+      "bastion": {
+        "exid": "test-bastion"
+      }
+    },
+    "into": {
+      "cluster": {
+        "name": "test-db"
+      }
+    },
+    "from": {
+      "host": "localhost",
+      "port": 19879
+    },
+    "status": "OPEN"
+  },
+  "logPath": "<cacheDir>/075372a54d6c2f6e.log",
+  "ssmSessionTerminate": null
+}"
+`;
+
+exports[`setSsmVpcTunnel OPEN path given: an open whose plugin printed its session id, then failed when: [t6] the open fails, then the caller lacks ssm:TerminateSession then: the open error leads, and the terminate failure rides in its metadata 1`] = `
+"UnexpectedCodePathError: tunnel exited with code 255
+
+{
+  "input": {
+    "account": "123456789012",
+    "region": "us-east-1",
+    "via": {
+      "mechanism": "aws.ssm",
+      "bastion": {
+        "exid": "test-bastion"
+      }
+    },
+    "into": {
+      "cluster": {
+        "name": "test-db"
+      }
+    },
+    "from": {
+      "host": "localhost",
+      "port": 19879
+    },
+    "status": "OPEN"
+  },
+  "logPath": "<cacheDir>/075372a54d6c2f6e.log",
+  "ssmSessionTerminate": {
+    "ssmSessionId": "human-0f4e7a9c2b1d83e56",
+    "cachePath": "<cacheDir>/075372a54d6c2f6e.json",
+    "failure": "✋ ConstraintError: the caller may not terminate ssm session \\"human-0f4e7a9c2b1d83e56\\". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cacheDir>/075372a54d6c2f6e.json, and its plugin runs as pid 999999999; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout"
+  }
+}"
+`;

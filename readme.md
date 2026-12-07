@@ -94,6 +94,8 @@ export const getResources = async (): Promise<DomainEntity<any>[]> => {
 
 the tunnel wakes the bastion and waits until its ssm session can land, so the first tunnel after a wake needs no retry. the wait is bounded at 300s; past it, a `MalfunctionError` names the instance, the last agent and session statuses, and the wait. the caller's role needs two ssm grants for it: see [iam](#iam).
 
+a `CLOSED` status ends the tunnel's ssm session on aws (`ssm:TerminateSession` on the id the open captured), then stops the local plugin. the caller's role needs `ssm:TerminateSession`, on `arn:aws:ssm:<region>:<account>:session/${aws:userid}-*`. a session that ssm already ended counts as closed. a tunnel whose open read no session id (a plugin banner the open could not parse) closes as `CLOSED` too, but stops only the local plugin, and warns that the session lives to its idle timeout. an `OPEN` over a stale tunnel (a cache a prior open left) closes that tunnel's session first, so it needs the same grant.
+
 
 ## example.3 = open an ssh tunnel to an ec2 instance
 
@@ -614,6 +616,7 @@ a session wake and a vpc tunnel (example.2) need, on the caller's role:
 | `ssm:DescribeInstanceInformation` | wait until the box's ssm agent reads Online |
 | `ssm:GetConnectionStatus` | wait until Session Manager reads the box connected, so the first session lands |
 | `ssm:StartSession` | open the tunnel |
+| `ssm:TerminateSession` | close the tunnel: end its session, on `arn:aws:ssm:<region>:<account>:session/${aws:userid}-*` |
 | `rds:DescribeDBClusters` | read the cluster the tunnel opens to |
 
 the instance profile of any box you set `active` (the bastion, or the box in example.4) needs `AmazonSSMManagedInstanceCore`, so its agent can register.

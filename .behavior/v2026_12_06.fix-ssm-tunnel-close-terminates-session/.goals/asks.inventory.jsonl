@@ -1,0 +1,9 @@
+{"hash":"e1db69b72c64e1cb2ccbc15ee225a6f793978e2973b7780dc53c29bf5ec06d70","content":"hi, please drive","receivedAt":"2026-12-06"}
+{"hash":"fd4e12acb723ac2541ea9c07b5b30d36e047c3f934949edefa2c075524aa8364","content":"🗿 you can do it! drive on, fulcrum, and converge","receivedAt":"2026-12-06"}
+{"hash":"bd524b3f5b670cfa9230206fdcc93084efe8bfc761f871d3ac94476f58b179b8","content":"director: ehmpathy/declastruct-aws#148 merged into main (the commander approved it). your branch was born stacked on it; bring it current with main (rhx git.branch.rebase begin onto origin/main) so your pr shows only your own change, then go on with your route.","receivedAt":"2026-12-06"}
+{"hash":"2a194c396ae06110a4813364d91ef5039929b52b2ca9c78d75edef74d36a3d79","content":"director: 1.vision approved by your director (the vision fits #149 and its clamp). pass the stone and drive on. leave the stray package.json and lockfile edits out of your commits.","receivedAt":"2026-12-06"}
+{"hash":"fd4e12acb723ac2541ea9c07b5b30d36e047c3f934949edefa2c075524aa8364","content":"🗿 you can do it! drive on, fulcrum, and converge","receivedAt":"2026-12-06"}
+{"hash":"fd4e12acb723ac2541ea9c07b5b30d36e047c3f934949edefa2c075524aa8364","content":"🗿 you can do it! drive on, fulcrum, and converge","receivedAt":"2026-12-06"}
+{"hash":"fd4e12acb723ac2541ea9c07b5b30d36e047c3f934949edefa2c075524aa8364","content":"🗿 you can do it! drive on, fulcrum, and converge","receivedAt":"2026-12-07"}
+{"hash":"e256ee8e7aff6957a781d8328f0f68e26996564c81fa458da59fbca2305138ad","content":"continue","receivedAt":"2026-12-07"}
+{"hash":"195ad8cf1b58ec42c0bb1a8ea8a44965dc8573ced70fbf09762096761fc1c549","content":"you were paused. resume #149: drive the route to a fix(ssm) pr (close calls TerminateSession on the opened id, ended session = success, absent cache = no-op), ci green, and report its url.","receivedAt":"2026-12-07"}
