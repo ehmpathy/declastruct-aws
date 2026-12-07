@@ -523,6 +523,10 @@ describe('setSsmVpcTunnel OPEN path', () => {
             expect.stringContaining('no ssm session id was read'),
             expect.objectContaining({ logPath: expect.any(String) }),
           );
+          expect({
+            message: warnSpy.mock.calls[0]![0],
+            metadata: { ...warnSpy.mock.calls[0]![1], logPath: '<logPath>' },
+          }).toMatchSnapshot();
           await fs.rm(cacheDir, { recursive: true });
         },
       );

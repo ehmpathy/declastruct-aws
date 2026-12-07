@@ -4,13 +4,7 @@ exports[`delSsmVpcTunnelProcessAfterFailedOpen given: an open that failed after 
 {
   "ssmSessionTerminate": {
     "cachePath": "<cachePath>",
-    "failure": "✋ ConstraintError: the caller may not terminate ssm session "human-0f4e7a9c2b1d83e56". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cachePath>, and its plugin runs as pid 999999999; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout
-
-{
-  "sessionId": "human-0f4e7a9c2b1d83e56",
-  "action": "ssm:TerminateSession",
-  "resource": "arn:aws:ssm:us-east-1:123456789012:session/human-0f4e7a9c2b1d83e56"
-}",
+    "failure": "✋ ConstraintError: the caller may not terminate ssm session "human-0f4e7a9c2b1d83e56". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cachePath>, and its plugin runs as pid 999999999; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout",
     "ssmSessionId": "human-0f4e7a9c2b1d83e56",
   },
 }
@@ -20,12 +14,7 @@ exports[`delSsmVpcTunnelProcessAfterFailedOpen given: an open that failed after 
 {
   "ssmSessionTerminate": {
     "cachePath": "<cachePath>",
-    "failure": "💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run
-
-{
-  "cachePath": "<cachePath>",
-  "problem": "Unexpected token 'o', \\"not valid json {{{\\" is not valid JSON"
-}",
+    "failure": "💥 MalfunctionError: the vpc tunnel cache file is not a valid cache. fix: stop the vpc tunnel plugin if it runs, remove the cache file at <cachePath>, then re-run",
     "ssmSessionId": "human-0f4e7a9c2b1d83e56",
   },
 }

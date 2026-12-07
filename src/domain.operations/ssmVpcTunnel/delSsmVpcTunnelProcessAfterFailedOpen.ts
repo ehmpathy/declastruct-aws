@@ -4,6 +4,7 @@ import type { ContextLogTrail } from 'sdk-logs';
 import type { ContextAwsApi } from '@/src/domain.objects/ContextAwsApi';
 
 import { delSsmVpcTunnelProcess } from './delSsmVpcTunnelProcess';
+import { asErrorHeadline } from './utils/asErrorHeadline';
 
 /**
  * .what = closes the process of an open that failed, and reports a close failure instead of a throw
@@ -47,8 +48,8 @@ export const delSsmVpcTunnelProcessAfterFailedOpen = async (
       ssmSessionTerminate: {
         ssmSessionId: input.ssmSessionId,
         cachePath: input.cachePath,
-        // the message opens with its qualified class header already
-        failure: error.message,
+        // the headline opens with its qualified class header already; the metadata block repeats facts this report names
+        failure: asErrorHeadline({ error }),
       },
     };
   }

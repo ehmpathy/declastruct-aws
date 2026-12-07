@@ -164,6 +164,38 @@ describe('setSsmVpcTunnel', () => {
         );
       });
 
+      when(
+        '[t0b] the close runs, the plugin is already dead, and the session lives on',
+        () => {
+          then(
+            'it terminates the session by the cached id, returns CLOSED, and drops the cache (c2, the leak the wish names)',
+            async () => {
+              const { cacheDir, cachePath } = await genCache({
+                pid: 999999999,
+                ssmSessionId: sessionId,
+              });
+              ssmMock
+                .on(TerminateSessionCommand)
+                .resolves({ SessionId: sessionId });
+
+              const result = await setSsmVpcTunnel(
+                { ...tunnelRef, status: 'CLOSED' },
+                getMockedAwsApiContext({ cacheDir }),
+              );
+
+              expect(result.status).toBe('CLOSED');
+              const calls = ssmMock.commandCalls(TerminateSessionCommand);
+              expect(calls).toHaveLength(1);
+              expect(calls[0]!.args[0].input).toEqual({
+                SessionId: sessionId,
+              });
+              expect(await isCachePresent({ cachePath })).toBe(false);
+              await fs.rm(cacheDir, { recursive: true });
+            },
+          );
+        },
+      );
+
       when('[t1] the close runs and ssm already ended the session', () => {
         then('it returns CLOSED and drops the cache', async () => {
           const { cacheDir, cachePath } = await genCache({
@@ -192,6 +224,10 @@ describe('setSsmVpcTunnel', () => {
             'ssm reports the session is not active, so the close counts it as ended',
             expect.objectContaining({ sessionId }),
           );
+          expect({
+            message: infoSpy.mock.calls[0]![0],
+            metadata: infoSpy.mock.calls[0]![1],
+          }).toMatchSnapshot();
           await fs.rm(cacheDir, { recursive: true });
         });
       });

@@ -9,6 +9,15 @@ exports[`setSsmVpcTunnel OPEN path given: a cache file that is no valid cache, a
 }"
 `;
 
+exports[`setSsmVpcTunnel OPEN path given: a plugin that is ready but printed no session id when: [t11] the tunnel is opened then: it warns at open that a close will stop only the plugin 1`] = `
+{
+  "message": "vpc tunnel is ready, but no ssm session id was read from the plugin output, so a close will stop only the local plugin; a plugin upgrade may have changed its banner",
+  "metadata": {
+    "logPath": "<logPath>",
+  },
+}
+`;
+
 exports[`setSsmVpcTunnel OPEN path given: a stale tunnel whose session the caller may not end when: [t8] the tunnel is opened again then: it throws before it spawns, and keeps the cache for the fix 1`] = `
 "✋ ConstraintError: the caller may not terminate ssm session "human-old0000000000000". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cacheDir>/075372a54d6c2f6e.json, and its plugin runs as pid 999999999; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout
 
@@ -216,7 +225,7 @@ exports[`setSsmVpcTunnel OPEN path given: an open whose plugin printed its sessi
   "ssmSessionTerminate": {
     "ssmSessionId": "human-0f4e7a9c2b1d83e56",
     "cachePath": "<cacheDir>/075372a54d6c2f6e.json",
-    "failure": "✋ ConstraintError: the caller may not terminate ssm session \\"human-0f4e7a9c2b1d83e56\\". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cacheDir>/075372a54d6c2f6e.json, and its plugin runs as pid 999999999; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout\\n\\n{\\n  \\"sessionId\\": \\"human-0f4e7a9c2b1d83e56\\",\\n  \\"action\\": \\"ssm:TerminateSession\\",\\n  \\"resource\\": \\"arn:aws:ssm:us-east-1:123456789012:session/human-0f4e7a9c2b1d83e56\\"\\n}"
+    "failure": "✋ ConstraintError: the caller may not terminate ssm session \\"human-0f4e7a9c2b1d83e56\\". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cacheDir>/075372a54d6c2f6e.json, and its plugin runs as pid 999999999; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout"
   }
 }"
 `;

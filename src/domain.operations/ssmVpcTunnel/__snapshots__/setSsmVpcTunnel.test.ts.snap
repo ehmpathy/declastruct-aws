@@ -11,6 +11,16 @@ exports[`setSsmVpcTunnel given: a bastion whose ec2 session already reads active
 }
 `;
 
+exports[`setSsmVpcTunnel given: a tunnel cache that names its ssm session (ehmpathy/declastruct-aws#149) when: [t1] the close runs and ssm already ended the session then: it returns CLOSED and drops the cache 1`] = `
+{
+  "message": "ssm reports the session is not active, so the close counts it as ended",
+  "metadata": {
+    "region": "us-east-1",
+    "sessionId": "human-0f4e7a9c2b1d83e56",
+  },
+}
+`;
+
 exports[`setSsmVpcTunnel given: a tunnel cache that names its ssm session (ehmpathy/declastruct-aws#149) when: [t2] the close runs and the caller lacks ssm:TerminateSession then: it throws a ConstraintError that names the grant, and keeps the cache 1`] = `
 "✋ ConstraintError: the caller may not terminate ssm session "human-0f4e7a9c2b1d83e56". fix: grant ssm:TerminateSession on arn:aws:ssm:us-east-1:123456789012:session/human-* to the caller's role, then re-run; the vpc tunnel cache is kept at <cachePath>, and its plugin runs as pid <pid>; if the fix is out of reach, stop that pid and remove the cache file by hand, and the session lives on until its idle timeout
 
