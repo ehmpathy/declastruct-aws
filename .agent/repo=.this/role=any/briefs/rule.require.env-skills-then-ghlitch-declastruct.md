@@ -2,7 +2,7 @@
 
 ## .what
 
-a provision apply is two kinds of command, and no third:
+a provision plan or apply is two kinds of command, and no third:
 
 1. **an `.env` skill** writes each gitignored `.env` from the caller's creds, read off live aws
    - `rhx aws.auth.root.env --mode apply` → `provision/aws.auth/account=.root/.env`
@@ -21,8 +21,8 @@ rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --
 
 - **no hand step.** a value an operator reads and pastes carries a quote or a typo into a trust
   principal, and the break shows only at runtime. a skill that reads it off live aws cannot
-- **one apply path.** ghlitch owns plan, apply, the creds mode, and the prod-write gate for every
-  repo. a repo skill that wraps `declastruct apply` is a twin of it, and twins drift
+- **one path.** ghlitch owns plan, apply, the creds mode, and the prod-write gate for every repo. a
+  repo skill that wraps `declastruct plan` or `declastruct apply` is a twin of it, and twins drift
 - **the `.env` skill stays read-only against aws.** it never applies, so it is safe for any caller
 
 ## .the env per account
@@ -37,7 +37,7 @@ rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --
 
 ## .forbidden
 
-- a repo skill that runs `declastruct apply` (e.g. a `*.apply` wrapper)
+- a repo skill that runs `declastruct plan` or `declastruct apply` (e.g. a `*.plan` or `*.apply` wrapper)
 - a runbook that runs `npx declastruct plan|apply` by hand for a provision ghlitch covers
 - a runbook step that copies a value into an `.env` by hand when a live read can supply it
   - the one exception: a value that does not exist in aws yet (the first apply of a resource);
@@ -45,7 +45,7 @@ rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --
 
 ## .enforcement
 
-- a repo skill that applies declastruct = blocker
+- a repo skill that plans or applies declastruct = blocker
 - a hand `npx declastruct` apply or a hand `.env` fill in a runbook where a skill covers it = blocker
 
 ## .see also

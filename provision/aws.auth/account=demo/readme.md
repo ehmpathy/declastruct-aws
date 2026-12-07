@@ -36,8 +36,7 @@ rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --
 rhx provision.declastruct --wish provision/aws.auth/account=demo/resources.ts --plan provision/aws.auth/account=demo/.temp/plan.json --env test --auth via-ambient --mode apply
 ```
 
-a read-only plan for a reviewer is one call: `rhx aws.auth.demo.plan`. it never applies, and writes
-its own `.temp/plan.readonly.json`, which the apply above never reads.
+a reviewer who only plans runs steps 1–3, then the `--mode plan` line alone; plan never writes.
 
 ⚠️ apply re-plans and refuses a plan file that differs from its fresh plan ("plan drifted"). so
 apply only a plan made in the same shell, with the same creds and `.env`: the steps above.
