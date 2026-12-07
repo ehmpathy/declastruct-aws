@@ -616,6 +616,7 @@ a session wake and a vpc tunnel (example.2) need, on the caller's role:
 | `ssm:DescribeInstanceInformation` | wait until the box's ssm agent reads Online |
 | `ssm:GetConnectionStatus` | wait until Session Manager reads the box connected, so the first session lands |
 | `ssm:StartSession` | open the tunnel |
+| `ssm:TerminateSession` | close the tunnel: end its session, on `arn:aws:ssm:<region>:<account>:session/${aws:userid}-*` |
 | `rds:DescribeDBClusters` | read the cluster the tunnel opens to |
 
 the instance profile of any box you set `active` (the bastion, or the box in example.4) needs `AmazonSSMManagedInstanceCore`, so its agent can register.
